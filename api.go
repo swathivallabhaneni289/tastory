@@ -382,8 +382,11 @@ func (a *App) createVisit(w http.ResponseWriter, r *http.Request) {
 	}
 	if req.Date == "" {
 		req.Date = time.Now().Format("2006-01-02")
-	} else if _, err := time.Parse("2006-01-02", req.Date); err != nil {
+	} else if d, err := time.Parse("2006-01-02", req.Date); err != nil {
 		writeErr(w, 400, "date must be YYYY-MM-DD")
+		return
+	} else if d.After(time.Now().AddDate(0, 0, 1)) { // 1-day grace for timezones
+		writeErr(w, 400, "date cannot be in the future")
 		return
 	}
 	if len(req.Review) > 2000 {
