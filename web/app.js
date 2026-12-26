@@ -6,7 +6,6 @@
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const price = (n) => "₹".repeat(n);
   const fmt1 = (n) => (Math.round(n * 10) / 10).toFixed(1);
   const initials = (name) => name.split(" ").map((p) => p[0]).slice(0, 2).join("").toUpperCase();
   const firstName = (name) => name.split(" ")[0];
@@ -41,8 +40,9 @@
     return d.toLocaleDateString("en-IN", { day: "numeric", month: "short" });
   }
 
-  const sentLabel = { loved: "Loved it", fine: "It was fine", disliked: "Didn't like it" };
-  const sentVerb = { loved: "loved", fine: "thought was fine", disliked: "didn't love" };
+  const sentLabel = { loved: "Loved it", fine: "It was fine", disliked: "Didn't like it", want: "Wants to try" };
+  const sentVerb = { loved: "loved", fine: "thought was fine", disliked: "didn't love", want: "wants to try" };
+  const kindLabel = { restaurant: "Restaurant", cafe: "Café", fast_food: "Quick service", ice_cream: "Ice cream parlour" };
 
   // ---------- Icons ----------
   const I = {
@@ -82,7 +82,9 @@
   function restaurantCard(r, opts = {}) {
     const scoreBadge = r.myScore != null
       ? `<span class="score mine" title="Your score">${fmt1(r.myScore)}</span>`
-      : `<span class="score" title="Tastory score">${I.star}${fmt1(r.rating)}</span>`;
+      : r.communityScore != null
+        ? `<span class="score" title="Average of ${r.communityCount} member ranking${r.communityCount > 1 ? "s" : ""}">${I.star}${fmt1(r.communityScore)}</span>`
+        : `<span class="score new" title="No one has ranked this yet">Not ranked</span>`;
     return `
       <a class="rcard ${opts.landscape ? "landscape" : ""}" href="#/r/${r.id}">
         <div class="rcard-media">
@@ -91,13 +93,13 @@
             ${opts.rank ? `<span class="medal">${opts.rank}</span>` : scoreBadge}
             <button class="icon-btn ${r.saved ? "on" : ""}" data-save="${r.id}" aria-label="${r.saved ? "Remove from wishlist" : "Save to wishlist"}" aria-pressed="${r.saved}">${I.bookmark}</button>
           </div>
-          <div class="rcard-info">
-            <h3>${esc(r.name)}</h3>
-            <div class="meta">${esc(r.cuisine)}<span class="dot"></span>${esc(r.area)}<span class="dot"></span>${price(r.price)}</div>
-          </div>
+        </div>
+        <div class="rcard-info">
+          <h3>${esc(r.name)}</h3>
+          <div class="meta">${esc(r.cuisine)}<span class="dot"></span>${esc(r.area)}</div>
         </div>
         ${opts.remove ? `<button class="btn btn-sm btn-ghost" style="margin-top:10px" data-remove-item="${r.id}">${I.trash} Remove</button>` : ""}
-        ${opts.friends && r.friendCount ? `<div class="friends-note">${I.users.replace("<svg", '<svg width="15" height="15"')} ${r.friendCount} friend${r.friendCount > 1 ? "s" : ""} been here</div>` : ""}
+        ${opts.friends && r.friendCount ? `<div class="friends-note">${I.users.replace("<svg", '<svg width="15" height="15"')} ${r.friendCount} friend${r.friendCount > 1 ? "s" : ""} been or saved</div>` : ""}
       </a>`;
   }
 
@@ -153,6 +155,7 @@
     view.innerHTML = skeleton();
     try {
       await match[1](view, params, ...args);
+      view.insertAdjacentHTML("beforeend", `<footer class="site-foot"><span>Restaurant listings © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> (ODbL). Photos are illustrative, from Unsplash.</span><span>Tastory · Vijayawada</span></footer>`);
     } catch (err) {
       console.error(err);
       view.innerHTML = empty(I.close, "Something went wrong", err.message, `<button class="btn" onclick="location.reload()">Retry</button>`);
@@ -175,7 +178,6 @@
     const home = await api("/home");
     const hour = new Date().getHours();
     const greet = hour < 12 ? "Good morning" : hour < 17 ? "Good afternoon" : "Good evening";
-    const heroImg = home.trending[0]?.image || "";
     el.innerHTML = `
       <section class="hero">
         ${imgTag("https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1800&q=80", "", "hero-img")}
@@ -185,35 +187,34 @@
           <p>Remember every meal, rank the places you love and find your next favourite through people whose taste you trust.</p>
           <form class="search" id="home-search" role="search">
             ${I.search}
-            <input name="q" placeholder="Search biryani, ramen, Benz Circle…" aria-label="Search restaurants" autocomplete="off">
+            <input name="q" placeholder="Search biryani, tiffin, Benz Circle…" aria-label="Search restaurants" autocomplete="off">
             <button class="btn btn-accent btn-sm" type="submit">Search</button>
           </form>
         </div>
       </section>
 
       <section class="section">
-        <div class="section-head"><div><h2 class="h2">Trending in Vijayawada</h2><p>The most loved tables this week.</p></div><a class="link" href="#/discover">See all</a></div>
-        <div class="rail">${home.trending.map((r) => restaurantCard(r)).join("")}</div>
+        <div class="section-head"><div><h2 class="h2">Explore Vijayawada</h2><p>Places across the city, from tiffin centres to ice cream parlours. Rank them as you go.</p></div><a class="link" href="#/discover">See all</a></div>
+        <div class="rail">${home.explore.map((r) => restaurantCard(r)).join("")}</div>
       </section>
 
       <section class="section">
-        <div class="section-head"><div><h2 class="h2">Discover by cuisine</h2><p>From 6 a.m. tiffin to midnight gelato.</p></div></div>
+        <div class="section-head"><div><h2 class="h2">Discover by cuisine</h2><p>From early-morning tiffin to late-night falooda.</p></div></div>
         <div class="cuisines">${home.cuisines.map((c) => `
-          <a class="ctile" href="#/discover?cuisine=${encodeURIComponent(c.name)}">${imgTag(c.image, "")}<span>${esc(c.name)}</span><small>${c.count}</small></a>`).join("")}
+          <a class="ctile ${c.count ? "" : "empty-tile"}" href="#/discover?cuisine=${encodeURIComponent(c.name)}">${imgTag(c.image || cuisineFallback[c.name] || "", "")}<span>${esc(c.name)}</span><small>${c.count ? c.count + " places" : "None listed yet"}</small></a>`).join("")}
         </div>
       </section>
 
       <section class="section">
-        <div class="section-head"><div><h2 class="h2">Popular with friends</h2><p>Where the people you follow have been eating.</p></div><a class="link" href="#/social">Activity</a></div>
+        <div class="section-head"><div><h2 class="h2">Popular with friends</h2><p>Places the people you follow have been to or want to try.</p></div><a class="link" href="#/social">Activity</a></div>
         ${home.friends.length ? `<div class="rail wide">${home.friends.map(friendCard).join("")}</div>`
           : empty(I.users, "No friend activity yet", "Follow a few people to see where they're eating.", `<a class="btn" href="#/social">Find people</a>`)}
       </section>
 
       <section class="section">
-        <div class="section-head"><div><h2 class="h2">Curated collections</h2><p>Hand-picked guides to the city.</p></div><a class="link" href="#/wishlist?tab=collections">Your collections</a></div>
+        <div class="section-head"><div><h2 class="h2">Curated collections</h2><p>Guides to Vijayawada, grouped by what you're craving.</p></div><a class="link" href="#/wishlist?tab=collections">Your collections</a></div>
         <div class="rail wide">${home.collections.map(collectionCard).join("")}</div>
       </section>`;
-    void heroImg;
     $("#home-search").addEventListener("submit", (e) => {
       e.preventDefault();
       const q = new FormData(e.target).get("q").trim();
@@ -221,12 +222,19 @@
     });
   }
 
+  const unsplash = (id) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=800&q=70`;
+  const cuisineFallback = {
+    Japanese: unsplash("1579871494447-9811cf80d66c"),
+    Korean: unsplash("1590846406792-0adc7f938f1d"),
+    Mexican: unsplash("1565299585323-38d6b0865b47"),
+  };
+
   function friendCard(v) {
     return `
       <a class="fcard" href="#/r/${v.restaurant.id}">
         <div class="fcard-img">${imgTag(v.restaurant.image, v.restaurant.name)}</div>
         <div class="fcard-body">
-          <div class="who">${avatar(v.user)}<div><b>${esc(v.user.name)}</b><div class="meta">${relTime(v.createdAt)}</div></div>
+          <div class="who">${avatar(v.user)}<div><b>${esc(v.user.name)}</b><div class="meta">${v.sentiment === "want" ? "Wants to try · " : ""}${relTime(v.createdAt)}</div></div>
             ${v.score != null ? `<span class="score-ring ${v.sentiment}" style="margin-left:auto">${fmt1(v.score)}</span>` : ""}</div>
           <div class="h3">${esc(v.restaurant.name)}</div>
           <div class="meta">${esc(v.restaurant.cuisine)}<span class="dot"></span>${esc(v.restaurant.area)}</div>
@@ -239,7 +247,6 @@
     const f = {
       q: params.get("q") || "",
       cuisine: params.get("cuisine") || "",
-      price: params.get("price") || "",
       area: params.get("area") || "",
       sort: params.get("sort") || "",
       view: params.get("view") || "grid",
@@ -255,7 +262,7 @@
     el.innerHTML = `
       <div class="page-head">
         <div><div class="eyebrow">Discover</div><h1 class="h1" style="margin-top:8px">Find your next table</h1>
-          <p>${data.results.length} of the city's best restaurants, filtered your way.</p></div>
+          <p>${data.results.length} real places in Vijayawada, filtered your way.</p></div>
         <div class="seg" role="tablist">
           <button class="${f.view === "grid" ? "active" : ""}" data-view="grid">Grid</button>
           <button class="${f.view === "map" ? "active" : ""}" data-view="map">Map</button>
@@ -263,7 +270,7 @@
       </div>
       <div class="filters">
         <form class="search" id="disc-search" role="search" style="background:var(--bg-2)">
-          ${I.search}<input name="q" value="${esc(f.q)}" placeholder="Search by name, dish, cuisine or neighbourhood" aria-label="Search restaurants" autocomplete="off">
+          ${I.search}<input name="q" value="${esc(f.q)}" placeholder="Search by name, cuisine, neighbourhood or street" aria-label="Search restaurants" autocomplete="off">
           ${f.q ? `<button type="button" class="btn btn-sm btn-ghost" id="clear-q">Clear</button>` : ""}
         </form>
         <div class="filter-row">
@@ -271,11 +278,10 @@
           ${data.cuisines.map((c) => `<button class="pill ${f.cuisine === c ? "active" : ""}" data-cuisine="${esc(c)}">${esc(c)}</button>`).join("")}
         </div>
         <div class="filter-row">
-          ${[1, 2, 3, 4].map((p) => `<button class="pill ${f.price == p ? "active" : ""}" data-price="${p}">${price(p)}</button>`).join("")}
           <select class="select" id="area" aria-label="Neighbourhood"><option value="">All neighbourhoods</option>
             ${data.areas.map((a) => `<option ${f.area === a ? "selected" : ""}>${esc(a)}</option>`).join("")}</select>
-          <select class="select" id="sort" aria-label="Sort"><option value="">Top rated</option>
-            <option value="price" ${f.sort === "price" ? "selected" : ""}>Price: low to high</option>
+          <select class="select" id="sort" aria-label="Sort"><option value="">Most saved</option>
+            <option value="score" ${f.sort === "score" ? "selected" : ""}>Highest ranked</option>
             <option value="name" ${f.sort === "name" ? "selected" : ""}>Name A–Z</option></select>
         </div>
       </div>
@@ -283,7 +289,7 @@
 
     const results = $("#results", el);
     if (!data.results.length) {
-      results.innerHTML = empty(I.search, "No matches", "Try a different dish, cuisine or neighbourhood.", `<a class="btn" href="#/discover">Reset filters</a>`);
+      results.innerHTML = empty(I.search, "No matches", f.cuisine && !f.q && !f.area ? `No ${f.cuisine} places are listed in Vijayawada yet.` : "Try a different name, cuisine or neighbourhood.", `<a class="btn" href="#/discover">Reset filters</a>`);
     } else if (f.view === "map") {
       results.innerHTML = `<div class="map" id="map"></div>`;
       drawMap($("#map"), data.results);
@@ -294,7 +300,6 @@
     $("#disc-search", el).addEventListener("submit", (e) => { e.preventDefault(); setParam("q", new FormData(e.target).get("q").trim()); });
     $("#clear-q", el)?.addEventListener("click", () => setParam("q", ""));
     $$("[data-cuisine]", el).forEach((b) => b.addEventListener("click", () => setParam("cuisine", b.dataset.cuisine)));
-    $$("[data-price]", el).forEach((b) => b.addEventListener("click", () => setParam("price", f.price === b.dataset.price ? "" : b.dataset.price)));
     $$("[data-view]", el).forEach((b) => b.addEventListener("click", () => setParam("view", b.dataset.view)));
     $("#area", el).addEventListener("change", (e) => setParam("area", e.target.value));
     $("#sort", el).addEventListener("change", (e) => setParam("sort", e.target.value));
@@ -304,16 +309,18 @@
     if (!window.L) { node.innerHTML = `<div class="empty" style="border:0">Map unavailable offline.</div>`; return; }
     const map = L.map(node, { scrollWheelZoom: !opts.static, zoomControl: !opts.static, attributionControl: true });
     activeMap = map;
-    L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", {
+    L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", {
       maxZoom: 19, subdomains: "abcd",
       attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>',
     }).addTo(map);
     const pts = [];
     list.forEach((r) => {
-      const label = r.myScore != null ? fmt1(r.myScore) : fmt1(r.rating);
-      const icon = L.divIcon({ className: "", html: `<div class="pin ${r.myScore != null ? "mine" : ""}">${label}</div>`, iconSize: [36, 36], iconAnchor: [18, 18] });
+      const sc = r.myScore ?? r.communityScore;
+      const icon = sc != null
+        ? L.divIcon({ className: "", html: `<div class="pin ${r.myScore != null ? "mine" : ""}">${fmt1(sc)}</div>`, iconSize: [34, 34], iconAnchor: [17, 17] })
+        : L.divIcon({ className: "", html: `<div class="pin dot"></div>`, iconSize: [16, 16], iconAnchor: [8, 8] });
       const m = L.marker([r.lat, r.lng], { icon }).addTo(map);
-      m.bindPopup(`<a class="popup" href="#/r/${r.id}">${imgTag(r.image, r.name)}<span><b>${esc(r.name)}</b><span class="meta">${esc(r.cuisine)} · ${esc(r.area)} · ${price(r.price)}</span></span></a>`);
+      m.bindPopup(`<a class="popup" href="#/r/${r.id}">${imgTag(r.image, r.name)}<span><b>${esc(r.name)}</b><span class="meta">${esc(r.cuisine)} · ${esc(r.area)}</span></span></a>`);
       pts.push([r.lat, r.lng]);
     });
     if (pts.length === 1) map.setView(pts[0], 15);
@@ -328,9 +335,10 @@
       <section class="detail-hero">
         ${imgTag(r.image, r.name)}
         <button class="icon-btn back" onclick="history.length > 1 ? history.back() : (location.hash='#/discover')" aria-label="Back">${I.back}</button>
+        <span class="photo-note">Illustrative photo</span>
         <div class="detail-hero-body">
           <div>
-            <div class="eyebrow">${esc(r.cuisine)} · ${esc(r.area)}</div>
+            <div class="eyebrow">${esc(r.cuisine)} · ${esc(kindLabel[r.kind] || "Restaurant")} · ${esc(r.area)}</div>
             <h1 class="h1">${esc(r.name)}</h1>
             <div class="chips">${r.tags.map((t) => `<span class="chip">${esc(t)}</span>`).join("")}</div>
           </div>
@@ -345,17 +353,13 @@
       <div class="detail-grid">
         <div>
           <div class="stat-row">
-            <div class="stat"><b>${fmt1(r.rating)}</b><span>Tastory score</span></div>
+            <div class="stat"><b>${r.communityScore != null ? fmt1(r.communityScore) : "–"}</b><span>${r.communityScore != null ? `Tastory score · ${r.communityCount} ranking${r.communityCount > 1 ? "s" : ""}` : "No rankings yet"}</span></div>
             <div class="stat accent"><b>${r.myScore != null ? fmt1(r.myScore) : "–"}</b><span>${r.myScore != null ? "Your score" : "Not ranked yet"}</span></div>
-            <div class="stat"><b>${r.friendCount}</b><span>Friends been</span></div>
+            <div class="stat"><b>${r.friendCount}</b><span>Friends been or saved</span></div>
           </div>
           <section class="section" style="margin-top:36px">
             <h2 class="h2" style="margin-bottom:10px">About</h2>
-            <p class="sub" style="font-size:16px;margin:0">${esc(r.description)}</p>
-          </section>
-          <section class="section" style="margin-top:36px">
-            <h2 class="h2" style="margin-bottom:14px">What to order</h2>
-            <div class="chips">${r.signature.map((d) => `<span class="chip" style="height:34px;font-size:13.5px;color:var(--text)">${esc(d)}</span>`).join("")}</div>
+            <p class="sub" style="font-size:16px;margin:0">${esc(r.description)} ${r.communityScore == null ? "No one on Tastory has ranked it yet. Be the first." : ""}</p>
           </section>
           <section class="section" style="margin-top:40px">
             <div class="section-head"><h2 class="h2">Reviews</h2><span class="meta">${data.reviews.length} visit${data.reviews.length === 1 ? "" : "s"} logged</span></div>
@@ -366,9 +370,13 @@
         <aside>
           <div class="panel"><div class="kv">
             <div><span>Neighbourhood</span><b>${esc(r.area)}, ${esc(r.city)}</b></div>
-            <div><span>Price</span><b>${price(r.price)}</b></div>
-            <div><span>Hours</span><b style="text-align:right">${esc(r.hours)}</b></div>
-          </div></div>
+            ${r.address ? `<div><span>Address</span><b style="text-align:right">${esc(r.address)}</b></div>` : ""}
+            <div><span>Hours</span><b style="text-align:right">${r.hours ? esc(r.hours) : '<span class="muted" style="font-weight:500">Not listed</span>'}</b></div>
+            ${r.phone ? `<div><span>Phone</span><b><a href="tel:${esc(r.phone)}">${esc(r.phone)}</a></b></div>` : ""}
+            ${/^https?:\/\//.test(r.website || "") ? `<div><span>Website</span><b><a href="${esc(r.website)}" target="_blank" rel="noopener noreferrer">Visit site</a></b></div>` : ""}
+            <div><span>Directions</span><b><a href="https://www.openstreetmap.org/directions?to=${r.lat},${r.lng}" target="_blank" rel="noopener">Open map</a></b></div>
+          </div>
+          <p class="note" style="margin:16px 0 0">Listing from <a href="${esc(r.osm)}" target="_blank" rel="noopener" style="text-decoration:underline">OpenStreetMap</a>. Spotted a mistake? You can fix it there.</p></div>
           <div class="panel" style="padding:0;overflow:hidden"><div class="map sm" id="mini-map" style="border:0;border-radius:0"></div></div>
           ${friendReviews.length ? `<div class="panel"><div class="h3" style="margin-bottom:12px">Friends who've been</div>
             ${friendReviews.slice(0, 4).map((v) => `<a class="person" href="#/u/${v.user.id}">${avatar(v.user)}<div class="person-info"><b>${esc(v.user.name)}</b><span class="sent ${v.sentiment}">${sentLabel[v.sentiment]}</span></div></a>`).join("")}</div>` : ""}
@@ -422,7 +430,7 @@
           ${items.map((x) => `
             <a class="rank-row" href="#/r/${x.id}">
               <span class="rank-num">${x.rank}</span>${imgTag(x.image, x.name)}
-              <div><h4>${esc(x.name)}</h4><div class="meta">${esc(x.cuisine)}<span class="dot"></span>${esc(x.area)}<span class="dot"></span>${price(x.price)}</div></div>
+              <div><h4>${esc(x.name)}</h4><div class="meta">${esc(x.cuisine)}<span class="dot"></span>${esc(x.area)}</div></div>
               <span class="score-ring ${s}">${fmt1(x.score)}</span>
             </a>`).join("")}</div>`;
       }).join("");
@@ -569,7 +577,7 @@
       user: d.user, self: false, following: d.user.following,
       stats: [[d.user.visits, "Visits"], [d.ranked.length, "Ranked"], [d.user.followers, "Followers"]],
       top: d.ranked.slice(0, 3), cuisines, areas: [], collections: [],
-      extra: `<section class="section"><div class="section-head"><h2 class="h2">${esc(firstName(d.user.name))}'s recent visits</h2></div>${d.visits.map(feedItem).join("")}</section>`,
+      extra: `<section class="section"><div class="section-head"><h2 class="h2">${esc(firstName(d.user.name))}'s recent activity</h2></div>${d.visits.length ? d.visits.map(feedItem).join("") : empty(I.book, "No activity yet", "Nothing logged or saved so far.")}</section>`,
     });
   }
 
@@ -663,7 +671,7 @@
           </div></div>
         <div class="field"><label for="v-date">Date</label><input class="input" type="date" id="v-date" value="${today}" max="${today}" required></div>
         <div class="field"><label for="v-dishes">What did you order? <span class="muted">(comma separated)</span></label>
-          <input class="input" id="v-dishes" placeholder="${esc(r.signature.slice(0, 2).join(", "))}"></div>
+          <input class="input" id="v-dishes" placeholder="e.g. Chicken biryani, Mirchi bajji"></div>
         <div class="field"><label for="v-review">Notes</label><textarea class="textarea" id="v-review" maxlength="2000" placeholder="What made it memorable?"></textarea></div>
         <button class="btn btn-accent btn-block" type="submit" id="v-next" disabled>Continue</button>
       </form>`);

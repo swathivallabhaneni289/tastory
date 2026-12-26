@@ -9,6 +9,7 @@ Three coarse phases take Tastory from empty folder to a public, documented MVP w
 - [x] **Phase 1: Discovery Core** - Go API, JSON store, seed data, app shell, Home, Discover, Map, Wishlist, Detail
 - [x] **Phase 2: Diary, Rankings & Social** - Visit logging, pairwise rankings, collections, friends feed, profile
 - [x] **Phase 3: Docs & Release** - PRD, README, verification, GitHub repo
+- [x] **Phase 4: Real Data & Light Theme** - Real Vijayawada listings from OpenStreetMap, honest scoring, light visual theme
 
 ## Phase Details
 
@@ -51,6 +52,19 @@ Plans:
 Plans:
 - [x] 03-01: PRD, README, verify, publish
 
+### Phase 4: Real Data & Light Theme
+**Goal**: Replace fictional restaurants with real Vijayawada listings and switch to a light theme
+**Depends on**: Phase 3
+**Requirements**: DATA-02, UI-02
+**Success Criteria** (what must be TRUE):
+  1. Every restaurant is a real OpenStreetMap listing inside Vijayawada, with attribution
+  2. No seeded ratings or reviews of real businesses; scores come only from member rankings
+  3. The UI uses a light, warm palette throughout, including the map tiles
+**Plans**: 1 plan
+
+Plans:
+- [x] 04-01: OSM importer, seed loader, community scores, light theme, docs
+
 ## Progress
 
 | Phase | Plans Complete | Status | Completed |
@@ -58,3 +72,4 @@ Plans:
 | 1. Discovery Core | 1/1 | Complete | 2026-12-26 |
 | 2. Diary, Rankings & Social | 1/1 | Complete | 2026-12-26 |
 | 3. Docs & Release | 1/1 | Complete | 2026-12-26 |
+| 4. Real Data & Light Theme | 1/1 | Complete | 2026-12-26 |

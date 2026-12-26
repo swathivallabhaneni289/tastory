@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"log"
 	"math"
 	"os"
 	"path/filepath"
@@ -11,22 +12,26 @@ import (
 	"time"
 )
 
-// Restaurant is a place people can discover, save, visit and rank.
+// Restaurant is a real place people can discover, save, visit and rank.
+// Listings come from OpenStreetMap (see seed/vijayawada.json); Tastory adds
+// no ratings of its own: scores come only from members' rankings.
 type Restaurant struct {
 	ID          string   `json:"id"`
 	Name        string   `json:"name"`
 	Cuisine     string   `json:"cuisine"`
+	Kind        string   `json:"kind"`
 	Area        string   `json:"area"`
 	City        string   `json:"city"`
-	Price       int      `json:"price"` // 1–4
-	Rating      float64  `json:"rating"`
 	Lat         float64  `json:"lat"`
 	Lng         float64  `json:"lng"`
-	Image       string   `json:"image"`
+	Image       string   `json:"image"` // illustrative stock photo, not of the venue
 	Tags        []string `json:"tags"`
 	Description string   `json:"description"`
-	Signature   []string `json:"signature"`
 	Hours       string   `json:"hours"`
+	Address     string   `json:"address"`
+	Phone       string   `json:"phone,omitempty"`
+	Website     string   `json:"website,omitempty"`
+	OSM         string   `json:"osm"`
 }
 
 // User is a Tastory member. The MVP has one signed-in demo user (CurrentUserID).
@@ -67,10 +72,13 @@ type Data struct {
 	Visits      []Visit      `json:"visits"`
 	Collections []Collection `json:"collections"`
 	// Rankings[userID][sentiment] is an ordered list of restaurant IDs, best first.
-	Rankings map[string]map[string][]string `json:"rankings"`
-	Saved    map[string][]string            `json:"saved"`
-	Follows  map[string][]string            `json:"follows"`
-	Seq      int                            `json:"seq"`
+	Rankings map[string]map[string][]string  `json:"rankings"`
+	Saved    map[string][]string             `json:"saved"`
+	SavedAt  map[string]map[string]time.Time `json:"savedAt"`
+	Follows  map[string][]string             `json:"follows"`
+	Seq      int                             `json:"seq"`
+	// SeedVersion lets the server reseed when the bundled dataset changes.
+	SeedVersion int `json:"seedVersion"`
 }
 
 // Store is a JSON-file backed, mutex-guarded data store.
@@ -101,6 +109,11 @@ func OpenStore(path string) (*Store, error) {
 	}
 	if err := json.Unmarshal(b, &s.d); err != nil {
 		return nil, fmt.Errorf("parse %s: %w", path, err)
+	}
+	if s.d.SeedVersion != currentSeedVersion {
+		log.Printf("data file is from an older dataset (v%d); reseeding with v%d", s.d.SeedVersion, currentSeedVersion)
+		s.d = seedData()
+		return s, s.saveLocked()
 	}
 	return s, nil
 }
@@ -174,6 +187,21 @@ func (s *Store) scoreFor(userID, restaurantID string) (float64, string, bool) {
 		}
 	}
 	return 0, "", false
+}
+
+// communityScore averages every member's score for a restaurant.
+func (s *Store) communityScore(restaurantID string) (float64, int) {
+	sum, n := 0.0, 0
+	for uid := range s.d.Rankings {
+		if sc, _, ok := s.scoreFor(uid, restaurantID); ok {
+			sum += sc
+			n++
+		}
+	}
+	if n == 0 {
+		return 0, 0
+	}
+	return math.Round(sum/float64(n)*10) / 10, n
 }
 
 func positionScore(sent string, i, n int) float64 {

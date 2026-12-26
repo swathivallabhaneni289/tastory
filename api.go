@@ -4,7 +4,6 @@ import (
 	"encoding/json"
 	"net/http"
 	"sort"
-	"strconv"
 	"strings"
 	"time"
 )
@@ -15,7 +14,11 @@ type RestaurantView struct {
 	Saved       bool     `json:"saved"`
 	MyScore     *float64 `json:"myScore,omitempty"`
 	MySentiment string   `json:"mySentiment,omitempty"`
-	FriendCount int      `json:"friendCount"`
+	// Community is the average of members' ranking scores (nil until someone ranks it).
+	Community      *float64 `json:"communityScore,omitempty"`
+	CommunityCount int      `json:"communityCount"`
+	FriendCount    int      `json:"friendCount"` // followed people who visited or saved it
+	SaveCount      int      `json:"saveCount"`
 }
 
 // VisitView is a visit joined with its restaurant, author and derived score.
@@ -26,7 +29,7 @@ type VisitView struct {
 	Score      *float64   `json:"score,omitempty"`
 }
 
-var Cuisines = []string{"Indian", "Italian", "Chinese", "Japanese", "Korean", "Mexican", "Cafes", "Street Food", "Desserts"}
+var Cuisines = []string{"Indian", "Biryani", "Italian", "Chinese", "Japanese", "Korean", "Mexican", "Cafes", "Street Food", "Desserts", "Fast Food"}
 
 func (a *App) routes() http.Handler {
 	mux := http.NewServeMux()
@@ -74,15 +77,86 @@ func (a *App) view(r Restaurant) RestaurantView {
 	if sc, sent, ok := s.scoreFor(CurrentUserID, r.ID); ok {
 		v.MyScore, v.MySentiment = &sc, sent
 	}
+	if cs, n := s.communityScore(r.ID); n > 0 {
+		v.Community, v.CommunityCount = &cs, n
+	}
 	following := s.d.Follows[CurrentUserID]
 	seen := map[string]bool{}
 	for _, vi := range s.d.Visits {
-		if vi.RestaurantID == r.ID && contains(following, vi.UserID) && !seen[vi.UserID] {
+		if vi.RestaurantID == r.ID && contains(following, vi.UserID) {
 			seen[vi.UserID] = true
-			v.FriendCount++
 		}
 	}
+	for uid, list := range s.d.Saved {
+		if contains(list, r.ID) {
+			v.SaveCount++
+			if contains(following, uid) {
+				seen[uid] = true
+			}
+		}
+	}
+	v.FriendCount = len(seen)
 	return v
+}
+
+// popularity orders places by members' activity, then name.
+func (a *App) popularity(rs []Restaurant) {
+	score := map[string]int{}
+	for _, list := range a.store.d.Saved {
+		for _, id := range list {
+			score[id] += 2
+		}
+	}
+	for _, v := range a.store.d.Visits {
+		score[v.RestaurantID] += 3
+	}
+	// Tie-break on listing completeness (hours, address, phone, website), so
+	// well-documented places surface before bare map pins.
+	complete := func(r Restaurant) int {
+		n := 0
+		for _, f := range []string{r.Hours, r.Address, r.Phone, r.Website} {
+			if f != "" {
+				n++
+			}
+		}
+		return n
+	}
+	sort.SliceStable(rs, func(i, j int) bool {
+		if score[rs[i].ID] != score[rs[j].ID] {
+			return score[rs[i].ID] > score[rs[j].ID]
+		}
+		if ci, cj := complete(rs[i]), complete(rs[j]); ci != cj {
+			return ci > cj
+		}
+		return rs[i].Name < rs[j].Name
+	})
+}
+
+// activity returns followed users' visits plus "wants to try" saves, newest first.
+func (a *App) activity(userIDs []string) []VisitView {
+	s := a.store
+	out := []VisitView{}
+	for _, v := range s.d.Visits {
+		if contains(userIDs, v.UserID) {
+			out = append(out, a.visitView(v))
+		}
+	}
+	for _, uid := range userIDs {
+		u, _ := s.user(uid)
+		for _, rid := range s.d.Saved[uid] {
+			r, ok := s.restaurant(rid)
+			if !ok {
+				continue
+			}
+			at := s.d.SavedAt[uid][rid]
+			out = append(out, VisitView{
+				Visit:      Visit{ID: "s-" + uid + "-" + rid, UserID: uid, RestaurantID: rid, Sentiment: "want", Date: at.Format("2006-01-02"), CreatedAt: at, Dishes: []string{}},
+				Restaurant: r, User: u,
+			})
+		}
+	}
+	sort.SliceStable(out, func(i, j int) bool { return out[i].CreatedAt.After(out[j].CreatedAt) })
+	return out
 }
 
 func (a *App) views(rs []Restaurant) []RestaurantView {
@@ -128,28 +202,29 @@ func (a *App) getHome(w http.ResponseWriter, r *http.Request) {
 	s.mu.RLock()
 	defer s.mu.RUnlock()
 
-	trending := append([]Restaurant(nil), s.d.Restaurants...)
-	sort.SliceStable(trending, func(i, j int) bool { return trending[i].Rating > trending[j].Rating })
-	if len(trending) > 8 {
-		trending = trending[:8]
-	}
-
-	following := s.d.Follows[CurrentUserID]
-	var friendVisits []Visit
-	for _, v := range s.d.Visits {
-		if contains(following, v.UserID) {
-			friendVisits = append(friendVisits, v)
+	// Explore: most active places first, at most two per cuisine for variety.
+	all := append([]Restaurant(nil), s.d.Restaurants...)
+	a.popularity(all)
+	explore := []Restaurant{}
+	perCuisine := map[string]int{}
+	for _, r := range all {
+		if perCuisine[r.Cuisine] < 2 {
+			perCuisine[r.Cuisine]++
+			explore = append(explore, r)
+		}
+		if len(explore) == 10 {
+			break
 		}
 	}
-	sort.Slice(friendVisits, func(i, j int) bool { return friendVisits[i].CreatedAt.After(friendVisits[j].CreatedAt) })
+
 	friends := []VisitView{}
 	seen := map[string]bool{}
-	for _, v := range friendVisits {
+	for _, v := range a.activity(s.d.Follows[CurrentUserID]) {
 		if seen[v.RestaurantID] {
 			continue
 		}
 		seen[v.RestaurantID] = true
-		friends = append(friends, a.visitView(v))
+		friends = append(friends, v)
 		if len(friends) == 6 {
 			break
 		}
@@ -175,7 +250,7 @@ func (a *App) getHome(w http.ResponseWriter, r *http.Request) {
 	}
 
 	writeJSON(w, 200, map[string]any{
-		"trending":    a.views(trending),
+		"explore":     a.views(explore),
 		"friends":     friends,
 		"cuisines":    tiles,
 		"collections": a.collectionsWithCovers(true),
@@ -189,7 +264,6 @@ func (a *App) listRestaurants(w http.ResponseWriter, r *http.Request) {
 	q := strings.ToLower(strings.TrimSpace(r.URL.Query().Get("q")))
 	cuisine := r.URL.Query().Get("cuisine")
 	area := r.URL.Query().Get("area")
-	price, _ := strconv.Atoi(r.URL.Query().Get("price"))
 	sortBy := r.URL.Query().Get("sort")
 
 	out := []Restaurant{}
@@ -200,11 +274,8 @@ func (a *App) listRestaurants(w http.ResponseWriter, r *http.Request) {
 		if area != "" && rs.Area != area {
 			continue
 		}
-		if price > 0 && rs.Price != price {
-			continue
-		}
 		if q != "" {
-			hay := strings.ToLower(rs.Name + " " + rs.Cuisine + " " + rs.Area + " " + strings.Join(rs.Tags, " ") + " " + strings.Join(rs.Signature, " "))
+			hay := strings.ToLower(rs.Name + " " + rs.Cuisine + " " + rs.Area + " " + strings.Join(rs.Tags, " ") + " " + rs.Address)
 			if !strings.Contains(hay, q) {
 				continue
 			}
@@ -212,12 +283,19 @@ func (a *App) listRestaurants(w http.ResponseWriter, r *http.Request) {
 		out = append(out, rs)
 	}
 	switch sortBy {
-	case "price":
-		sort.SliceStable(out, func(i, j int) bool { return out[i].Price < out[j].Price })
 	case "name":
 		sort.SliceStable(out, func(i, j int) bool { return out[i].Name < out[j].Name })
+	case "score":
+		sort.SliceStable(out, func(i, j int) bool {
+			si, ni := a.store.communityScore(out[i].ID)
+			sj, nj := a.store.communityScore(out[j].ID)
+			if (ni > 0) != (nj > 0) {
+				return ni > 0
+			}
+			return si > sj
+		})
 	default:
-		sort.SliceStable(out, func(i, j int) bool { return out[i].Rating > out[j].Rating })
+		a.popularity(out)
 	}
 	areas := []string{}
 	for _, rs := range s.d.Restaurants {
@@ -251,6 +329,7 @@ func (a *App) getRestaurant(w http.ResponseWriter, r *http.Request) {
 			similar = append(similar, o)
 		}
 	}
+	sort.SliceStable(similar, func(i, j int) bool { return similar[i].Area == rs.Area && similar[j].Area != rs.Area })
 	if len(similar) > 4 {
 		similar = similar[:4]
 	}
@@ -281,8 +360,17 @@ func (a *App) setSaved(w http.ResponseWriter, r *http.Request, save bool) {
 		s.d.Saved = map[string][]string{}
 	}
 	list := remove(s.d.Saved[CurrentUserID], id)
+	if s.d.SavedAt == nil {
+		s.d.SavedAt = map[string]map[string]time.Time{}
+	}
+	if s.d.SavedAt[CurrentUserID] == nil {
+		s.d.SavedAt[CurrentUserID] = map[string]time.Time{}
+	}
 	if save {
 		list = append([]string{id}, list...)
+		s.d.SavedAt[CurrentUserID][id] = time.Now().UTC()
+	} else {
+		delete(s.d.SavedAt[CurrentUserID], id)
 	}
 	s.d.Saved[CurrentUserID] = list
 	if err := s.saveLocked(); err != nil {
@@ -414,7 +502,9 @@ func (a *App) createVisit(w http.ResponseWriter, r *http.Request) {
 	s.d.Visits = append(s.d.Visits, v)
 	s.placeInRanking(CurrentUserID, req.RestaurantID, req.Sentiment, req.Position)
 	// A visited place leaves the wishlist.
-	s.d.Saved[CurrentUserID] = remove(s.d.Saved[CurrentUserID], req.RestaurantID)
+	if s.d.Saved != nil {
+		s.d.Saved[CurrentUserID] = remove(s.d.Saved[CurrentUserID], req.RestaurantID)
+	}
 	if err := s.saveLocked(); err != nil {
 		writeErr(w, 500, err.Error())
 		return
@@ -445,7 +535,7 @@ func (a *App) deleteVisit(w http.ResponseWriter, r *http.Request) {
 			stillVisited = true
 		}
 	}
-	if !stillVisited {
+	if !stillVisited && s.d.Rankings[CurrentUserID] != nil {
 		for _, sent := range Sentiments {
 			s.d.Rankings[CurrentUserID][sent] = remove(s.d.Rankings[CurrentUserID][sent], rid)
 		}
@@ -461,15 +551,7 @@ func (a *App) getFeed(w http.ResponseWriter, r *http.Request) {
 	s := a.store
 	s.mu.RLock()
 	defer s.mu.RUnlock()
-	following := s.d.Follows[CurrentUserID]
-	out := []VisitView{}
-	for _, v := range s.d.Visits {
-		if contains(following, v.UserID) {
-			out = append(out, a.visitView(v))
-		}
-	}
-	sort.SliceStable(out, func(i, j int) bool { return out[i].CreatedAt.After(out[j].CreatedAt) })
-	writeJSON(w, 200, out)
+	writeJSON(w, 200, a.activity(s.d.Follows[CurrentUserID]))
 }
 
 type userView struct {
@@ -517,14 +599,7 @@ func (a *App) getUser(w http.ResponseWriter, r *http.Request) {
 		writeErr(w, 404, "user not found")
 		return
 	}
-	visits := []VisitView{}
-	for _, v := range s.d.Visits {
-		if v.UserID == u.ID {
-			visits = append(visits, a.visitView(v))
-		}
-	}
-	sort.SliceStable(visits, func(i, j int) bool { return visits[i].CreatedAt.After(visits[j].CreatedAt) })
-	writeJSON(w, 200, map[string]any{"user": a.userView(u), "ranked": a.rankedList(u.ID), "visits": visits})
+	writeJSON(w, 200, map[string]any{"user": a.userView(u), "ranked": a.rankedList(u.ID), "visits": a.activity([]string{u.ID})})
 }
 
 func (a *App) setFollow(w http.ResponseWriter, r *http.Request, follow bool) {

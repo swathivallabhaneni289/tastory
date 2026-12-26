@@ -1,0 +1,302 @@
+// Command osmimport turns an OpenStreetMap Overpass export of Vijayawada
+// eateries into Tastory's seed file (seed/vijayawada.json).
+//
+// Fetch the input (free, no key):
+//
+//	curl -s --data-urlencode 'data=[out:json][timeout:60];(nwr["amenity"~"^(restaurant|cafe|fast_food|ice_cream)$"]["name"](16.45,80.57,16.57,80.72););out center tags;' \
+//	  https://overpass-api.de/api/interpreter -o vja.json
+//	go run ./cmd/osmimport vja.json > seed/vijayawada.json
+//
+// Data © OpenStreetMap contributors, available under the ODbL.
+package main
+
+import (
+	"encoding/json"
+	"fmt"
+	"hash/fnv"
+	"math"
+	"os"
+	"regexp"
+	"sort"
+	"strings"
+)
+
+type element struct {
+	Type   string                      `json:"type"`
+	ID     int64                       `json:"id"`
+	Lat    float64                     `json:"lat"`
+	Lon    float64                     `json:"lon"`
+	Center *struct{ Lat, Lon float64 } `json:"center"`
+	Tags   map[string]string           `json:"tags"`
+}
+
+type out struct {
+	ID          string   `json:"id"`
+	Name        string   `json:"name"`
+	Cuisine     string   `json:"cuisine"`
+	Kind        string   `json:"kind"`
+	Area        string   `json:"area"`
+	City        string   `json:"city"`
+	Lat         float64  `json:"lat"`
+	Lng         float64  `json:"lng"`
+	Image       string   `json:"image"`
+	Tags        []string `json:"tags"`
+	Description string   `json:"description"`
+	Hours       string   `json:"hours"`
+	Address     string   `json:"address"`
+	Phone       string   `json:"phone,omitempty"`
+	Website     string   `json:"website,omitempty"`
+	OSM         string   `json:"osm"`
+}
+
+type area struct {
+	Name     string
+	Lat, Lng float64
+}
+
+// Approximate centres of Vijayawada neighbourhoods.
+var areas = []area{
+	{"Benz Circle", 16.4996, 80.6560}, {"MG Road", 16.5065, 80.6400}, {"Governorpet", 16.5130, 80.6240},
+	{"Labbipet", 16.5040, 80.6450}, {"Patamata", 16.4935, 80.6640}, {"Moghalrajpuram", 16.5085, 80.6510},
+	{"Gunadala", 16.5210, 80.6620}, {"Bhavanipuram", 16.5300, 80.5950}, {"One Town", 16.5180, 80.6100},
+	{"Gandhinagar", 16.5160, 80.6290}, {"Kanuru", 16.4850, 80.6930}, {"Suryaraopet", 16.5110, 80.6330},
+	{"Ajit Singh Nagar", 16.5350, 80.6400}, {"Satyanarayanapuram", 16.5250, 80.6330}, {"Auto Nagar", 16.4890, 80.6780},
+	{"Krishna Lanka", 16.5000, 80.6230}, {"Ramavarappadu", 16.5150, 80.6850}, {"Payakapuram", 16.5450, 80.6550},
+	{"Gollapudi", 16.5380, 80.5800}, {"Poranki", 16.4720, 80.7050},
+}
+
+var (
+	// Names that don't identify a specific place.
+	generic  = regexp.MustCompile(`(?i)^(restaurant|restorant|cafe|canteen|tiffins?|tiffin (centre|center|spot)|fast food( cent(er|re)| unit)?|tea (shop|point|coffee)|coffee (shop|cup)|chat( point| and drink)?|pani puri|chicken shop|ice cream (point|shop)|halim|haleem|catering stall|juice.*|fresh.*juice|fruit.*juice|coconut.*|sugar ?can.*|family restaurant|food in|old toll gate road|m\.?k\.?r complex|raj towers|bernard floods|party place|good morning|seven days|barbeque|tea coffee|coff|brew|harsha|ramu|syed|tuba|alfa|k hotel)$`)
+	skipKind = regexp.MustCompile(`(?i)juice|frozen_yogurt|beef|coconut|sugar ?cane|catering|recreational|chicken shop|chiken center|bajji punugu bandi|anna canteen`)
+
+	reDessert  = regexp.MustCompile(`(?i)ice ?cream|falooda|faludha|sweet|kova|bakery|bake|waffle|chocolate|baskin|ibaco|cream stone|gelato|milk ?shake|thick ?shake|froffles|dessert|badam milk|roll over|iceberg|kingdom ice|yaminer|amul|mittai`)
+	reCafe     = regexp.MustCompile(`(?i)coffee|caf[eé]|caff|brew|chai|\btea\b|starbucks|irani`)
+	reItalian  = regexp.MustCompile(`(?i)pizza|domino|mamamiya|italian|velvet crust`)
+	reChinese  = regexp.MustCompile(`(?i)chin(e|a)se|chainese|manchurian|noodle|nan ?king|momo|wok`)
+	reJapanese = regexp.MustCompile(`(?i)sushi|japanese|ramen`)
+	reKorean   = regexp.MustCompile(`(?i)korean`)
+	reMexican  = regexp.MustCompile(`(?i)mexican|taco|burrito`)
+	reFast     = regexp.MustCompile(`(?i)\bkfc\b|mcdonald|burger|subway|sandwich|shakes|fried chicken|bfc|frankie|tibbs`)
+	reStreet   = regexp.MustCompile(`(?i)chat|chaat|pani ?puri|bajji|punugu|samosa|pav bhaji|ragada|hot chips|shawarma|shavarma|khichdi|kichidi|fast ?food|food ?(junction|plaza|hub|corner|on wheel)|pulka|curry point|curries point|curry shop`)
+	reBiryani  = regexp.MustCompile(`(?i)biryani|biriyani|briyani|mandi|paradise|bawarchi|kalyani`)
+	reTiffin   = regexp.MustCompile(`(?i)tiffin|tiffen|tiffine|idly|idli|dosa|breakfast|mess\b|bhavan|bhawan|vilas|filter coffee`)
+)
+
+var images = map[string][]string{
+	"Indian":      {"1585937421612-70a008356fbe", "1596797038530-2c107229654b", "1565557623262-b51c2513a641", "1630383249896-424e482df921"},
+	"Biryani":     {"1563379091339-03b21ab4a4f8", "1589302168068-964664d93dc0", "1631515243349-e0cb75fb8d3a"},
+	"Italian":     {"1565299624946-b28f40a0ae38", "1574071318508-1cdbab80d002", "1621996346565-e3dbc646d9a9"},
+	"Chinese":     {"1525755662778-989d0524087e", "1512058564366-18510be2db19", "1563245372-f21724e3856d"},
+	"Japanese":    {"1579871494447-9811cf80d66c", "1569718212165-3a8278d5f624"},
+	"Korean":      {"1590846406792-0adc7f938f1d", "1617093727343-374698b1b08d"},
+	"Mexican":     {"1565299585323-38d6b0865b47", "1551504734-5ee1c4a1479b"},
+	"Cafes":       {"1501339847302-ac426a4a7cbb", "1495474472287-4d71bcdd2085", "1534422298391-e4f8c172dddb", "1559339352-11d035aa65de"},
+	"Street Food": {"1601050690597-df0568f70950", "1606491956689-2ea866880c84", "1603133872878-684f208fb84b"},
+	"Desserts":    {"1488477181946-6428a0291777", "1567188040759-fb8a883dc6d8", "1551024601-bec78aea704b"},
+	"Fast Food":   {"1550547660-d9450f859349", "1546069901-ba9599a7e63c"},
+}
+
+func classify(name, cuisine, amenity string) (string, []string) {
+	s := name + " " + strings.ReplaceAll(cuisine, ";", " ")
+	var tags []string
+	switch {
+	case amenity == "cafe" && regexp.MustCompile(`(?i)caf[eé]|coffee`).MatchString(name):
+		return "Cafes", tags
+	case amenity == "ice_cream" || reDessert.MatchString(s):
+		return "Desserts", tags
+	case reJapanese.MatchString(name):
+		return "Japanese", tags
+	case reKorean.MatchString(name):
+		return "Korean", tags
+	case reMexican.MatchString(name):
+		return "Mexican", tags
+	case reBiryani.MatchString(name):
+		if strings.Contains(strings.ToLower(name), "mandi") {
+			tags = append(tags, "Arabian mandi")
+		}
+		return "Biryani", tags
+	case reTiffin.MatchString(s) && !reCafe.MatchString(name):
+		return "Indian", append(tags, "Tiffin & breakfast")
+	case reItalian.MatchString(name) || (cuisine == "pizza" && !reCafe.MatchString(name)):
+		return "Italian", append(tags, "Pizza")
+	case reChinese.MatchString(name):
+		return "Chinese", tags
+	case reFast.MatchString(s):
+		return "Fast Food", tags
+	case amenity == "cafe" || reCafe.MatchString(name):
+		return "Cafes", tags
+	case reStreet.MatchString(name) || amenity == "fast_food":
+		return "Street Food", tags
+	}
+	if strings.Contains(cuisine, "barbecue") || strings.Contains(strings.ToLower(name), "barbeque") || strings.Contains(strings.ToLower(name), "grill") {
+		tags = append(tags, "Barbecue")
+	}
+	if strings.Contains(cuisine, "regional") || strings.Contains(cuisine, "rayalaseema") || regexp.MustCompile(`(?i)andhra|ruchulu|bhoj|kodi|karam|telugu|attarillu|podh?arillu`).MatchString(name) {
+		tags = append(tags, "Andhra")
+	}
+	if regexp.MustCompile(`(?i)dhaba|dabha|punjabi`).MatchString(name) {
+		tags = append(tags, "North Indian")
+	}
+	return "Indian", tags
+}
+
+func nearest(lat, lng float64) (string, float64) {
+	best, bd := "", math.MaxFloat64
+	for _, a := range areas {
+		dy := (lat - a.Lat) * 111
+		dx := (lng - a.Lng) * 111 * math.Cos(lat*math.Pi/180)
+		if d := math.Hypot(dx, dy); d < bd {
+			best, bd = a.Name, d
+		}
+	}
+	return best, bd
+}
+
+func titleCase(s string) string {
+	if strings.ToLower(s) != s {
+		return s // has capitals already (e.g. KFC): trust it
+	}
+	words := strings.Fields(strings.ToLower(s))
+	for i, w := range words {
+		words[i] = strings.ToUpper(w[:1]) + w[1:]
+	}
+	return strings.Join(words, " ")
+}
+
+func pick(list []string, key string) string {
+	h := fnv.New32a()
+	h.Write([]byte(key))
+	return "https://images.unsplash.com/photo-" + list[int(h.Sum32())%len(list)] + "?auto=format&fit=crop&w=1200&q=80"
+}
+
+var kindLabel = map[string]string{"restaurant": "restaurant", "cafe": "café", "fast_food": "quick-service spot", "ice_cream": "ice cream parlour"}
+
+func main() {
+	if len(os.Args) != 2 {
+		fmt.Fprintln(os.Stderr, "usage: osmimport overpass.json > seed/vijayawada.json")
+		os.Exit(2)
+	}
+	b, err := os.ReadFile(os.Args[1])
+	if err != nil {
+		fmt.Fprintln(os.Stderr, err)
+		os.Exit(1)
+	}
+	var in struct{ Elements []element }
+	if err := json.Unmarshal(b, &in); err != nil {
+		fmt.Fprintln(os.Stderr, err)
+		os.Exit(1)
+	}
+
+	seen := map[string]bool{}
+	var res []out
+	for _, e := range in.Elements {
+		t := e.Tags
+		name := strings.TrimSpace(t["name"])
+		lat, lng := e.Lat, e.Lon
+		if e.Center != nil {
+			lat, lng = e.Center.Lat, e.Center.Lon
+		}
+		addr := strings.ToLower(t["addr:street"] + " " + t["addr:suburb"] + " " + t["addr:city"] + " " + name)
+		switch {
+		case name == "" || len(name) < 3 || generic.MatchString(name):
+			continue
+		case skipKind.MatchString(t["cuisine"]) || skipKind.MatchString(name):
+			continue
+		case strings.Contains(addr, "tadepal") || strings.Contains(addr, "tadeppal") || strings.Contains(addr, "kunchanapalli") || strings.Contains(addr, "nidamanuru"):
+			continue // across the river / outside city limits
+		case lat < 16.497 && lng < 80.625: // south bank of the Krishna (Tadepalli)
+			continue
+		case lng > 80.705 || lat > 16.56:
+			continue
+		}
+		key := strings.ToLower(regexp.MustCompile(`[^a-z0-9]`).ReplaceAllString(strings.ToLower(name), ""))
+		if seen[key] {
+			continue // one entry per name (chains keep their first branch)
+		}
+		seen[key] = true
+
+		ar, dist := nearest(lat, lng)
+		if dist > 3.5 {
+			continue
+		}
+		name = titleCase(name)
+		cuisine, tags := classify(name, t["cuisine"], t["amenity"])
+		kind := kindLabel[t["amenity"]]
+		desc := fmt.Sprintf("%s %s in %s, Vijayawada.", article(cuisine), strings.TrimSpace(cuisineNoun(cuisine)+" "+kind), ar)
+		desc = strings.ToUpper(desc[:1]) + desc[1:]
+		var addrParts []string
+		for _, k := range []string{"addr:housenumber", "addr:street", "addr:suburb"} {
+			if v := strings.TrimSpace(t[k]); v != "" {
+				addrParts = append(addrParts, v)
+			}
+		}
+		if tags == nil {
+			tags = []string{}
+		}
+		res = append(res, out{
+			Name: name, Cuisine: cuisine, Kind: t["amenity"], Area: ar, City: "Vijayawada",
+			Lat: math.Round(lat*1e5) / 1e5, Lng: math.Round(lng*1e5) / 1e5,
+			Image: pick(images[cuisine], name), Tags: tags, Description: desc,
+			Hours: t["opening_hours"], Address: strings.Join(addrParts, ", "),
+			Phone: firstNonEmpty(t["phone"], t["contact:phone"]), Website: firstNonEmpty(t["website"], t["contact:website"]),
+			OSM: fmt.Sprintf("https://www.openstreetmap.org/%s/%d", e.Type, e.ID),
+		})
+	}
+	sort.Slice(res, func(i, j int) bool { return res[i].Name < res[j].Name })
+	for i := range res {
+		res[i].ID = fmt.Sprintf("r%d", i+1)
+	}
+	enc := json.NewEncoder(os.Stdout)
+	enc.SetIndent("", "  ")
+	enc.SetEscapeHTML(false)
+	if err := enc.Encode(map[string]any{
+		"source":      "OpenStreetMap via Overpass API",
+		"license":     "Data © OpenStreetMap contributors, ODbL 1.0 (https://opendatacommons.org/licenses/odbl/)",
+		"restaurants": res,
+	}); err != nil {
+		fmt.Fprintln(os.Stderr, err)
+		os.Exit(1)
+	}
+	counts := map[string]int{}
+	for _, r := range res {
+		counts[r.Cuisine]++
+	}
+	fmt.Fprintf(os.Stderr, "%d places: %v\n", len(res), counts)
+}
+
+func cuisineNoun(c string) string {
+	switch c {
+	case "Cafes":
+		return ""
+	case "Desserts":
+		return "dessert"
+	case "Street Food":
+		return "street food"
+	case "Fast Food":
+		return "fast food"
+	case "Biryani":
+		return "biryani"
+	}
+	return c
+}
+
+func article(c string) string {
+	n := strings.ToLower(cuisineNoun(c))
+	if n == "" {
+		return "a"
+	}
+	if strings.ContainsRune("aeiou", rune(n[0])) {
+		return "an"
+	}
+	return "a"
+}
+
+func firstNonEmpty(v ...string) string {
+	for _, s := range v {
+		if s != "" {
+			return s
+		}
+	}
+	return ""
+}

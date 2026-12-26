@@ -25,8 +25,8 @@ See `.planning/REQUIREMENTS.md`.
 
 ## Context
 - Launch city: Vijayawada, Andhra Pradesh (Benz Circle, MG Road, Governorpet, Labbipet, Patamata, Moghalrajpuram, Gunadala, Bhavanipuram).
-- Restaurant names in seed data are fictional; neighbourhoods are real.
-- Visual direction: dark, cinematic, editorial (#080808 base, amber accent, Inter type).
+- Restaurant listings are real (OpenStreetMap, ODbL); demo people are fictional and seed no opinions about real businesses.
+- Visual direction: light, warm, editorial (#FAF8F4 base, amber accent, Inter type).
 
 ## Constraints
 - **Timebox**: ~60 minutes to a working MVP.
@@ -41,6 +41,8 @@ See `.planning/REQUIREMENTS.md`.
 | JSON file store with mutex | No CGO, no DB server, portable | — Pending |
 | Vanilla JS hash-router SPA | No Node toolchain, embedded in binary | — Pending |
 | Pairwise-comparison ranking | Rankings feel personal and relative, not just star counts | — Pending |
+| Real OSM listings, no seeded scores | User asked for real Vijayawada restaurants; inventing opinions about real businesses would mislead | ✓ Good |
+| Light theme | User preference | ✓ Good |
 
 ---
 *Last updated: 2026-12-26 after initialization*

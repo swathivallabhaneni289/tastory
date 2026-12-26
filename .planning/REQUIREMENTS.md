@@ -36,6 +36,10 @@
 ### Profile
 - [x] **PROF-01**: Profile with stats (visits, ranked, cuisines, top 3), taste profile
 
+### Data & Theme (added 2026-12-26)
+- [x] **DATA-02**: Real Vijayawada listings from OpenStreetMap with ODbL attribution; no invented ratings for real businesses
+- [x] **UI-02**: Light, warm visual theme
+
 ### Persistence
 - [x] **DATA-01**: All user actions persist across server restarts
 
@@ -58,6 +62,7 @@
 | DATA-01, NAV-01, NAV-02, HOME-01..05, DISC-01, DISC-02, WISH-01 | Phase 1 | Complete |
 | DIARY-01, DIARY-02, RANK-01, COLL-01, SOC-01, SOC-02, PROF-01 | Phase 2 | Complete |
 | (docs + release) | Phase 3 | Complete |
+| DATA-02, UI-02 | Phase 4 | Complete |
 
 ---
 *Last updated: 2026-12-26*

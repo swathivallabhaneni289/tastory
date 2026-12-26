@@ -5,7 +5,7 @@
 | **Product** | Tastory: social restaurant discovery |
 | **Version** | MVP v0.1 |
 | **Launch market** | Vijayawada, Andhra Pradesh, India |
-| **Status** | MVP built; in validation |
+| **Status** | MVP built with real Vijayawada listings; in validation |
 | **Last updated** | 26 December 2026 |
 
 ---
@@ -84,24 +84,24 @@ Scores spread out by linear interpolation within the band. Every new visit can m
 | ID | Requirement | Acceptance criteria |
 |---|---|---|
 | HOME-01 | Personalised greeting and search | Greeting uses the time of day and the user's first name; submitting search opens Discover with the query |
-| HOME-02 | Trending in Vijayawada | Top-rated restaurants as image-led cards: name, cuisine, area, price, score and a save button |
-| HOME-03 | Discover by cuisine | 9 tiles (Indian, Italian, Chinese, Japanese, Korean, Mexican, Cafes, Street Food, Desserts) that link to filtered Discover |
-| HOME-04 | Popular with friends | Most recent friend visits, one per restaurant, with the friend, their score and their review |
-| HOME-05 | Curated collections | Editorial guides such as *Best biryani in Vijayawada*, *Hidden gems*, *Best brunch spots*, *Date night* and *Late-night cravings* |
+| HOME-02 | Explore Vijayawada | Image-led cards (name, cuisine, area, score and a save button), ordered by member activity, at most two per cuisine |
+| HOME-03 | Discover by cuisine | Tiles for Indian, Biryani, Italian, Chinese, Japanese, Korean, Mexican, Cafes, Street Food, Desserts and Fast Food, each with a count. Cuisines with no listings say *None listed yet* |
+| HOME-04 | Popular with friends | Most recent friend activity (visits or *wants to try*), one per restaurant |
+| HOME-05 | Curated collections | Topic guides such as *Biryani in Vijayawada*, *Tiffin & breakfast*, *Cafés & coffee*, *Sweets & ice cream*, *Street food & chaat* and *Andhra meals*. They group places by type and make no claims about quality |
 
 ### 7.3 Discover (DISC)
 | ID | Requirement | Acceptance criteria |
 |---|---|---|
-| DISC-01 | Full-text search across name, cuisine, area, tags and signature dishes | "biryani" returns all biryani spots; "Benz Circle" returns places in that area |
-| DISC-02 | Filters: cuisine, price (₹–₹₹₹₹) and neighbourhood; sort by rating, price or name | Filters combine, are kept in the URL, and can be shared |
-| DISC-03 | Map view | Dark map with score pins; your own scored places are highlighted; each popup links to the detail page |
+| DISC-01 | Full-text search across name, cuisine, area, tags and street address | "biryani" returns all biryani spots; "Benz Circle" returns places in that area |
+| DISC-02 | Filters: cuisine and neighbourhood; sort by most saved, highest ranked or name | Filters combine, are kept in the URL, and can be shared |
+| DISC-03 | Map view | Light map; ranked places show score pins and unranked places show small dots; your own scored places are highlighted; each popup links to the detail page |
 
 ### 7.4 Restaurant detail (REST)
 | ID | Requirement | Acceptance criteria |
 |---|---|---|
 | REST-01 | Hero image, cuisine, area, tags | Visible above the fold |
-| REST-02 | Tastory score, your score and how many friends have been | Shown as three stat blocks |
-| REST-03 | About, what to order, hours, price and a mini-map | All present |
+| REST-02 | Tastory score (the average of member rankings, or "No rankings yet"), your score, and how many friends have been or saved it | Shown as three stat blocks |
+| REST-03 | About, address, hours, phone, website, directions, a mini-map and a link to the OpenStreetMap listing | Shown when the listing has the data; otherwise "Not listed" |
 | REST-04 | Reviews from all visits, newest first | Each shows sentiment, score, dishes and notes |
 | REST-05 | Actions: log a visit, save, add to a collection | All persist |
 
@@ -155,11 +155,12 @@ Scores spread out by linear interpolation within the band. Every new visit can m
 ## 9. Design principles
 
 - **Cinematic and editorial.** Photography leads; the interface frames it.
-- **Dark and restrained.** Surfaces are `#080808`, `#101010`, `#171717` and `#202020`, with text in `#FFFFFF`, `#A0A0A0` and `#6F6F6F`.
-- **One warm accent.** Amber `#D9893D`, used sparingly for scores, primary actions and the active state.
+- **Light and warm.** A paper-toned background `#FAF8F4`, white cards, hairline borders `#EBE6DD` and soft shadows. Text is `#16130F`, `#5F5A53` and `#958E84`.
+- **One warm accent.** Amber `#C8691B`, used sparingly for scores, primary actions and the active state.
 - **Inter** type: bold, tight headings with quiet metadata.
 - **Pill buttons, rounded cards, subtle borders,** and gentle hover zoom and page fade-ins.
 - **No** heavy gradients, cartoon illustrations, emoji-heavy UI or delivery-app look.
+- **Honest data.** Real listings never carry invented scores; stock photos are labelled *Illustrative photo*.
 
 ## 10. Success metrics
 
@@ -188,12 +189,14 @@ Scores spread out by linear interpolation within the band. Every new visit can m
 |---|---|
 | Cold start: an empty diary feels lifeless | Curated collections and a friends' feed give value from day one |
 | Comparison fatigue | Binary insertion keeps questions logarithmic; "Too close to call" exits early |
-| Data quality for restaurants | Start with a hand-curated city dataset; add user-submitted places later, with moderation |
-| Image licensing | MVP uses Unsplash images under the Unsplash License; move to user and partner photos later |
+| Data quality for restaurants | Listings come from OpenStreetMap, cleaned by `cmd/osmimport`. Corrections go upstream to OpenStreetMap, and user-submitted places come later, with moderation |
+| Image licensing | MVP uses Unsplash images under the Unsplash License, labelled as illustrative; move to user and venue photos later |
 
 **Open questions:** Should scores be public by default? Should friends' scores be weighted by taste similarity? How do we handle chains with many branches?
 
 ## 13. Assumptions
 
-- Restaurant names in the seed data are **fictional**. Neighbourhoods and coordinates are real places in Vijayawada.
-- The MVP runs as a single signed-in demo user (`Ananya Rao`) with seeded friends.
+- **Restaurant listings are real.** There are 275 Vijayawada places from OpenStreetMap (© OpenStreetMap contributors, ODbL), each with a name, location, cuisine and nearest neighbourhood.
+- **No invented opinions.** The seed contains no ratings, reviews or rankings of real businesses. Scores appear only after members log visits.
+- **Demo people are fictional.** The MVP runs as a single signed-in demo user (`Ananya Rao`) with six fictional friends, whose seeded activity is limited to places they want to try.
+- **Coverage follows OpenStreetMap.** Some cuisines (Japanese, Korean, Mexican) have no Vijayawada listings yet.

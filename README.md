@@ -4,7 +4,7 @@
 
 **Rank, remember and share where you eat.**
 
-A social restaurant discovery app. Log your meals, rank places head-to-head, keep a wishlist, build collections and see where your friends are eating. Launching in **Vijayawada**.
+A social restaurant discovery app. Log your meals, rank places head-to-head, keep a wishlist, build collections and see where your friends are eating. Launching in **Vijayawada** with **275 real places** from OpenStreetMap.
 
 ![Go](https://img.shields.io/badge/Go-1.22%2B-00ADD8?logo=go&logoColor=white)
 ![Dependencies](https://img.shields.io/badge/dependencies-0-success)
@@ -29,13 +29,13 @@ Tastory is **not** a delivery app, a booking app or a listings site. It's about 
 
 | | |
 |---|---|
-| 🏠 **Home** | Personalised greeting and search, *Trending in Vijayawada*, nine cuisine tiles, *Popular with friends* and curated collections |
-| 🧭 **Discover** | Search by name, dish, cuisine or neighbourhood. Filter by cuisine, price and area, and sort. Switch between a **grid** and a **dark map** with score pins |
+| 🏠 **Home** | Personalised greeting and search, *Explore Vijayawada*, cuisine tiles, *Popular with friends* and curated collections |
+| 🧭 **Discover** | Search by name, cuisine, neighbourhood or street. Filter by cuisine and area, and sort by most saved, highest ranked or name. Switch between a **grid** and a **map** |
 | 📖 **My Diary** | Log visits (sentiment, date, dishes, notes). See your **rankings** grouped by sentiment and a **timeline** by month |
 | ⚖️ **Head-to-head ranking** | Binary-insertion comparisons, at most ⌈log₂(n+1)⌉ questions, give a 0–10 score inside a sentiment band |
 | 🔖 **Wishlist** | Save from any card. Visited places drop off automatically |
-| 🗂️ **Collections** | Make your own lists and browse editorial guides such as *Best biryani in Vijayawada*, *Hidden gems*, *Best brunch spots* and *Date night* |
-| 👥 **Social** | Friends' activity feed, follow and unfollow, and friend profiles with their top 3 |
+| 🗂️ **Collections** | Make your own lists and browse guides such as *Biryani in Vijayawada*, *Tiffin & breakfast*, *Cafés & coffee*, *Sweets & ice cream*, *Street food & chaat* and *Andhra meals* |
+| 👥 **Social** | Friends' activity feed (visits and places they want to try), follow and unfollow, and friend profiles |
 | 👤 **Profile** | Stats, a top-3 podium, and a taste profile (cuisine and neighbourhood breakdown) |
 | 💾 **Persistence** | Every action is saved to a local JSON file and survives restarts |
 | 📱 **Responsive** | Sidebar on desktop, floating bottom nav on mobile |
@@ -66,6 +66,24 @@ go build -o tastory . && ./tastory
 # Tests
 go test ./...
 ```
+
+## Where the data comes from
+
+- **Listings are real.** All 275 places come from [OpenStreetMap](https://www.openstreetmap.org/), the free, community-edited map. Each one has its real name, location, neighbourhood and, where mapped, its address, opening hours, phone and website, plus a link back to its OpenStreetMap entry.
+- **Scores are earned, not invented.** Tastory doesn't make up ratings or reviews for real businesses. A place's *Tastory score* is the average of members' head-to-head rankings, so a new install starts with every place marked *Not ranked*.
+- **Demo people are fictional.** The signed-in user and six friends are sample personas. Friends' seeded activity is limited to places they *want to try*; their visits and reviews appear only once they log them.
+- **Photos are illustrative.** They're free stock images chosen by cuisine, not photos of the venues, and the detail page says so.
+- **Coverage follows the map.** Cuisines with no Vijayawada listings yet (Japanese, Korean, Mexican) show *None listed yet*.
+
+To refresh the dataset (free, no API key):
+
+```bash
+curl -s --data-urlencode 'data=[out:json][timeout:60];(nwr["amenity"~"^(restaurant|cafe|fast_food|ice_cream)$"]["name"](16.45,80.57,16.57,80.72););out center tags;' \
+  https://overpass-api.de/api/interpreter -o vja.json
+go run ./cmd/osmimport vja.json > seed/vijayawada.json
+```
+
+The importer drops generic or duplicate names, juice and meat stalls, and places across the river in Tadepalli. It assigns each place a cuisine and its nearest neighbourhood.
 
 ## The ranking algorithm
 
@@ -98,7 +116,8 @@ The score logic is in [`store.go`](store.go) (`positionScore`, `placeInRanking`)
 - **Backend:** Go standard library only. `net/http` routing patterns, `encoding/json`, `embed`.
 - **Storage:** JSON file protected by a `sync.RWMutex`, written atomically (temp file, then rename). No CGO and no database server.
 - **Frontend:** Vanilla JS single-page app with hash routing. No framework and no build step.
-- **Maps:** [Leaflet](https://leafletjs.com/) with © OpenStreetMap contributors and CARTO dark tiles. No API key.
+- **Data:** [OpenStreetMap](https://www.openstreetmap.org/copyright) listings via the free Overpass API, bundled as `seed/vijayawada.json`.
+- **Maps:** [Leaflet](https://leafletjs.com/) with © OpenStreetMap contributors and CARTO light tiles. No API key.
 - **Fonts and images:** Inter from Google Fonts; photography from [Unsplash](https://unsplash.com/license).
 
 ### Project layout
@@ -108,7 +127,9 @@ The score logic is in [`store.go`](store.go) (`positionScore`, `placeInRanking`)
 ├── main.go          # entrypoint, flags, embedded static server
 ├── api.go           # HTTP routes + handlers + view models
 ├── store.go         # data model, JSON persistence, ranking logic
-├── seed.go          # Vijayawada launch dataset
+├── seed.go          # loads the dataset, demo people, collections
+├── seed/vijayawada.json   # 275 real places from OpenStreetMap (ODbL)
+├── cmd/osmimport/   # turns an Overpass export into the seed file
 ├── store_test.go    # ranking + persistence tests
 ├── web/
 │   ├── index.html   # app shell
@@ -126,7 +147,7 @@ All endpoints return JSON. The MVP acts as a single demo user.
 |---|---|---|
 | `GET` | `/api/me` | Current user |
 | `GET` | `/api/home` | Trending, friends' picks, cuisine tiles, curated collections |
-| `GET` | `/api/restaurants?q=&cuisine=&price=&area=&sort=` | Search and filter |
+| `GET` | `/api/restaurants?q=&cuisine=&area=&sort=` | Search and filter (`sort`: blank for most saved, `score`, `name`) |
 | `GET` | `/api/restaurants/{id}` | Detail, reviews, similar places, your collections |
 | `POST` / `DELETE` | `/api/restaurants/{id}/save` | Save or unsave |
 | `GET` | `/api/wishlist` | Saved restaurants |
@@ -134,7 +155,7 @@ All endpoints return JSON. The MVP acts as a single demo user.
 | `GET` | `/api/rankings` | Ranked list and sentiment groups |
 | `POST` | `/api/visits` | Log a visit `{restaurantId, sentiment, position, date, dishes[], review}` |
 | `DELETE` | `/api/visits/{id}` | Delete a visit |
-| `GET` | `/api/feed` | Activity from people you follow |
+| `GET` | `/api/feed` | Activity from people you follow (visits and wants-to-try) |
 | `GET` | `/api/users` · `/api/users/{id}` | People, and a person's profile |
 | `POST` / `DELETE` | `/api/users/{id}/follow` | Follow or unfollow |
 | `GET` / `POST` | `/api/collections` | List or create collections |
@@ -145,22 +166,19 @@ All endpoints return JSON. The MVP acts as a single demo user.
 
 ## Design system
 
+A warm, light, editorial theme.
+
 | Token | Value | Use |
 |---|---|---|
-| `--bg` | `#080808` | App background |
-| `--bg-2` | `#101010` | Secondary surfaces |
-| `--card` | `#171717` | Cards |
-| `--elev` | `#202020` | Elevated surfaces and buttons |
-| `--text` / `--text-2` / `--muted` | `#FFFFFF` / `#A0A0A0` / `#6F6F6F` | Text hierarchy |
-| `--accent` | `#D9893D` | Warm amber, used sparingly: scores, primary actions, active nav |
+| `--bg` | `#FAF8F4` | App background (warm paper) |
+| `--bg-2` | `#F3EFE8` | Secondary surfaces |
+| `--card` | `#FFFFFF` | Cards |
+| `--elev` | `#F1EDE6` | Buttons and chips |
+| `--text` / `--text-2` / `--muted` | `#16130F` / `#5F5A53` / `#958E84` | Text hierarchy |
+| `--accent` | `#C8691B` | Warm amber, used sparingly: scores, primary actions, active nav |
 
-Inter at 400–800 weight. Pill buttons, 18 px card radius, subtle 1 px borders, image-led cards with slow hover zoom, and fade-in page transitions. Respects `prefers-reduced-motion`.
+Inter at 400–800 weight. Pill buttons, 18 px card radius, hairline borders and soft shadows, image-led cards with slow hover zoom, and fade-in page transitions. Respects `prefers-reduced-motion`.
 
-## Seed data
-
-- **City:** Vijayawada. The neighbourhoods are real: Benz Circle, MG Road, Governorpet, Labbipet, Patamata, Moghalrajpuram, Gunadala, Bhavanipuram, One Town, Gandhinagar and Kanuru.
-- **Restaurants:** 23 places across all nine cuisines. **The names are fictional**, so no real business is reviewed.
-- **People:** a demo user plus six friends with visits, reviews and rankings.
 
 ## Built with GSD
 
@@ -178,4 +196,4 @@ See [`docs/PRD.md`](docs/PRD.md) for the full product requirements.
 
 ## License
 
-MIT
+Code: MIT. Restaurant data in `seed/vijayawada.json`: © OpenStreetMap contributors, available under the [Open Database License](https://opendatacommons.org/licenses/odbl/).
