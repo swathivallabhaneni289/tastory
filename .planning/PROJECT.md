@@ -26,7 +26,7 @@ See `.planning/REQUIREMENTS.md`.
 ## Context
 - Launch city: Vijayawada, Andhra Pradesh (Benz Circle, MG Road, Governorpet, Labbipet, Patamata, Moghalrajpuram, Gunadala, Bhavanipuram).
 - Restaurant listings are real (OpenStreetMap, ODbL); demo people are fictional and seed no opinions about real businesses.
-- Visual direction: light, warm, editorial (#FAF8F4 base, amber accent, Inter type).
+- Visual direction: light, clean, editorial (#F7F8F7 base, deep-teal accent #0F766E, Inter type).
 
 ## Constraints
 - **Timebox**: ~60 minutes to a working MVP.
