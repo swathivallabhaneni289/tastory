@@ -963,30 +963,6 @@
           <p class="sub" style="margin:10px 0 0;text-align:center">${signup ? "Already have an account?" : "New to Tastory?"}
             <button class="link-btn" id="au-switch">${signup ? "Log in" : "Create an account"}</button></p>
         </div>
-        <aside class="auth-panel">
-          <div class="auth-panel-inner">
-            <div class="eyebrow" style="color:#9a9a9a">Tastory · Vijayawada</div>
-            <h2 class="auth-headline">Every meal,<br>ranked and remembered.</h2>
-            <div class="demo" aria-hidden="true">
-              <div class="demo-q">Which did you prefer?</div>
-              <div class="demo-pair">
-                <div class="demo-card demo-a"><i></i><b>Last night's dinner</b><span>Loved it</span></div>
-                <div class="demo-or">or</div>
-                <div class="demo-card demo-b"><i></i><b>Your current #1</b><span>Loved it</span></div>
-              </div>
-              <div class="demo-result"><span class="demo-rank">#1</span> New favourite. Your list updates itself.</div>
-            </div>
-            <div class="auth-stats" id="auth-stats">
-              <div><b data-stat="places">400+</b><span>real places</span></div>
-              <div><b data-stat="areas">20+</b><span>neighbourhoods</span></div>
-              <div><b>0</b><span>made-up reviews</span></div>
-            </div>
-          </div>
-          <div class="marquee" aria-hidden="true">
-            <div class="marquee-row" id="mq-1"></div>
-            <div class="marquee-row reverse" id="mq-2"></div>
-          </div>
-        </aside>
       </section>`;
     $("#au-switch").addEventListener("click", () => { location.hash = signup ? "#/login" : "#/signup"; });
     fillAuthPanel();
@@ -1027,98 +1003,58 @@
     if (activeMap) { activeMap.remove(); activeMap = null; }
     $("#modal-root").innerHTML = "";
     document.body.classList.add("signed-out");
-    const step = (n, title, body, art) => `
-      <div class="step reveal"><div class="step-art">${art}</div><div class="step-n">0${n}</div><h3>${title}</h3><p>${body}</p></div>`;
-    const feat = (icon, title, body) => `<div class="feat reveal"><span class="feat-ic">${icon}</span><h3>${title}</h3><p>${body}</p></div>`;
+    const step = (n, title, body) => `
+      <div class="lp-step reveal"><span class="lp-step-n">${n}</span><h3>${title}</h3><p>${body}</p></div>`;
+    const feat = (icon, title, body) => `
+      <div class="lp-feat reveal"><span class="lp-feat-ic">${icon}</span><div><h3>${title}</h3><p>${body}</p></div></div>`;
     $("#view").innerHTML = `
       <div class="landing">
         <header class="lp-nav">
           <a class="brand" href="#/" style="padding:0"><span class="brand-mark">t</span><span class="brand-word">tastory</span></a>
-          <nav class="lp-links"><a href="#how" data-scroll>How it works</a><a href="#features" data-scroll>Features</a><a href="#honest" data-scroll>Our data</a></nav>
           <div class="lp-cta"><a class="btn btn-ghost btn-sm" href="#/login">Log in</a><a class="btn btn-accent btn-sm" href="#/signup">Sign up</a></div>
         </header>
 
         <section class="lp-hero">
-          <div class="lp-hero-copy">
-            <div class="eyebrow lp-in" style="--d:0ms">Now in Vijayawada</div>
-            <h1 class="lp-title lp-in" style="--d:80ms">Every meal,<br><span class="lp-title-soft">ranked and</span> remembered.</h1>
-            <p class="lp-sub lp-in" style="--d:160ms">Tastory is your food diary. Log where you ate, answer one quick question, which did you prefer?, and watch your personal ranking build itself. Then see where your friends are eating.</p>
-            <div class="lp-actions lp-in" style="--d:240ms">
-              <a class="btn btn-accent lp-btn" href="#/signup">Get started, it's free</a>
-              <a class="btn lp-btn" href="#/login">I have an account</a>
-            </div>
-            <div class="lp-trust lp-in" style="--d:320ms"><span data-stat="places">400+</span> real places<span class="dot"></span><span data-stat="areas">20+</span> neighbourhoods<span class="dot"></span>no ads</div>
+          <span class="lp-pill lp-in" style="--d:0ms">Vijayawada</span>
+          <h1 class="lp-title lp-in" style="--d:70ms">Your food diary.</h1>
+          <p class="lp-sub lp-in" style="--d:140ms">Keep track of where you eat, rank places by comparing them, and see where your friends go.</p>
+          <div class="lp-actions lp-in" style="--d:210ms">
+            <a class="btn btn-accent lp-btn" href="#/signup">Sign up free</a>
+            <a class="btn lp-btn" href="#/login">Log in</a>
           </div>
+          <p class="lp-trust lp-in" style="--d:280ms"><b data-stat="places">400+</b> places · <b data-stat="areas">20+</b> neighbourhoods · no ads</p>
+        </section>
 
-          <div class="lp-hero-art lp-in" style="--d:200ms" aria-hidden="true">
-            <div class="phone">
-              <div class="phone-top"><b>Your rankings</b><span>Loved it</span></div>
-              <div class="rank-mock">
-                <div class="rm-row"><span class="rm-n">1</span><i></i><div><b></b><em></em></div><span class="rm-s">9.6</span></div>
-                <div class="rm-row rm-new"><span class="rm-n">2</span><i></i><div><b></b><em></em></div><span class="rm-s">8.7</span></div>
-                <div class="rm-row rm-push"><span class="rm-n">3</span><i></i><div><b></b><em></em></div><span class="rm-s">7.9</span></div>
-                <div class="rm-row rm-push"><span class="rm-n">4</span><i></i><div><b></b><em></em></div><span class="rm-s">6.8</span></div>
-              </div>
-              <div class="phone-toast">New place ranked #2</div>
-            </div>
-            <div class="float-card fc-1"><span class="fc-k">Which did you prefer?</span><div class="fc-pair"><span>This one</span><span>That one</span></div></div>
-            <div class="float-card fc-2"><span class="fc-dot"></span>Friend saved a place</div>
+        <section class="lp-section">
+          <h2 class="lp-h2 reveal">How it works</h2>
+          <div class="lp-steps">
+            ${step("1", "Log a meal", "Pick the place and say how it was: loved it, fine, or didn't like it.")}
+            ${step("2", "Compare", "Answer a few quick “which did you prefer?” questions against places you've been.")}
+            ${step("3", "See your list", "Every place gets a score out of 10 from where it lands in your ranking.")}
           </div>
         </section>
 
-        <div class="lp-band" aria-hidden="true">
-          <div class="marquee-row light" id="lp-mq"></div>
-        </div>
-
-        <section class="lp-section" id="how">
-          <div class="lp-head reveal"><div class="eyebrow">How it works</div><h2>Ranking without the guesswork</h2><p>Stars are vague. Comparisons are honest. Tastory asks the one question that matters.</p></div>
-          <div class="steps">
-            ${step(1, "Log a meal", "Pick the place and say how it was: loved it, it was fine, or didn't like it.",
-              `<div class="sa-log"><span class="active">Loved it</span><span>Fine</span><span>Didn't like</span></div>`)}
-            ${step(2, "Answer “which did you prefer?”", "A few quick head-to-head picks against places you've already been. Never more than a handful.",
-              `<div class="sa-vs"><i class="a"></i><b>or</b><i class="b"></i></div>`)}
-            ${step(3, "Get your ranked list", "Every place gets a score out of 10 from where it lands. Your list stays up to date as your taste changes.",
-              `<div class="sa-list"><i style="--w:92%"></i><i style="--w:74%"></i><i style="--w:58%"></i></div>`)}
+        <section class="lp-section">
+          <h2 class="lp-h2 reveal">What you can do</h2>
+          <div class="lp-feats">
+            ${feat(I.compass, "Discover", "Search by name, cuisine or neighbourhood, or browse the map.")}
+            ${feat(I.book, "Diary", "Every visit with the date, what you ordered and your notes.")}
+            ${feat(I.bookmark, "Wishlist & lists", "Save places to try and group them into collections.")}
+            ${feat(I.users, "Friends", "Follow people and see where they've been.")}
+            ${feat(I.star, "Honest scores", "Scores come only from members' rankings. Nothing invented.")}
+            ${feat(I.plus, "Add a place", "Missing a spot? Add it in seconds.")}
           </div>
-        </section>
-
-        <section class="lp-section" id="features">
-          <div class="lp-head reveal"><div class="eyebrow">Features</div><h2>Everything for people who love eating out</h2></div>
-          <div class="feats">
-            ${feat(I.compass, "Discover", "Search by name, cuisine or neighbourhood, or browse the map of the city.")}
-            ${feat(I.book, "Your diary", "Every visit with the date, what you ordered and your notes, ready to look back on.")}
-            ${feat(I.bookmark, "Wishlist & collections", "Save places to try and group them into lists for every mood.")}
-            ${feat(I.users, "Friends' feed", "Follow people whose taste you trust and see where they've been.")}
-            ${feat(I.star, "Honest scores", "A place's score is the average of real members' rankings. Nothing bought, nothing invented.")}
-            ${feat(I.plus, "Add missing places", "Know a spot that isn't listed? Add it in seconds and log your visit.")}
-          </div>
-        </section>
-
-        <section class="lp-stats reveal" aria-label="Tastory in numbers">
-          <div><b data-stat="places">400+</b><span>real places in Vijayawada</span></div>
-          <div><b data-stat="areas">20+</b><span>neighbourhoods covered</span></div>
-          <div><b data-stat="cuisines">9</b><span>cuisines to explore</span></div>
-          <div><b>0</b><span>made-up reviews</span></div>
-        </section>
-
-        <section class="lp-section lp-honest" id="honest">
-          <div class="lp-head reveal" style="text-align:left;margin:0"><div class="eyebrow">Our data</div><h2>Real places. Honest scores.</h2></div>
-          <ul class="honest-list reveal">
-            <li><b>Listings from OpenStreetMap.</b> Every restaurant links to its public map entry, with an address and hours where they're mapped.</li>
-            <li><b>Scores come only from members.</b> No paid placements and no seeded ratings. A new place says “Not ranked” until someone ranks it.</li>
-            <li><b>Clear labels.</b> Stock photos are tagged as stock, and sample profiles are tagged as samples.</li>
-          </ul>
         </section>
 
         <section class="lp-final reveal">
-          <h2>Start your food diary today.</h2>
-          <p>Free, fast, and yours. It takes 20 seconds to sign up.</p>
-          <div class="lp-actions" style="justify-content:center"><a class="btn lp-btn lp-btn-invert" href="#/signup">Create free account</a><a class="btn lp-btn lp-btn-ghost-dark" href="#/login">Log in</a></div>
+          <h2 class="lp-h2" style="margin:0 0 8px">Start your diary</h2>
+          <p>Free. Takes 20 seconds.</p>
+          <a class="btn btn-accent lp-btn" href="#/signup">Sign up free</a>
         </section>
 
         <footer class="lp-foot">
           <span><b>tastory</b> · Vijayawada</span>
-          <span>Restaurant listings © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> (ODbL)</span>
+          <span>Listings © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a></span>
         </footer>
       </div>`;
 

@@ -29,7 +29,7 @@ Tastory is **not** a delivery app, a booking app or a listings site. It's about 
 
 | | |
 |---|---|
-| ✨ **Landing page** | Signed-out visitors see an animated home page (a live re-ranking demo, how it works, features, real counts from the dataset) with **Sign up** and **Log in** |
+| ✨ **Landing page** | Signed-out visitors see a simple home page (how it works, features, real counts from the dataset) with **Sign up** and **Log in** |
 | 🔐 **Accounts** | Sign up and log in with email and password. Each person's diary, rankings, wishlist, collections and follows are their own. New members pick people to follow on a welcome screen |
 | 🏠 **Home** | Personalised greeting and search, *Explore Vijayawada*, cuisine tiles, *Popular with friends* and curated collections |
 | ➕ **Add a place** | Can't find a restaurant? Add it in seconds (name, cuisine, neighbourhood) and log your visit straight away |
