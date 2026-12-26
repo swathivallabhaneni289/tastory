@@ -56,6 +56,7 @@ func (a *App) routes() http.Handler {
 	mux.HandleFunc("POST /api/collections/{id}/items", a.authed(ctx.addCollectionItem))
 	mux.HandleFunc("DELETE /api/collections/{id}/items/{rid}", a.authed(ctx.removeCollectionItem))
 	mux.HandleFunc("GET /api/profile", a.authed(ctx.getProfile))
+	mux.HandleFunc("GET /api/public/stats", a.publicStats)
 	mux.HandleFunc("POST /api/auth/signup", a.signup)
 	mux.HandleFunc("POST /api/auth/login", a.login)
 	mux.HandleFunc("POST /api/auth/logout", a.logout)
@@ -885,4 +886,30 @@ func (a ctx) getProfile(w http.ResponseWriter, r *http.Request) {
 		"areas":       toSorted(areaCount),
 		"collections": a.collectionsWithCovers(false),
 	})
+}
+
+// publicStats powers the sign-up page: counts and names only, no user data.
+func (a *App) publicStats(w http.ResponseWriter, r *http.Request) {
+	s := a.store
+	s.mu.RLock()
+	defer s.mu.RUnlock()
+	areaCount := map[string]int{}
+	cuisineCount := map[string]int{}
+	for _, rs := range s.d.Restaurants {
+		areaCount[rs.Area]++
+		cuisineCount[rs.Cuisine]++
+	}
+	areas := make([]string, 0, len(areaCount))
+	for name := range areaCount {
+		areas = append(areas, name)
+	}
+	sort.Slice(areas, func(i, j int) bool { return areaCount[areas[i]] > areaCount[areas[j]] })
+	cuisines := []string{}
+	for _, c := range Cuisines {
+		if cuisineCount[c] > 0 {
+			cuisines = append(cuisines, c)
+		}
+	}
+	w.Header().Set("Cache-Control", "public, max-age=300")
+	writeJSON(w, 200, map[string]any{"places": len(s.d.Restaurants), "areas": areas, "cuisines": cuisines})
 }

@@ -98,6 +98,9 @@ func TestAuth(t *testing.T) {
 	srv, _ := newTestServer(t)
 	alice, bob, anon := newClient(srv), newClient(srv), newClient(srv)
 
+	if st := call(t, anon, "GET", "/api/public/stats", nil, 200); st["places"].(float64) < 400 || len(st["areas"].([]any)) == 0 {
+		t.Fatalf("public stats: %v", st)
+	}
 	call(t, anon, "GET", "/api/me", nil, 401)
 	call(t, anon, "GET", "/api/home", nil, 401)
 	call(t, anon, "POST", "/api/visits", map[string]any{}, 401)

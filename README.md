@@ -29,6 +29,7 @@ Tastory is **not** a delivery app, a booking app or a listings site. It's about 
 
 | | |
 |---|---|
+| ✨ **Landing page** | Signed-out visitors see an animated home page (a live re-ranking demo, how it works, features, real counts from the dataset) with **Sign up** and **Log in** |
 | 🔐 **Accounts** | Sign up and log in with email and password. Each person's diary, rankings, wishlist, collections and follows are their own. New members pick people to follow on a welcome screen |
 | 🏠 **Home** | Personalised greeting and search, *Explore Vijayawada*, cuisine tiles, *Popular with friends* and curated collections |
 | ➕ **Add a place** | Can't find a restaurant? Add it in seconds (name, cuisine, neighbourhood) and log your visit straight away |
@@ -53,7 +54,7 @@ cd tastory
 go run .
 ```
 
-Open **http://localhost:8080** and **sign up**. You need a name, an email and a password of at least 8 characters. No email verification, no third-party login.
+Open **http://localhost:8080**. The landing page has **Sign up** and **Log in**. You need a name, an email and a password of at least 8 characters. No email verification, no third-party login.
 
 On first run the app creates `data/store.json` with seed data. Delete that file to reset.
 
@@ -157,6 +158,7 @@ All endpoints return JSON. Everything except the auth endpoints needs a signed-i
 
 | Method | Path | Description |
 |---|---|---|
+| `GET` | `/api/public/stats` | Place count, neighbourhoods and cuisines for the landing page (no user data) |
 | `POST` | `/api/auth/signup` | Create an account `{name, email, password}` and start a session |
 | `POST` | `/api/auth/login` | Log in `{email, password}` |
 | `POST` | `/api/auth/logout` | End the session |

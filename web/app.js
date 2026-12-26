@@ -21,7 +21,9 @@
     if (res.status === 204) return null;
     const data = await res.json().catch(() => ({}));
     if (res.status === 401 && !path.startsWith("/auth/")) {
-      showAuth("login");
+      state.me = null;
+      location.hash = "#/login";
+      renderPublic();
       throw new Error("Please sign in to continue.");
     }
     if (!res.ok) throw Object.assign(new Error(data.error || `Request failed (${res.status})`), { status: res.status, data });
@@ -164,12 +166,13 @@
 
   let renderSeq = 0;
   async function render() {
-    if (!state.me) return;
+    if (!state.me) return renderPublic();
     const seq = ++renderSeq;
     const { path, params } = parseHash();
     if (activeMap) { activeMap.remove(); activeMap = null; }
     renderNav(path);
     const view = $("#view");
+    if (path === "login" || path === "signup") { location.hash = "#/"; return; }
     const match = routes.find(([re]) => re.test(path));
     if (!match) { view.innerHTML = empty(I.compass, "Page not found", "That page doesn't exist.", `<a class="btn" href="#/">Go home</a>`); return; }
     const args = path.match(match[0]).slice(1);
@@ -925,8 +928,7 @@
       e.preventDefault();
       await fetch("/api/auth/logout", { method: "POST" }).catch(() => {});
       state.me = null;
-      location.hash = "#/";
-      showAuth("login");
+      if (location.hash === "#/" || location.hash === "") renderPublic(); else location.hash = "#/";
       toast("Logged out");
       return;
     }
@@ -946,7 +948,7 @@
     $("#view").innerHTML = `
       <section class="auth">
         <div class="auth-card">
-          <a class="brand" href="#/" style="padding:0;margin-bottom:28px"><span class="brand-mark">t</span><span class="brand-word">tastory</span></a>
+          <a class="brand" href="#/" style="padding:0;margin-bottom:28px" aria-label="Tastory home"><span class="brand-mark">t</span><span class="brand-word">tastory</span></a>
           <h1 class="h1" style="font-size:32px">${signup ? "Create your account" : "Welcome back"}</h1>
           <p class="sub" style="margin:8px 0 26px">${signup ? "Log your meals, rank the places you love and see where friends eat in Vijayawada." : "Log in to your dining diary."}</p>
           <form id="auth-form" novalidate>
@@ -957,22 +959,37 @@
             <p class="auth-error" id="au-err" role="alert"></p>
             <button class="btn btn-accent btn-block" type="submit" style="height:48px">${signup ? "Sign up" : "Log in"}</button>
           </form>
-          <p class="sub" style="margin:22px 0 0;text-align:center">${signup ? "Already have an account?" : "New to Tastory?"}
+          <p class="sub" style="margin:22px 0 0;text-align:center"><a href="#/" class="link-btn" style="font-weight:500">← Back to home</a></p>
+          <p class="sub" style="margin:10px 0 0;text-align:center">${signup ? "Already have an account?" : "New to Tastory?"}
             <button class="link-btn" id="au-switch">${signup ? "Log in" : "Create an account"}</button></p>
         </div>
         <aside class="auth-panel">
           <div class="auth-panel-inner">
             <div class="eyebrow" style="color:#9a9a9a">Tastory · Vijayawada</div>
             <h2 class="auth-headline">Every meal,<br>ranked and remembered.</h2>
-            <ul class="auth-points">
-              <li><b>Rank head to head.</b><span>Pick which of two places you preferred. Tastory builds your personal list.</span></li>
-              <li><b>Real places.</b><span>Restaurants, cafés, bakeries and bars across Vijayawada.</span></li>
-              <li><b>Friends' picks.</b><span>See where the people you follow eat and what they want to try.</span></li>
-            </ul>
+            <div class="demo" aria-hidden="true">
+              <div class="demo-q">Which did you prefer?</div>
+              <div class="demo-pair">
+                <div class="demo-card demo-a"><i></i><b>Last night's dinner</b><span>Loved it</span></div>
+                <div class="demo-or">or</div>
+                <div class="demo-card demo-b"><i></i><b>Your current #1</b><span>Loved it</span></div>
+              </div>
+              <div class="demo-result"><span class="demo-rank">#1</span> New favourite. Your list updates itself.</div>
+            </div>
+            <div class="auth-stats" id="auth-stats">
+              <div><b data-stat="places">400+</b><span>real places</span></div>
+              <div><b data-stat="areas">20+</b><span>neighbourhoods</span></div>
+              <div><b>0</b><span>made-up reviews</span></div>
+            </div>
+          </div>
+          <div class="marquee" aria-hidden="true">
+            <div class="marquee-row" id="mq-1"></div>
+            <div class="marquee-row reverse" id="mq-2"></div>
           </div>
         </aside>
       </section>`;
-    $("#au-switch").addEventListener("click", () => showAuth(signup ? "login" : "signup"));
+    $("#au-switch").addEventListener("click", () => { location.hash = signup ? "#/login" : "#/signup"; });
+    fillAuthPanel();
     setTimeout(() => $(signup ? "#au-name" : "#au-email")?.focus(), 30);
     $("#auth-form").addEventListener("submit", async (e) => {
       e.preventDefault();
@@ -987,7 +1004,7 @@
       btn.textContent = signup ? "Creating account…" : "Logging in…";
       try {
         const me = await api(signup ? "/auth/signup" : "/auth/login", { method: "POST", body });
-        await enterApp(me, signup ? "#/welcome" : null);
+        await enterApp(me, signup ? "#/welcome" : "#/");
       } catch (ex) {
         err.textContent = ex.message;
         btn.disabled = false;
@@ -995,6 +1012,147 @@
       }
     });
   }
+
+  // ---------- Public pages (signed out) ----------
+  function renderPublic() {
+    const { path } = parseHash();
+    if (path === "signup") return showAuth("signup");
+    if (path === "login") return showAuth("login");
+    showLanding();
+  }
+
+  function showLanding() {
+    state.me = null;
+    renderSeq++;
+    if (activeMap) { activeMap.remove(); activeMap = null; }
+    $("#modal-root").innerHTML = "";
+    document.body.classList.add("signed-out");
+    const step = (n, title, body, art) => `
+      <div class="step reveal"><div class="step-art">${art}</div><div class="step-n">0${n}</div><h3>${title}</h3><p>${body}</p></div>`;
+    const feat = (icon, title, body) => `<div class="feat reveal"><span class="feat-ic">${icon}</span><h3>${title}</h3><p>${body}</p></div>`;
+    $("#view").innerHTML = `
+      <div class="landing">
+        <header class="lp-nav">
+          <a class="brand" href="#/" style="padding:0"><span class="brand-mark">t</span><span class="brand-word">tastory</span></a>
+          <nav class="lp-links"><a href="#how" data-scroll>How it works</a><a href="#features" data-scroll>Features</a><a href="#honest" data-scroll>Our data</a></nav>
+          <div class="lp-cta"><a class="btn btn-ghost btn-sm" href="#/login">Log in</a><a class="btn btn-accent btn-sm" href="#/signup">Sign up</a></div>
+        </header>
+
+        <section class="lp-hero">
+          <div class="lp-hero-copy">
+            <div class="eyebrow lp-in" style="--d:0ms">Now in Vijayawada</div>
+            <h1 class="lp-title lp-in" style="--d:80ms">Every meal,<br><span class="lp-title-soft">ranked and</span> remembered.</h1>
+            <p class="lp-sub lp-in" style="--d:160ms">Tastory is your food diary. Log where you ate, answer one quick question, which did you prefer?, and watch your personal ranking build itself. Then see where your friends are eating.</p>
+            <div class="lp-actions lp-in" style="--d:240ms">
+              <a class="btn btn-accent lp-btn" href="#/signup">Get started, it's free</a>
+              <a class="btn lp-btn" href="#/login">I have an account</a>
+            </div>
+            <div class="lp-trust lp-in" style="--d:320ms"><span data-stat="places">400+</span> real places<span class="dot"></span><span data-stat="areas">20+</span> neighbourhoods<span class="dot"></span>no ads</div>
+          </div>
+
+          <div class="lp-hero-art lp-in" style="--d:200ms" aria-hidden="true">
+            <div class="phone">
+              <div class="phone-top"><b>Your rankings</b><span>Loved it</span></div>
+              <div class="rank-mock">
+                <div class="rm-row"><span class="rm-n">1</span><i></i><div><b></b><em></em></div><span class="rm-s">9.6</span></div>
+                <div class="rm-row rm-new"><span class="rm-n">2</span><i></i><div><b></b><em></em></div><span class="rm-s">8.7</span></div>
+                <div class="rm-row rm-push"><span class="rm-n">3</span><i></i><div><b></b><em></em></div><span class="rm-s">7.9</span></div>
+                <div class="rm-row rm-push"><span class="rm-n">4</span><i></i><div><b></b><em></em></div><span class="rm-s">6.8</span></div>
+              </div>
+              <div class="phone-toast">New place ranked #2</div>
+            </div>
+            <div class="float-card fc-1"><span class="fc-k">Which did you prefer?</span><div class="fc-pair"><span>This one</span><span>That one</span></div></div>
+            <div class="float-card fc-2"><span class="fc-dot"></span>Friend saved a place</div>
+          </div>
+        </section>
+
+        <div class="lp-band" aria-hidden="true">
+          <div class="marquee-row light" id="lp-mq"></div>
+        </div>
+
+        <section class="lp-section" id="how">
+          <div class="lp-head reveal"><div class="eyebrow">How it works</div><h2>Ranking without the guesswork</h2><p>Stars are vague. Comparisons are honest. Tastory asks the one question that matters.</p></div>
+          <div class="steps">
+            ${step(1, "Log a meal", "Pick the place and say how it was: loved it, it was fine, or didn't like it.",
+              `<div class="sa-log"><span class="active">Loved it</span><span>Fine</span><span>Didn't like</span></div>`)}
+            ${step(2, "Answer “which did you prefer?”", "A few quick head-to-head picks against places you've already been. Never more than a handful.",
+              `<div class="sa-vs"><i class="a"></i><b>or</b><i class="b"></i></div>`)}
+            ${step(3, "Get your ranked list", "Every place gets a score out of 10 from where it lands. Your list stays up to date as your taste changes.",
+              `<div class="sa-list"><i style="--w:92%"></i><i style="--w:74%"></i><i style="--w:58%"></i></div>`)}
+          </div>
+        </section>
+
+        <section class="lp-section" id="features">
+          <div class="lp-head reveal"><div class="eyebrow">Features</div><h2>Everything for people who love eating out</h2></div>
+          <div class="feats">
+            ${feat(I.compass, "Discover", "Search by name, cuisine or neighbourhood, or browse the map of the city.")}
+            ${feat(I.book, "Your diary", "Every visit with the date, what you ordered and your notes, ready to look back on.")}
+            ${feat(I.bookmark, "Wishlist & collections", "Save places to try and group them into lists for every mood.")}
+            ${feat(I.users, "Friends' feed", "Follow people whose taste you trust and see where they've been.")}
+            ${feat(I.star, "Honest scores", "A place's score is the average of real members' rankings. Nothing bought, nothing invented.")}
+            ${feat(I.plus, "Add missing places", "Know a spot that isn't listed? Add it in seconds and log your visit.")}
+          </div>
+        </section>
+
+        <section class="lp-stats reveal" aria-label="Tastory in numbers">
+          <div><b data-stat="places">400+</b><span>real places in Vijayawada</span></div>
+          <div><b data-stat="areas">20+</b><span>neighbourhoods covered</span></div>
+          <div><b data-stat="cuisines">9</b><span>cuisines to explore</span></div>
+          <div><b>0</b><span>made-up reviews</span></div>
+        </section>
+
+        <section class="lp-section lp-honest" id="honest">
+          <div class="lp-head reveal" style="text-align:left;margin:0"><div class="eyebrow">Our data</div><h2>Real places. Honest scores.</h2></div>
+          <ul class="honest-list reveal">
+            <li><b>Listings from OpenStreetMap.</b> Every restaurant links to its public map entry, with an address and hours where they're mapped.</li>
+            <li><b>Scores come only from members.</b> No paid placements and no seeded ratings. A new place says “Not ranked” until someone ranks it.</li>
+            <li><b>Clear labels.</b> Stock photos are tagged as stock, and sample profiles are tagged as samples.</li>
+          </ul>
+        </section>
+
+        <section class="lp-final reveal">
+          <h2>Start your food diary today.</h2>
+          <p>Free, fast, and yours. It takes 20 seconds to sign up.</p>
+          <div class="lp-actions" style="justify-content:center"><a class="btn lp-btn lp-btn-invert" href="#/signup">Create free account</a><a class="btn lp-btn lp-btn-ghost-dark" href="#/login">Log in</a></div>
+        </section>
+
+        <footer class="lp-foot">
+          <span><b>tastory</b> · Vijayawada</span>
+          <span>Restaurant listings © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> (ODbL)</span>
+        </footer>
+      </div>`;
+
+    // In-page anchors without touching the hash router.
+    $$("[data-scroll]").forEach((a) => a.addEventListener("click", (e) => {
+      e.preventDefault();
+      document.querySelector(a.getAttribute("href"))?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }));
+    // Reveal sections as they scroll into view.
+    const io = "IntersectionObserver" in window ? new IntersectionObserver((entries) => {
+      entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } });
+    }, { threshold: 0.15 }) : null;
+    $$(".reveal").forEach((el) => (io ? io.observe(el) : el.classList.add("in")));
+    fillPublicStats();
+  }
+
+  // Real counts and names for the public pages (no personal data).
+  let publicStats = null;
+  async function fillPublicStats() {
+    try {
+      publicStats = publicStats || (await (await fetch("/api/public/stats")).json());
+    } catch { return; }
+    $$('[data-stat="places"]').forEach((el) => (el.textContent = publicStats.places));
+    $$('[data-stat="areas"]').forEach((el) => (el.textContent = publicStats.areas.length));
+    $$('[data-stat="cuisines"]').forEach((el) => (el.textContent = publicStats.cuisines.length));
+    const row = (items) => {
+      const html = items.map((t, i) => `<span class="${i % 2 ? "outline" : ""}">${esc(t)}</span>`).join("");
+      return html + html; // doubled for a seamless loop
+    };
+    if ($("#mq-1")) $("#mq-1").innerHTML = row(publicStats.areas.slice(0, 14));
+    if ($("#mq-2")) $("#mq-2").innerHTML = row([...publicStats.cuisines, ...publicStats.areas.slice(14, 20)]);
+    if ($("#lp-mq")) $("#lp-mq").innerHTML = row([...publicStats.areas.slice(0, 12), ...publicStats.cuisines]);
+  }
+  const fillAuthPanel = fillPublicStats;
 
   async function enterApp(me, hash) {
     state.me = me;
@@ -1025,7 +1183,7 @@
   async function boot() {
     window.addEventListener("hashchange", () => { render(); window.scrollTo({ top: 0, behavior: "instant" }); });
     const res = await fetch("/api/me");
-    if (res.status === 401) { showAuth("signup"); return; }
+    if (res.status === 401) { renderPublic(); return; }
     if (!res.ok) throw new Error(`Server error (${res.status})`);
     await enterApp(await res.json());
   }
