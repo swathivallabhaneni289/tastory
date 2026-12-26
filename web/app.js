@@ -1004,59 +1004,77 @@
     $("#modal-root").innerHTML = "";
     document.body.classList.add("signed-out");
     const step = (n, title, body) => `
-      <div class="lp-step reveal"><span class="lp-step-n">${n}</span><h3>${title}</h3><p>${body}</p></div>`;
-    const feat = (icon, title, body) => `
-      <div class="lp-feat reveal"><span class="lp-feat-ic">${icon}</span><div><h3>${title}</h3><p>${body}</p></div></div>`;
+      <div class="lp-step reveal"><span class="lp-step-n">0${n}</span><h3>${title}</h3><p>${body}</p></div>`;
+    const feat = (icon, title, body, cls = "") => `
+      <div class="lp-feat reveal ${cls}"><div><span class="lp-feat-ic">${icon}</span><h3>${title}</h3><p>${body}</p></div>${cls === "wide" ? `<div class="lp-chips" id="lp-cuisines"></div>` : ""}</div>`;
     $("#view").innerHTML = `
       <div class="landing">
-        <header class="lp-nav">
-          <a class="brand" href="#/" style="padding:0"><span class="brand-mark">t</span><span class="brand-word">tastory</span></a>
-          <div class="lp-cta"><a class="btn btn-ghost btn-sm" href="#/login">Log in</a><a class="btn btn-accent btn-sm" href="#/signup">Sign up</a></div>
-        </header>
+        <div class="lp-top">
+          <header class="lp-nav">
+            <a class="brand" href="#/" style="padding:0"><span class="brand-mark">t</span><span class="brand-word">tastory</span></a>
+            <div class="lp-cta"><a class="btn btn-ghost btn-sm" href="#/login">Log in</a><a class="btn btn-accent btn-sm" href="#/signup">Sign up</a></div>
+          </header>
 
-        <section class="lp-hero">
-          <span class="lp-pill lp-in" style="--d:0ms">Vijayawada</span>
-          <h1 class="lp-title lp-in" style="--d:70ms">Your food diary.</h1>
-          <p class="lp-sub lp-in" style="--d:140ms">Keep track of where you eat, rank places by comparing them, and see where your friends go.</p>
-          <div class="lp-actions lp-in" style="--d:210ms">
-            <a class="btn btn-accent lp-btn" href="#/signup">Sign up free</a>
-            <a class="btn lp-btn" href="#/login">Log in</a>
+          <section class="lp-hero">
+            <span class="lp-pill lp-in" style="--d:0ms"><span class="lp-pill-dot"></span>Now in Vijayawada</span>
+            <h1 class="lp-title lp-in" style="--d:70ms">Your food diary.</h1>
+            <p class="lp-sub lp-in" style="--d:140ms">Keep track of where you eat, rank places by comparing them, and see where your friends go.</p>
+            <div class="lp-actions lp-in" style="--d:210ms">
+              <a class="btn btn-accent lp-btn" href="#/signup">Sign up free</a>
+              <a class="btn lp-btn" href="#/login">Log in</a>
+            </div>
+          </section>
+
+          <section class="lp-demo lp-in" style="--d:300ms" aria-label="Try ranking">
+            <div class="lp-demo-head"><span class="lp-demo-tag">Try it</span><span id="demo-hint">Rank some Vijayawada favourites. Tap the one you'd pick.</span></div>
+            <div id="demo-body"></div>
+          </section>
+        </div>
+
+        <section class="lp-dark">
+          <div class="lp-wrap">
+            <h2 class="lp-h2 reveal">How it works</h2>
+            <div class="lp-steps">
+              ${step(1, "Log a meal", "Pick the place and say how it was: loved it, fine, or didn't like it.")}
+              ${step(2, "Compare", "Answer a few quick “which did you prefer?” questions against places you've been.")}
+              ${step(3, "See your list", "Every place gets a score out of 10 from where it lands in your ranking.")}
+            </div>
           </div>
-          <p class="lp-trust lp-in" style="--d:280ms"><b data-stat="places">400+</b> places · <b data-stat="areas">20+</b> neighbourhoods · no ads</p>
         </section>
 
-        <section class="lp-section">
-          <h2 class="lp-h2 reveal">How it works</h2>
-          <div class="lp-steps">
-            ${step("1", "Log a meal", "Pick the place and say how it was: loved it, fine, or didn't like it.")}
-            ${step("2", "Compare", "Answer a few quick “which did you prefer?” questions against places you've been.")}
-            ${step("3", "See your list", "Every place gets a score out of 10 from where it lands in your ranking.")}
-          </div>
-        </section>
-
-        <section class="lp-section">
-          <h2 class="lp-h2 reveal">What you can do</h2>
+        <section class="lp-wrap lp-section">
+          <h2 class="lp-h2 reveal">Everything in one place</h2>
           <div class="lp-feats">
-            ${feat(I.compass, "Discover", "Search by name, cuisine or neighbourhood, or browse the map.")}
+            ${feat(I.compass, "Discover", "Search by name, cuisine or neighbourhood, or browse every place on a map.", "wide")}
+            ${feat(I.star, "Honest scores", "Scores come only from members' rankings. Nothing bought, nothing invented.", "dark")}
             ${feat(I.book, "Diary", "Every visit with the date, what you ordered and your notes.")}
             ${feat(I.bookmark, "Wishlist & lists", "Save places to try and group them into collections.")}
-            ${feat(I.users, "Friends", "Follow people and see where they've been.")}
-            ${feat(I.star, "Honest scores", "Scores come only from members' rankings. Nothing invented.")}
-            ${feat(I.plus, "Add a place", "Missing a spot? Add it in seconds.")}
+            ${feat(I.users, "Friends", "Follow people and see where they've been and want to go.")}
           </div>
         </section>
 
-        <section class="lp-final reveal">
-          <h2 class="lp-h2" style="margin:0 0 8px">Start your diary</h2>
-          <p>Free. Takes 20 seconds.</p>
-          <a class="btn btn-accent lp-btn" href="#/signup">Sign up free</a>
+        <section class="lp-wrap lp-section lp-areas-sec">
+          <div class="lp-areas-head reveal">
+            <h2 class="lp-h2" style="margin:0"><span data-stat="places">400+</span> places across <span data-stat="areas">20+</span> neighbourhoods</h2>
+            <p>Real listings from OpenStreetMap. Missing one? Add it in seconds.</p>
+          </div>
+          <div class="lp-areas reveal" id="lp-areas"></div>
         </section>
 
-        <footer class="lp-foot">
+        <section class="lp-wrap">
+          <div class="lp-final reveal">
+            <h2>Start your food diary</h2>
+            <p>Free, no ads. Takes 20 seconds.</p>
+            <a class="btn lp-btn lp-btn-invert" href="#/signup">Sign up free</a>
+          </div>
+        </section>
+
+        <footer class="lp-wrap lp-foot">
           <span><b>tastory</b> · Vijayawada</span>
           <span>Listings © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a></span>
         </footer>
       </div>`;
+    startDemo();
 
     // In-page anchors without touching the hash router.
     $$("[data-scroll]").forEach((a) => a.addEventListener("click", (e) => {
@@ -1069,6 +1087,59 @@
     }, { threshold: 0.15 }) : null;
     $$(".reveal").forEach((el) => (io ? io.observe(el) : el.classList.add("in")));
     fillPublicStats();
+  }
+
+  // Landing-page demo: rank dishes by head-to-head picks (same insertion
+  // method the app uses for restaurants). Dishes only, no business ratings.
+  function startDemo() {
+    const body = $("#demo-body");
+    if (!body) return;
+    const dishes = [
+      { name: "Chicken biryani", note: "Dum-cooked, with raita" },
+      { name: "Masala dosa", note: "With chutney and sambar" },
+      { name: "Pani puri", note: "Street-side, extra spicy" },
+      { name: "Filter coffee", note: "Strong, in a steel tumbler" },
+    ];
+    let ranked = [dishes[0]];
+    let next = 1, lo = 0, hi = 1;
+    const ask = () => {
+      if (next >= dishes.length) return done();
+      if (lo >= hi) { ranked.splice(lo, 0, dishes[next]); next++; lo = 0; hi = ranked.length; return ask(); }
+      const mid = (lo + hi) >> 1;
+      const a = dishes[next], b = ranked[mid];
+      body.innerHTML = `
+        <div class="demo-q">Which would you pick?</div>
+        <div class="demo-pair">
+          <button class="demo-opt" data-pick="new"><b>${esc(a.name)}</b><span>${esc(a.note)}</span></button>
+          <span class="demo-or">or</span>
+          <button class="demo-opt" data-pick="old"><b>${esc(b.name)}</b><span>${esc(b.note)}</span></button>
+        </div>
+        <div class="demo-progress"><i style="width:${Math.round((next - 1) / (dishes.length - 1) * 100)}%"></i></div>`;
+      let answered = false;
+      $$("[data-pick]", body).forEach((btn) => btn.addEventListener("click", () => {
+        if (answered) return;
+        answered = true;
+        btn.classList.add("picked");
+        setTimeout(() => {
+          if (btn.dataset.pick === "new") hi = mid; else lo = mid + 1;
+          ask();
+        }, 260);
+      }));
+    };
+    const done = () => {
+      const n = ranked.length;
+      body.innerHTML = `
+        <div class="demo-q">Your ranking</div>
+        <ol class="demo-list">${ranked.map((d, i) => {
+          const score = n === 1 ? 10 : 10 - (i * 3.2) / (n - 1);
+          return `<li style="--i:${i}"><span class="demo-n">${i + 1}</span><b>${esc(d.name)}</b><span class="demo-score">${score.toFixed(1)}</span></li>`;
+        }).join("")}</ol>
+        <div class="demo-end"><span>That's how Tastory ranks the places you eat.</span>
+          <div class="demo-end-btns"><button class="btn btn-sm" id="demo-again">Try again</button><a class="btn btn-sm btn-accent" href="#/signup">Rank real places</a></div></div>`;
+      $("#demo-hint").textContent = "Scores come from where each one lands.";
+      $("#demo-again").addEventListener("click", () => { ranked = [dishes[0]]; next = 1; lo = 0; hi = 1; $("#demo-hint").textContent = "Rank some Vijayawada favourites. Tap the one you'd pick."; ask(); });
+    };
+    ask();
   }
 
   // Real counts and names for the public pages (no personal data).
@@ -1087,6 +1158,8 @@
     if ($("#mq-1")) $("#mq-1").innerHTML = row(publicStats.areas.slice(0, 14));
     if ($("#mq-2")) $("#mq-2").innerHTML = row([...publicStats.cuisines, ...publicStats.areas.slice(14, 20)]);
     if ($("#lp-mq")) $("#lp-mq").innerHTML = row([...publicStats.areas.slice(0, 12), ...publicStats.cuisines]);
+    if ($("#lp-cuisines")) $("#lp-cuisines").innerHTML = publicStats.cuisines.map((t) => `<span>${esc(t)}</span>`).join("");
+    if ($("#lp-areas")) $("#lp-areas").innerHTML = publicStats.areas.map((t) => `<a href="#/signup" class="lp-area">${esc(t)}</a>`).join("");
   }
   const fillAuthPanel = fillPublicStats;
 
