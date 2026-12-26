@@ -947,6 +947,7 @@
     const signup = mode === "signup";
     $("#view").innerHTML = `
       <section class="auth">
+        <a class="auth-back" href="#/" aria-label="Back to home" title="Back to home">${I.back}</a>
         <div class="auth-card">
           <a class="brand" href="#/" style="padding:0;margin-bottom:28px" aria-label="Tastory home"><span class="brand-mark">t</span><span class="brand-word">tastory</span></a>
           <h1 class="h1" style="font-size:32px">${signup ? "Create your account" : "Welcome back"}</h1>
@@ -959,8 +960,7 @@
             <p class="auth-error" id="au-err" role="alert"></p>
             <button class="btn btn-accent btn-block" type="submit" style="height:48px">${signup ? "Sign up" : "Log in"}</button>
           </form>
-          <p class="sub" style="margin:22px 0 0;text-align:center"><a href="#/" class="link-btn" style="font-weight:500">← Back to home</a></p>
-          <p class="sub" style="margin:10px 0 0;text-align:center">${signup ? "Already have an account?" : "New to Tastory?"}
+          <p class="sub" style="margin:22px 0 0;text-align:center">${signup ? "Already have an account?" : "New to Tastory?"}
             <button class="link-btn" id="au-switch">${signup ? "Log in" : "Create an account"}</button></p>
         </div>
       </section>`;
