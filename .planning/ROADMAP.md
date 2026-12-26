@@ -6,9 +6,9 @@ Three coarse phases take Tastory from empty folder to a public, documented MVP w
 
 ## Phases
 
-- [ ] **Phase 1: Discovery Core** - Go API, JSON store, seed data, app shell, Home, Discover, Map, Wishlist, Detail
-- [ ] **Phase 2: Diary, Rankings & Social** - Visit logging, pairwise rankings, collections, friends feed, profile
-- [ ] **Phase 3: Docs & Release** - PRD, README, verification, GitHub repo
+- [x] **Phase 1: Discovery Core** - Go API, JSON store, seed data, app shell, Home, Discover, Map, Wishlist, Detail
+- [x] **Phase 2: Diary, Rankings & Social** - Visit logging, pairwise rankings, collections, friends feed, profile
+- [x] **Phase 3: Docs & Release** - PRD, README, verification, GitHub repo
 
 ## Phase Details
 
@@ -23,7 +23,7 @@ Three coarse phases take Tastory from empty folder to a public, documented MVP w
 **Plans**: 1 plan
 
 Plans:
-- [ ] 01-01: Backend + store + seed + SPA shell + discovery pages
+- [x] 01-01: Backend + store + seed + SPA shell + discovery pages
 
 ### Phase 2: Diary, Rankings & Social
 **Goal**: A user can log visits, build a ranked list, curate collections and follow friends
@@ -36,7 +36,7 @@ Plans:
 **Plans**: 1 plan
 
 Plans:
-- [ ] 02-01: Diary, ranking engine, collections, social, profile
+- [x] 02-01: Diary, ranking engine, collections, social, profile
 
 ### Phase 3: Docs & Release
 **Goal**: Recruiter-ready repository on GitHub
@@ -49,12 +49,12 @@ Plans:
 **Plans**: 1 plan
 
 Plans:
-- [ ] 03-01: PRD, README, verify, publish
+- [x] 03-01: PRD, README, verify, publish
 
 ## Progress
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Discovery Core | 0/1 | Not started | - |
-| 2. Diary, Rankings & Social | 0/1 | Not started | - |
-| 3. Docs & Release | 0/1 | Not started | - |
+| 1. Discovery Core | 1/1 | Complete | 2026-12-26 |
+| 2. Diary, Rankings & Social | 1/1 | Complete | 2026-12-26 |
+| 3. Docs & Release | 1/1 | Complete | 2026-12-26 |

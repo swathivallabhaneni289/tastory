@@ -6,38 +6,38 @@
 ## v1 Requirements
 
 ### Shell & Navigation
-- [ ] **NAV-01**: Persistent sidebar on desktop, bottom nav on mobile, 6 working routes (Home, Discover, Diary, Wishlist, Social, Profile)
-- [ ] **NAV-02**: Restaurant detail view reachable from every card
+- [x] **NAV-01**: Persistent sidebar on desktop, bottom nav on mobile, 6 working routes (Home, Discover, Diary, Wishlist, Social, Profile)
+- [x] **NAV-02**: Restaurant detail view reachable from every card
 
 ### Home
-- [ ] **HOME-01**: Personalised greeting with search input
-- [ ] **HOME-02**: "Trending in Vijayawada" image-led cards (name, cuisine, area, price, rating, save)
-- [ ] **HOME-03**: Discover-by-cuisine tiles (Indian, Italian, Chinese, Japanese, Korean, Mexican, Cafes, Street Food, Desserts)
-- [ ] **HOME-04**: "Popular with friends" strip
-- [ ] **HOME-05**: Curated collections
+- [x] **HOME-01**: Personalised greeting with search input
+- [x] **HOME-02**: "Trending in Vijayawada" image-led cards (name, cuisine, area, price, rating, save)
+- [x] **HOME-03**: Discover-by-cuisine tiles (Indian, Italian, Chinese, Japanese, Korean, Mexican, Cafes, Street Food, Desserts)
+- [x] **HOME-04**: "Popular with friends" strip
+- [x] **HOME-05**: Curated collections
 
 ### Discover
-- [ ] **DISC-01**: Search by name/cuisine/area; filter by cuisine and price
-- [ ] **DISC-02**: Interactive map of restaurants (Leaflet/OSM)
+- [x] **DISC-01**: Search by name/cuisine/area; filter by cuisine and price
+- [x] **DISC-02**: Interactive map of restaurants (Leaflet/OSM)
 
 ### Diary & Rankings
-- [ ] **DIARY-01**: Log a visit with date, sentiment, dishes and review
-- [ ] **RANK-01**: Pairwise "which did you prefer?" insertion to build a personal ranked list with derived 0–10 scores
-- [ ] **DIARY-02**: Diary timeline of visits
+- [x] **DIARY-01**: Log a visit with date, sentiment, dishes and review
+- [x] **RANK-01**: Pairwise "which did you prefer?" insertion to build a personal ranked list with derived 0–10 scores
+- [x] **DIARY-02**: Diary timeline of visits
 
 ### Wishlist & Collections
-- [ ] **WISH-01**: Save/unsave restaurants; wishlist page
-- [ ] **COLL-01**: Create collections and add restaurants to them
+- [x] **WISH-01**: Save/unsave restaurants; wishlist page
+- [x] **COLL-01**: Create collections and add restaurants to them
 
 ### Social
-- [ ] **SOC-01**: Friends activity feed (visits, reviews)
-- [ ] **SOC-02**: Follow/unfollow friends
+- [x] **SOC-01**: Friends activity feed (visits, reviews)
+- [x] **SOC-02**: Follow/unfollow friends
 
 ### Profile
-- [ ] **PROF-01**: Profile with stats (visits, ranked, cuisines, top 3), taste profile
+- [x] **PROF-01**: Profile with stats (visits, ranked, cuisines, top 3), taste profile
 
 ### Persistence
-- [ ] **DATA-01**: All user actions persist across server restarts
+- [x] **DATA-01**: All user actions persist across server restarts
 
 ## v2 Requirements
 - **AUTH-01**: Real accounts and sign-in
@@ -55,9 +55,9 @@
 ## Traceability
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| DATA-01, NAV-01, NAV-02, HOME-01..05, DISC-01, DISC-02, WISH-01 | Phase 1 | Pending |
-| DIARY-01, DIARY-02, RANK-01, COLL-01, SOC-01, SOC-02, PROF-01 | Phase 2 | Pending |
-| (docs + release) | Phase 3 | Pending |
+| DATA-01, NAV-01, NAV-02, HOME-01..05, DISC-01, DISC-02, WISH-01 | Phase 1 | Complete |
+| DIARY-01, DIARY-02, RANK-01, COLL-01, SOC-01, SOC-02, PROF-01 | Phase 2 | Complete |
+| (docs + release) | Phase 3 | Complete |
 
 ---
 *Last updated: 2026-12-26*
