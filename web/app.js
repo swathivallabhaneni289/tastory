@@ -81,6 +81,7 @@
   // Monochrome avatars: a grey shade per person, keeps the palette black and white.
   const SHADES = ["#111111", "#3a3a3a", "#5a5a5a", "#262626", "#4a4a4a", "#707070", "#1c1c1c"];
   const shade = (id) => SHADES[[...String(id)].reduce((a, c) => a + c.charCodeAt(0), 0) % SHADES.length];
+  const sampleTag = (u) => (u && u.sample && u.id !== state.me?.id ? ` <span class="tag-sample" title="Built-in demo profile, not a real person">Sample</span>` : "");
   const avatar = (u, size = "") =>
     `<span class="avatar ${size}" style="background:${shade(u.id)}" aria-hidden="true">${esc(initials(u.name))}</span>`;
 
@@ -93,7 +94,8 @@
     return `
       <a class="rcard ${opts.landscape ? "landscape" : ""}" href="#/r/${r.id}">
         <div class="rcard-media">
-          ${imgTag(r.image, r.name)}
+          ${imgTag(r.image, "Illustrative photo for " + r.cuisine)}
+          <span class="photo-tag">Stock photo</span>
           <div class="rcard-top">
             ${opts.rank ? `<span class="medal">${opts.rank}</span>` : scoreBadge}
             <button class="icon-btn ${r.saved ? "on" : ""}" data-save="${r.id}" aria-label="${r.saved ? "Remove from wishlist" : "Save to wishlist"}" aria-pressed="${r.saved}">${I.bookmark}</button>
@@ -160,7 +162,7 @@
     view.innerHTML = skeleton();
     try {
       await match[1](view, params, ...args);
-      view.insertAdjacentHTML("beforeend", `<footer class="site-foot"><span>Restaurant listings © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> (ODbL). Photos are illustrative, from Unsplash.</span><span>Tastory · Vijayawada</span></footer>`);
+      view.insertAdjacentHTML("beforeend", `<footer class="site-foot"><span>Restaurant listings © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> (ODbL). Photos are illustrative stock images from Unsplash. Other people shown are sample profiles.</span><span>Tastory · Vijayawada</span></footer>`);
     } catch (err) {
       console.error(err);
       view.innerHTML = empty(I.close, "Something went wrong", err.message, `<button class="btn" onclick="location.reload()">Retry</button>`);
@@ -187,7 +189,7 @@
       <section class="hero">
         ${imgTag("https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1800&q=80", "", "hero-img")}
         <div class="hero-body">
-          <div class="eyebrow">Vijayawada · Tonight</div>
+          <div class="eyebrow">Vijayawada · ${hour < 12 ? "This morning" : hour < 17 ? "This afternoon" : "This evening"}</div>
           <h1 class="h1">${greet}, ${esc(firstName(state.me.name))}.</h1>
           <p>Remember every meal, rank the places you love and find your next favourite through people whose taste you trust.</p>
           <form class="search" id="home-search" role="search">
@@ -239,7 +241,7 @@
       <a class="fcard" href="#/r/${v.restaurant.id}">
         <div class="fcard-img">${imgTag(v.restaurant.image, v.restaurant.name)}</div>
         <div class="fcard-body">
-          <div class="who">${avatar(v.user)}<div><b>${esc(v.user.name)}</b><div class="meta">${v.sentiment === "want" ? "Wants to try · " : ""}${relTime(v.createdAt)}</div></div>
+          <div class="who">${avatar(v.user)}<div><b>${esc(v.user.name)}${sampleTag(v.user)}</b><div class="meta">${v.sentiment === "want" ? "Wants to try · " : ""}${relTime(v.createdAt)}</div></div>
             ${v.score != null ? `<span class="score-ring ${v.sentiment}" style="margin-left:auto">${fmt1(v.score)}</span>` : ""}</div>
           <div class="h3">${esc(v.restaurant.name)}</div>
           <div class="meta">${esc(v.restaurant.cuisine)}<span class="dot"></span>${esc(v.restaurant.area)}</div>
@@ -367,7 +369,7 @@
           </div>
           <section class="section" style="margin-top:36px">
             <h2 class="h2" style="margin-bottom:10px">About</h2>
-            <p class="sub" style="font-size:16px;margin:0">${esc(r.description)} ${r.communityScore == null ? "No one on Tastory has ranked it yet. Be the first." : ""}</p>
+            <p class="sub" style="font-size:16px;margin:0">${esc(r.description)}${r.cuisineInferred ? ` Tastory groups it under ${esc(r.cuisine)} based on its name.` : ""} ${r.communityScore == null ? "No one on Tastory has ranked it yet." : ""}</p>
           </section>
           <section class="section" style="margin-top:40px">
             <div class="section-head"><h2 class="h2">Reviews</h2><span class="meta">${data.reviews.length} visit${data.reviews.length === 1 ? "" : "s"} logged</span></div>
@@ -507,7 +509,7 @@
     const data = await api("/collections/" + id);
     const c = data.collection;
     el.innerHTML = `
-      <button class="btn btn-ghost btn-sm" onclick="history.back()" style="margin-bottom:22px">${I.back} Back</button>
+      <button class="btn btn-ghost btn-sm" onclick="history.length > 1 ? history.back() : (location.hash='#/wishlist?tab=collections')" style="margin-bottom:22px">${I.back} Back</button>
       <div class="page-head">
         <div><div class="eyebrow">${c.curated ? "Curated by Tastory" : "Your collection"}</div><h1 class="h1" style="margin-top:8px">${esc(c.title)}</h1>
           <p>${esc(c.description || "")}${c.description ? " · " : ""}${data.restaurants.length} places</p></div>
@@ -542,11 +544,12 @@
       <div class="social-grid">
         <div>${feed.length ? feed.map(feedItem).join("") : empty(I.users, "Your feed is quiet", "Follow people on the right to fill your feed with their dining diaries.")}</div>
         <aside class="sticky"><div class="panel">
-          <div class="h3" style="margin-bottom:6px">People in Vijayawada</div>
+          <div class="h3" style="margin-bottom:2px">People in Vijayawada</div>
+          <p class="note" style="margin:0 0 8px">These are built-in sample profiles for the demo.</p>
           ${people.map((p) => `
             <div class="person">
               <a href="#/u/${p.id}">${avatar(p)}</a>
-              <a class="person-info" href="#/u/${p.id}"><b>${esc(p.name)}</b><span>@${esc(p.handle)} · ${p.visits} visits</span></a>
+              <a class="person-info" href="#/u/${p.id}"><b>${esc(p.name)}${sampleTag(p)}</b><span>@${esc(p.handle)} · ${p.saved} saved · ${p.visits} visits</span></a>
               <button class="btn btn-sm ${p.following ? "" : "btn-accent"}" data-follow="${p.id}" data-on="${p.following}">${p.following ? "Following" : "Follow"}</button>
             </div>`).join("")}
         </div></aside>
@@ -558,7 +561,7 @@
       <article class="feed-item">
         <div>
           <div class="who"><a href="#/u/${v.user.id}">${avatar(v.user, "md")}</a>
-            <div><div class="action"><a href="#/u/${v.user.id}">${esc(v.user.name)}</a> ${sentVerb[v.sentiment]} <a href="#/r/${v.restaurant.id}">${esc(v.restaurant.name)}</a></div>
+            <div><div class="action"><a href="#/u/${v.user.id}">${esc(v.user.name)}</a>${sampleTag(v.user)} ${sentVerb[v.sentiment]} <a href="#/r/${v.restaurant.id}">${esc(v.restaurant.name)}</a></div>
               <div class="meta">${relTime(v.createdAt)}<span class="dot"></span>${esc(v.restaurant.cuisine)}<span class="dot"></span>${esc(v.restaurant.area)}</div></div>
             ${v.score != null ? `<span class="score-ring ${v.sentiment}" style="margin-left:auto">${fmt1(v.score)}</span>` : ""}</div>
           ${v.review ? `<p class="quote" style="font-size:15px">“${esc(v.review)}”</p>` : ""}
@@ -600,7 +603,7 @@
       <section class="profile-head">
         ${avatar(o.user, "lg")}
         <div style="flex:1;min-width:240px">
-          <div class="eyebrow">${o.self ? "Your profile" : "@" + esc(o.user.handle)}</div>
+          <div class="eyebrow">${o.self ? "Your profile" : "@" + esc(o.user.handle)}${o.self ? "" : sampleTag(o.user)}</div>
           <h1 class="h1" style="margin:6px 0 4px">${esc(o.user.name)}</h1>
           <div class="sub">${esc(o.user.bio)}</div>
           <div class="profile-stats">${o.stats.map(([n, l]) => `<div><b>${n}</b><span>${l}</span></div>`).join("")}</div>
@@ -676,7 +679,8 @@
   async function openLogVisit(r) {
     const rank = await api("/rankings");
     const byId = Object.fromEntries(rank.ranked.map((x) => [x.id, x]));
-    const today = new Date().toISOString().slice(0, 10);
+    const d0 = new Date();
+    const today = `${d0.getFullYear()}-${String(d0.getMonth() + 1).padStart(2, "0")}-${String(d0.getDate()).padStart(2, "0")}`;
     const m = openModal(`${modalHead("Log your visit", esc(r.name) + " · " + esc(r.area))}
       <form id="visit-form">
         <div class="field"><label>How was it?</label>

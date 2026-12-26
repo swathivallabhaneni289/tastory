@@ -28,11 +28,13 @@ type Restaurant struct {
 	Image       string   `json:"image"` // illustrative stock photo, not of the venue
 	Tags        []string `json:"tags"`
 	Description string   `json:"description"`
-	Hours       string   `json:"hours"`
-	Address     string   `json:"address"`
-	Phone       string   `json:"phone,omitempty"`
-	Website     string   `json:"website,omitempty"`
-	OSM         string   `json:"osm"`
+	// CuisineInferred: OSM lists no cuisine; the category comes from the name or venue type.
+	CuisineInferred bool   `json:"cuisineInferred"`
+	Hours           string `json:"hours"`
+	Address         string `json:"address"`
+	Phone           string `json:"phone,omitempty"`
+	Website         string `json:"website,omitempty"`
+	OSM             string `json:"osm"`
 	// Source is "member" for places added in the app (OpenStreetMap otherwise).
 	Source  string `json:"source,omitempty"`
 	AddedBy string `json:"addedBy,omitempty"`
@@ -47,6 +49,8 @@ type User struct {
 	Handle string `json:"handle"`
 	Bio    string `json:"bio"`
 	Color  string `json:"color"`
+	// Sample marks the built-in demo profiles (they are not real people).
+	Sample bool `json:"sample"`
 }
 
 // Visit is a diary entry: one meal at one restaurant.

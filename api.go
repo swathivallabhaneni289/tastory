@@ -625,6 +625,7 @@ type userView struct {
 	User
 	Following bool `json:"following"`
 	Visits    int  `json:"visits"`
+	Saved     int  `json:"saved"`
 	Followers int  `json:"followers"`
 }
 
@@ -641,6 +642,7 @@ func (a *App) userView(u User) userView {
 			uv.Followers++
 		}
 	}
+	uv.Saved = len(s.d.Saved[u.ID])
 	return uv
 }
 

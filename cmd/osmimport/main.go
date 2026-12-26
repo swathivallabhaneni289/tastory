@@ -5,7 +5,9 @@
 //
 //	curl -s --data-urlencode 'data=[out:json][timeout:90];(nwr["amenity"~"^(restaurant|cafe|fast_food|ice_cream|food_court|bar|pub|biergarten)$"]["name"](16.44,80.55,16.60,80.76);nwr["shop"~"^(bakery|confectionery|pastry|sweets)$"]["name"](16.44,80.55,16.60,80.76););out center tags;' \
 //	  https://overpass-api.de/api/interpreter -o vja.json
-//	go run ./cmd/osmimport vja.json > seed/vijayawada.json
+//	curl -s --data-urlencode 'data=[out:json][timeout:60];(node["place"~"^(suburb|neighbourhood|quarter|village)$"]["name"](16.44,80.55,16.60,80.76););out;' \
+//	  https://overpass-api.de/api/interpreter -o places.json
+//	go run ./cmd/osmimport vja.json places.json > seed/vijayawada.json
 //
 // Data © OpenStreetMap contributors, available under the ODbL.
 package main
@@ -42,11 +44,14 @@ type out struct {
 	Image       string   `json:"image"`
 	Tags        []string `json:"tags"`
 	Description string   `json:"description"`
-	Hours       string   `json:"hours"`
-	Address     string   `json:"address"`
-	Phone       string   `json:"phone,omitempty"`
-	Website     string   `json:"website,omitempty"`
-	OSM         string   `json:"osm"`
+	// CuisineInferred is true when OSM has no cuisine tag and the category
+	// was derived from the name or venue type.
+	CuisineInferred bool   `json:"cuisineInferred"`
+	Hours           string `json:"hours"`
+	Address         string `json:"address"`
+	Phone           string `json:"phone,omitempty"`
+	Website         string `json:"website,omitempty"`
+	OSM             string `json:"osm"`
 }
 
 type area struct {
@@ -54,16 +59,45 @@ type area struct {
 	Lat, Lng float64
 }
 
-// Approximate centres of Vijayawada neighbourhoods.
-var areas = []area{
-	{"Benz Circle", 16.4996, 80.6560}, {"MG Road", 16.5065, 80.6400}, {"Governorpet", 16.5130, 80.6240},
-	{"Labbipet", 16.5040, 80.6450}, {"Patamata", 16.4935, 80.6640}, {"Moghalrajpuram", 16.5085, 80.6510},
-	{"Gunadala", 16.5210, 80.6620}, {"Bhavanipuram", 16.5300, 80.5950}, {"One Town", 16.5180, 80.6100},
-	{"Gandhinagar", 16.5160, 80.6290}, {"Kanuru", 16.4850, 80.6930}, {"Suryaraopet", 16.5110, 80.6330},
-	{"Ajit Singh Nagar", 16.5350, 80.6400}, {"Satyanarayanapuram", 16.5250, 80.6330}, {"Auto Nagar", 16.4890, 80.6780},
-	{"Krishna Lanka", 16.5000, 80.6230}, {"Ramavarappadu", 16.5150, 80.6850}, {"Payakapuram", 16.5450, 80.6550},
-	{"Gollapudi", 16.5380, 80.5800}, {"Poranki", 16.4720, 80.7050}, {"Vidyadharapuram", 16.5280, 80.6000},
-	{"Penamaluru", 16.4650, 80.7200}, {"Enikepadu", 16.5080, 80.7350}, {"Nunna", 16.5800, 80.6650}, {"Prasadampadu", 16.5100, 80.7100},
+// majorAreas are the neighbourhoods used for grouping. Their coordinates come
+// from OpenStreetMap place nodes (the second input file), never typed by hand.
+var majorAreas = map[string]string{ // OSM name -> display name
+	"1 Town": "One Town", "Ajit Singh Nagar": "", "Auto Nagar": "", "Bhavanipuram": "", "Chittinagar": "",
+	"Enikepadu": "", "Gandhi Nagar": "", "Gollapudi": "", "Governorpeta": "", "Gunadala": "", "Gurunanak Nagar": "",
+	"Kanuru": "", "Kothapeta": "", "Krishna Lanka": "", "Labbipet": "", "Machavaram": "", "Moghalraja Puram": "",
+	"Nunna": "", "Patamata": "", "Payakapuram": "", "Penamaluru": "", "Poranki": "", "Prasadampadu": "",
+	"Ramavarappadu": "", "Satyanarayana Puram": "", "Suryaraopeta": "", "Vidhyadharapuram": "", "Yanamalakuduru": "",
+	"Benz Circle": "", "Siddhartha Nagar": "",
+}
+
+var areas []area
+
+func loadAreas(path string) error {
+	b, err := os.ReadFile(path)
+	if err != nil {
+		return err
+	}
+	var in struct{ Elements []element }
+	if err := json.Unmarshal(b, &in); err != nil {
+		return err
+	}
+	seen := map[string]bool{}
+	for _, e := range in.Elements {
+		name := e.Tags["name"]
+		disp, ok := majorAreas[name]
+		if !ok || seen[name] || southOfRiver(e.Lat, e.Lon) {
+			continue
+		}
+		seen[name] = true
+		if disp == "" {
+			disp = name
+		}
+		areas = append(areas, area{disp, e.Lat, e.Lon})
+	}
+	if len(areas) < 10 {
+		return fmt.Errorf("only %d neighbourhoods found in %s", len(areas), path)
+	}
+	return nil
 }
 
 var (
@@ -193,9 +227,13 @@ func southOfRiver(lat, lng float64) bool {
 }
 
 func main() {
-	if len(os.Args) != 2 {
-		fmt.Fprintln(os.Stderr, "usage: osmimport overpass.json > seed/vijayawada.json")
+	if len(os.Args) != 3 {
+		fmt.Fprintln(os.Stderr, "usage: osmimport eateries.json places.json > seed/vijayawada.json")
 		os.Exit(2)
+	}
+	if err := loadAreas(os.Args[2]); err != nil {
+		fmt.Fprintln(os.Stderr, err)
+		os.Exit(1)
 	}
 	b, err := os.ReadFile(os.Args[1])
 	if err != nil {
@@ -258,17 +296,11 @@ func main() {
 		if kind == "" {
 			kind = "place to eat"
 		}
-		noun := cuisineNoun(cuisine)
-		if cuisine == "Desserts" && kindKey != "restaurant" && kindKey != "cafe" && kindKey != "fast_food" {
-			noun = "" // "a sweet shop", not "a dessert sweet shop"
+		// Describe only what the listing states: its type, place and any cuisine tag.
+		desc := fmt.Sprintf("%s in %s, Vijayawada.", strings.ToUpper(kind[:1])+kind[1:], ar)
+		if c := strings.TrimSpace(t["cuisine"]); c != "" {
+			desc += " OpenStreetMap lists its cuisine as " + humanList(c) + "."
 		}
-		phrase := strings.TrimSpace(noun + " " + kind)
-		art := "a"
-		if strings.ContainsRune("aeiouAEIOU", rune(phrase[0])) {
-			art = "an"
-		}
-		desc := fmt.Sprintf("%s %s in %s, Vijayawada.", art, phrase, ar)
-		desc = strings.ToUpper(desc[:1]) + desc[1:]
 		var addrParts []string
 		for _, k := range []string{"addr:housenumber", "addr:street", "addr:suburb"} {
 			if v := strings.TrimSpace(t[k]); v != "" {
@@ -283,7 +315,8 @@ func main() {
 			Name: name, Cuisine: cuisine, Kind: kindKey, Area: ar, City: "Vijayawada",
 			Lat: math.Round(lat*1e5) / 1e5, Lng: math.Round(lng*1e5) / 1e5,
 			Image: pick(images[cuisine], name), Tags: tags, Description: desc,
-			Hours: t["opening_hours"], Address: strings.Join(addrParts, ", "),
+			CuisineInferred: strings.TrimSpace(t["cuisine"]) == "" && t["shop"] == "" && t["amenity"] != "ice_cream" && t["amenity"] != "bar" && t["amenity"] != "pub",
+			Hours:           t["opening_hours"], Address: strings.Join(addrParts, ", "),
 			Phone: firstNonEmpty(t["phone"], t["contact:phone"]), Website: firstNonEmpty(t["website"], t["contact:website"]),
 			OSM: fmt.Sprintf("https://www.openstreetmap.org/%s/%d", e.Type, e.ID),
 		})
@@ -312,24 +345,6 @@ func main() {
 	fmt.Fprintf(os.Stderr, "%d places: %v\n", len(res), counts)
 }
 
-func cuisineNoun(c string) string {
-	switch c {
-	case "Cafes":
-		return ""
-	case "Desserts":
-		return "dessert"
-	case "Street Food":
-		return "street food"
-	case "Fast Food":
-		return "fast food"
-	case "Biryani":
-		return "biryani"
-	case "Bars":
-		return ""
-	}
-	return c
-}
-
 func firstNonEmpty(v ...string) string {
 	for _, s := range v {
 		if s != "" {
@@ -337,4 +352,22 @@ func firstNonEmpty(v ...string) string {
 		}
 	}
 	return ""
+}
+
+// humanList turns "pizza;burger;coffee_shop" into "pizza, burger and coffee shop".
+func humanList(tag string) string {
+	var parts []string
+	for _, p := range strings.FieldsFunc(tag, func(r rune) bool { return r == ';' || r == ',' }) {
+		p = strings.TrimSpace(strings.ReplaceAll(p, "_", " "))
+		if p != "" {
+			parts = append(parts, strings.ToLower(p))
+		}
+	}
+	switch len(parts) {
+	case 0:
+		return tag
+	case 1:
+		return parts[0]
+	}
+	return strings.Join(parts[:len(parts)-1], ", ") + " and " + parts[len(parts)-1]
 }

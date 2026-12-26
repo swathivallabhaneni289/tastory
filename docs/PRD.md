@@ -42,7 +42,7 @@ Tastory should feel personal and social: a beautiful diary you're proud to show 
 
 ### Goals (MVP)
 - G1: A user can log a visit and see it placed in a personal ranking within 30 seconds.
-- G2: A user can find a restaurant by cuisine, dish, neighbourhood or price in two interactions or fewer.
+- G2: A user can find a restaurant by name, cuisine or neighbourhood in two interactions or fewer.
 - G3: A user can see what friends have eaten recently and save places to try.
 - G4: The product looks premium on both desktop and mobile.
 - G5: Zero infrastructure cost: one binary, no paid services.
@@ -100,7 +100,7 @@ Scores spread out by linear interpolation within the band. Every new visit can m
 ### 7.3 Discover (DISC)
 | ID | Requirement | Acceptance criteria |
 |---|---|---|
-| DISC-01 | Full-text search across name, cuisine, area, tags and street address | "biryani" returns all biryani spots; "Benz Circle" returns places in that area |
+| DISC-01 | Full-text search across name, cuisine, area, tags and street address | "biryani" returns all biryani spots; "Labbipet" returns places in that neighbourhood |
 | DISC-02 | Filters: cuisine and neighbourhood; sort by most saved, highest ranked or name | Filters combine, are kept in the URL, and can be shared |
 | DISC-03 | Map view | Light map; ranked places show score pins and unranked places show small dots; your own scored places are highlighted; each popup links to the detail page |
 
@@ -204,7 +204,8 @@ Scores spread out by linear interpolation within the band. Every new visit can m
 
 ## 13. Assumptions
 
-- **Restaurant listings are real.** There are 437 Vijayawada places from OpenStreetMap, including every chain branch, bakeries, sweet shops and bars (© OpenStreetMap contributors, ODbL), each with a name, location, cuisine and nearest neighbourhood.
+- **Restaurant listings are real.** There are 436 Vijayawada places from OpenStreetMap, including every chain branch, bakeries, sweet shops and bars (© OpenStreetMap contributors, ODbL), each with a name, location, cuisine and nearest neighbourhood.
 - **No invented opinions.** The seed contains no ratings, reviews or rankings of real businesses. Scores appear only after members log visits.
-- **Demo people are fictional.** The MVP runs as a single signed-in demo user (`Ananya Rao`) with six fictional friends, whose seeded activity is limited to places they want to try.
+- **Demo people are labelled.** The MVP runs as a single signed-in demo user (`Ananya Rao`) with six built-in friends. All are tagged *Sample* in the UI, and friends' seeded activity is limited to places they want to try.
+- **Descriptions and neighbourhoods are derived only from OpenStreetMap.** Cuisines the app infers from a name are flagged on the page. Photos are labelled as stock.
 - **Coverage follows OpenStreetMap.** Some cuisines (Japanese, Korean, Mexican) have no Vijayawada listings yet.
