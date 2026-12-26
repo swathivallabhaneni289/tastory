@@ -4,9 +4,9 @@
 
 **Rank, remember and share where you eat.**
 
-A social restaurant discovery app. Log your meals, rank places head-to-head, keep a wishlist, build collections and see where your friends are eating. Launching in **Vijayawada** with **436 real places** from OpenStreetMap, and members can add any place that's missing.
+A social restaurant discovery app. Log your meals, rank places head-to-head, keep a wishlist, build collections and see where your friends are eating. Launching in **Vijayawada** with **432 real places** from OpenStreetMap, and members can add any place that's missing.
 
-![Go](https://img.shields.io/badge/Go-1.22%2B-00ADD8?logo=go&logoColor=white)
+![Go](https://img.shields.io/badge/Go-1.24%2B-00ADD8?logo=go&logoColor=white)
 ![Dependencies](https://img.shields.io/badge/dependencies-0-success)
 ![Cost](https://img.shields.io/badge/running%20cost-%240-111111)
 ![License](https://img.shields.io/badge/license-MIT-lightgrey)
@@ -29,6 +29,7 @@ Tastory is **not** a delivery app, a booking app or a listings site. It's about 
 
 | | |
 |---|---|
+| 🔐 **Accounts** | Sign up and log in with email and password. Each person's diary, rankings, wishlist, collections and follows are their own. New members pick people to follow on a welcome screen |
 | 🏠 **Home** | Personalised greeting and search, *Explore Vijayawada*, cuisine tiles, *Popular with friends* and curated collections |
 | ➕ **Add a place** | Can't find a restaurant? Add it in seconds (name, cuisine, neighbourhood) and log your visit straight away |
 | 📍 **Google Maps links** | Every place links to Google Maps for reviews, photos and directions; searches with no results can jump to Google Maps |
@@ -44,7 +45,7 @@ Tastory is **not** a delivery app, a booking app or a listings site. It's about 
 
 ## Quick start
 
-Requires **Go 1.22+** (it uses the method and path patterns in `net/http`'s router).
+Requires **Go 1.24+** (it uses `net/http` routing patterns and the standard-library `crypto/pbkdf2`).
 
 ```bash
 git clone https://github.com/swathivallabhaneni289/tastory.git
@@ -52,7 +53,7 @@ cd tastory
 go run .
 ```
 
-Open **http://localhost:8080**.
+Open **http://localhost:8080** and **sign up**. You need a name, an email and a password of at least 8 characters. No email verification, no third-party login.
 
 On first run the app creates `data/store.json` with seed data. Delete that file to reset.
 
@@ -71,9 +72,9 @@ go test ./...
 
 ## Where the data comes from
 
-- **Listings are real.** All 436 places come from [OpenStreetMap](https://www.openstreetmap.org/), the free, community-edited map. Each one has its real name, location, neighbourhood and, where mapped, its address, opening hours, phone and website, plus a link back to its OpenStreetMap entry.
+- **Listings are real.** All 432 places come from [OpenStreetMap](https://www.openstreetmap.org/), the free, community-edited map. Each one has its real name, location, neighbourhood and, where mapped, its address, opening hours, phone and website, plus a link back to its OpenStreetMap entry.
 - **Scores are earned, not invented.** Tastory doesn't make up ratings or reviews for real businesses. A place's *Tastory score* is the average of members' head-to-head rankings, so a new install starts with every place marked *Not ranked*.
-- **Demo people are labelled.** The signed-in user and six friends are built-in sample profiles, and the app tags them *Sample*. Friends' seeded activity is limited to places they *want to try*, never reviews or scores.
+- **Sample people are labelled.** You sign up as yourself. The seven built-in people you can follow are sample profiles, and the app tags them *Sample*. Friends' seeded activity is limited to places they *want to try*, never reviews or scores.
 - **Photos are illustrative.** They're free stock images chosen by cuisine, not photos of the venues. Every card carries a *Stock photo* tag, and the detail page says *Illustrative photo*.
 - **Descriptions state only listed facts.** For example, "Quick-service spot in Kanuru, Vijayawada. OpenStreetMap lists its cuisine as chicken." When OpenStreetMap gives no cuisine, Tastory groups the place by its name or venue type and says so on the page.
 - **Neighbourhoods come from OpenStreetMap too.** Each place is assigned to the nearest major neighbourhood, using OpenStreetMap's own neighbourhood points.
@@ -135,9 +136,10 @@ The score logic is in [`store.go`](store.go) (`positionScore`, `placeInRanking`)
 .
 ├── main.go          # entrypoint, flags, embedded static server
 ├── api.go           # HTTP routes + handlers + view models
+├── auth.go          # sign-up, login, sessions, password hashing
 ├── store.go         # data model, JSON persistence, ranking logic
 ├── seed.go          # loads the dataset, demo people, collections
-├── seed/vijayawada.json   # 436 real places from OpenStreetMap (ODbL)
+├── seed/vijayawada.json   # 432 real places from OpenStreetMap (ODbL)
 ├── cmd/osmimport/   # turns an Overpass export into the seed file
 ├── store_test.go    # ranking, persistence, migration tests
 ├── api_test.go      # end-to-end API flows + "no invented data" check
@@ -151,7 +153,15 @@ The score logic is in [`store.go`](store.go) (`positionScore`, `placeInRanking`)
 
 ## API
 
-All endpoints return JSON. The MVP acts as a single demo user.
+All endpoints return JSON. Everything except the auth endpoints needs a signed-in session (otherwise `401`).
+
+| Method | Path | Description |
+|---|---|---|
+| `POST` | `/api/auth/signup` | Create an account `{name, email, password}` and start a session |
+| `POST` | `/api/auth/login` | Log in `{email, password}` |
+| `POST` | `/api/auth/logout` | End the session |
+
+Signed-in endpoints:
 
 | Method | Path | Description |
 |---|---|---|
@@ -190,6 +200,14 @@ A clean, light, black-and-white editorial theme. The only colour comes from phot
 
 Inter at 400–800 weight. Pill buttons, 18 px card radius, hairline borders and soft shadows, image-led cards with slow hover zoom, and fade-in page transitions. Respects `prefers-reduced-motion`.
 
+
+## Security notes
+
+- **Passwords:** hashed with PBKDF2-SHA256 (600,000 iterations, a random salt per user), using only the standard library.
+- **Accounts:** emails and password hashes are stored apart from the public profile, so the API never returns them.
+- **Sessions:** a random 256-bit token in an `HttpOnly`, `SameSite=Lax` cookie, valid for 30 days. Only a SHA-256 hash of each token is stored.
+- **Login protection:** failed logins are rate-limited per email, and unknown emails take as long to check as real ones, so response timing doesn't reveal which accounts exist.
+- **Not production-ready yet:** there's no email verification or password reset, and data lives in a local JSON file.
 
 ## Built with GSD
 

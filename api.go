@@ -33,29 +33,32 @@ var Cuisines = []string{"Indian", "Biryani", "Italian", "Chinese", "Japanese", "
 
 func (a *App) routes() http.Handler {
 	mux := http.NewServeMux()
-	mux.HandleFunc("GET /api/me", a.getMe)
-	mux.HandleFunc("GET /api/home", a.getHome)
-	mux.HandleFunc("GET /api/restaurants", a.listRestaurants)
-	mux.HandleFunc("POST /api/restaurants", a.createRestaurant)
-	mux.HandleFunc("GET /api/restaurants/{id}", a.getRestaurant)
-	mux.HandleFunc("POST /api/restaurants/{id}/save", a.saveRestaurant)
-	mux.HandleFunc("DELETE /api/restaurants/{id}/save", a.unsaveRestaurant)
-	mux.HandleFunc("GET /api/wishlist", a.getWishlist)
-	mux.HandleFunc("GET /api/diary", a.getDiary)
-	mux.HandleFunc("GET /api/rankings", a.getRankings)
-	mux.HandleFunc("POST /api/visits", a.createVisit)
-	mux.HandleFunc("DELETE /api/visits/{id}", a.deleteVisit)
-	mux.HandleFunc("GET /api/feed", a.getFeed)
-	mux.HandleFunc("GET /api/users", a.listUsers)
-	mux.HandleFunc("GET /api/users/{id}", a.getUser)
-	mux.HandleFunc("POST /api/users/{id}/follow", a.follow)
-	mux.HandleFunc("DELETE /api/users/{id}/follow", a.unfollow)
-	mux.HandleFunc("GET /api/collections", a.listCollections)
-	mux.HandleFunc("POST /api/collections", a.createCollection)
-	mux.HandleFunc("GET /api/collections/{id}", a.getCollection)
-	mux.HandleFunc("POST /api/collections/{id}/items", a.addCollectionItem)
-	mux.HandleFunc("DELETE /api/collections/{id}/items/{rid}", a.removeCollectionItem)
-	mux.HandleFunc("GET /api/profile", a.getProfile)
+	mux.HandleFunc("GET /api/me", a.authed(ctx.getMe))
+	mux.HandleFunc("GET /api/home", a.authed(ctx.getHome))
+	mux.HandleFunc("GET /api/restaurants", a.authed(ctx.listRestaurants))
+	mux.HandleFunc("POST /api/restaurants", a.authed(ctx.createRestaurant))
+	mux.HandleFunc("GET /api/restaurants/{id}", a.authed(ctx.getRestaurant))
+	mux.HandleFunc("POST /api/restaurants/{id}/save", a.authed(ctx.saveRestaurant))
+	mux.HandleFunc("DELETE /api/restaurants/{id}/save", a.authed(ctx.unsaveRestaurant))
+	mux.HandleFunc("GET /api/wishlist", a.authed(ctx.getWishlist))
+	mux.HandleFunc("GET /api/diary", a.authed(ctx.getDiary))
+	mux.HandleFunc("GET /api/rankings", a.authed(ctx.getRankings))
+	mux.HandleFunc("POST /api/visits", a.authed(ctx.createVisit))
+	mux.HandleFunc("DELETE /api/visits/{id}", a.authed(ctx.deleteVisit))
+	mux.HandleFunc("GET /api/feed", a.authed(ctx.getFeed))
+	mux.HandleFunc("GET /api/users", a.authed(ctx.listUsers))
+	mux.HandleFunc("GET /api/users/{id}", a.authed(ctx.getUser))
+	mux.HandleFunc("POST /api/users/{id}/follow", a.authed(ctx.follow))
+	mux.HandleFunc("DELETE /api/users/{id}/follow", a.authed(ctx.unfollow))
+	mux.HandleFunc("GET /api/collections", a.authed(ctx.listCollections))
+	mux.HandleFunc("POST /api/collections", a.authed(ctx.createCollection))
+	mux.HandleFunc("GET /api/collections/{id}", a.authed(ctx.getCollection))
+	mux.HandleFunc("POST /api/collections/{id}/items", a.authed(ctx.addCollectionItem))
+	mux.HandleFunc("DELETE /api/collections/{id}/items/{rid}", a.authed(ctx.removeCollectionItem))
+	mux.HandleFunc("GET /api/profile", a.authed(ctx.getProfile))
+	mux.HandleFunc("POST /api/auth/signup", a.signup)
+	mux.HandleFunc("POST /api/auth/login", a.login)
+	mux.HandleFunc("POST /api/auth/logout", a.logout)
 	mux.Handle("GET /", a.static)
 	return logRequests(mux)
 }
@@ -72,16 +75,16 @@ func writeErr(w http.ResponseWriter, status int, msg string) {
 	writeJSON(w, status, map[string]string{"error": msg})
 }
 
-func (a *App) view(r Restaurant) RestaurantView {
+func (a ctx) view(r Restaurant) RestaurantView {
 	s := a.store
-	v := RestaurantView{Restaurant: r, Saved: contains(s.d.Saved[CurrentUserID], r.ID)}
-	if sc, sent, ok := s.scoreFor(CurrentUserID, r.ID); ok {
+	v := RestaurantView{Restaurant: r, Saved: contains(s.d.Saved[a.me], r.ID)}
+	if sc, sent, ok := s.scoreFor(a.me, r.ID); ok {
 		v.MyScore, v.MySentiment = &sc, sent
 	}
 	if cs, n := s.communityScore(r.ID); n > 0 {
 		v.Community, v.CommunityCount = &cs, n
 	}
-	following := s.d.Follows[CurrentUserID]
+	following := s.d.Follows[a.me]
 	seen := map[string]bool{}
 	for _, vi := range s.d.Visits {
 		if vi.RestaurantID == r.ID && contains(following, vi.UserID) {
@@ -101,7 +104,7 @@ func (a *App) view(r Restaurant) RestaurantView {
 }
 
 // popularity orders places by members' activity, then name.
-func (a *App) popularity(rs []Restaurant) {
+func (a ctx) popularity(rs []Restaurant) {
 	score := map[string]int{}
 	for _, list := range a.store.d.Saved {
 		for _, id := range list {
@@ -134,7 +137,7 @@ func (a *App) popularity(rs []Restaurant) {
 }
 
 // activity returns followed users' visits plus "wants to try" saves, newest first.
-func (a *App) activity(userIDs []string) []VisitView {
+func (a ctx) activity(userIDs []string) []VisitView {
 	s := a.store
 	out := []VisitView{}
 	for _, v := range s.d.Visits {
@@ -160,7 +163,7 @@ func (a *App) activity(userIDs []string) []VisitView {
 	return out
 }
 
-func (a *App) views(rs []Restaurant) []RestaurantView {
+func (a ctx) views(rs []Restaurant) []RestaurantView {
 	out := make([]RestaurantView, 0, len(rs))
 	for _, r := range rs {
 		out = append(out, a.view(r))
@@ -168,7 +171,7 @@ func (a *App) views(rs []Restaurant) []RestaurantView {
 	return out
 }
 
-func (a *App) visitView(v Visit) VisitView {
+func (a ctx) visitView(v Visit) VisitView {
 	s := a.store
 	r, _ := s.restaurant(v.RestaurantID)
 	u, _ := s.user(v.UserID)
@@ -179,7 +182,7 @@ func (a *App) visitView(v Visit) VisitView {
 	return vv
 }
 
-func (a *App) byIDs(ids []string) []Restaurant {
+func (a ctx) byIDs(ids []string) []Restaurant {
 	out := []Restaurant{}
 	for _, id := range ids {
 		if r, ok := a.store.restaurant(id); ok {
@@ -191,14 +194,14 @@ func (a *App) byIDs(ids []string) []Restaurant {
 
 // ---- handlers ----
 
-func (a *App) getMe(w http.ResponseWriter, r *http.Request) {
+func (a ctx) getMe(w http.ResponseWriter, r *http.Request) {
 	a.store.mu.RLock()
 	defer a.store.mu.RUnlock()
-	u, _ := a.store.user(CurrentUserID)
+	u, _ := a.store.user(a.me)
 	writeJSON(w, 200, u)
 }
 
-func (a *App) getHome(w http.ResponseWriter, r *http.Request) {
+func (a ctx) getHome(w http.ResponseWriter, r *http.Request) {
 	s := a.store
 	s.mu.RLock()
 	defer s.mu.RUnlock()
@@ -220,7 +223,7 @@ func (a *App) getHome(w http.ResponseWriter, r *http.Request) {
 
 	friends := []VisitView{}
 	seen := map[string]bool{}
-	for _, v := range a.activity(s.d.Follows[CurrentUserID]) {
+	for _, v := range a.activity(s.d.Follows[a.me]) {
 		if seen[v.RestaurantID] {
 			continue
 		}
@@ -258,7 +261,7 @@ func (a *App) getHome(w http.ResponseWriter, r *http.Request) {
 	})
 }
 
-func (a *App) listRestaurants(w http.ResponseWriter, r *http.Request) {
+func (a ctx) listRestaurants(w http.ResponseWriter, r *http.Request) {
 	s := a.store
 	s.mu.RLock()
 	defer s.mu.RUnlock()
@@ -310,7 +313,7 @@ func (a *App) listRestaurants(w http.ResponseWriter, r *http.Request) {
 
 // createRestaurant lets a member add a place that isn't listed yet. The pin
 // goes at the centre of the chosen neighbourhood (marked approximate).
-func (a *App) createRestaurant(w http.ResponseWriter, r *http.Request) {
+func (a ctx) createRestaurant(w http.ResponseWriter, r *http.Request) {
 	var req struct {
 		Name    string `json:"name"`
 		Cuisine string `json:"cuisine"`
@@ -364,7 +367,7 @@ func (a *App) createRestaurant(w http.ResponseWriter, r *http.Request) {
 		ID: s.nextID("m"), Name: req.Name, Cuisine: req.Cuisine, Kind: "restaurant", Area: req.Area, City: "Vijayawada",
 		Lat: lat / float64(n), Lng: lng / float64(n), Image: image, Tags: []string{},
 		Description: "Added by a Tastory member.", Address: req.Address,
-		Source: "member", AddedBy: CurrentUserID, ApproxLocation: true,
+		Source: "member", AddedBy: a.me, ApproxLocation: true,
 	}
 	s.d.Restaurants = append(s.d.Restaurants, res)
 	if err := s.saveLocked(); err != nil {
@@ -374,7 +377,7 @@ func (a *App) createRestaurant(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, 201, a.view(res))
 }
 
-func (a *App) getRestaurant(w http.ResponseWriter, r *http.Request) {
+func (a ctx) getRestaurant(w http.ResponseWriter, r *http.Request) {
 	s := a.store
 	s.mu.RLock()
 	defer s.mu.RUnlock()
@@ -402,7 +405,7 @@ func (a *App) getRestaurant(w http.ResponseWriter, r *http.Request) {
 	}
 	myCollections := []Collection{}
 	for _, c := range s.d.Collections {
-		if c.OwnerID == CurrentUserID {
+		if c.OwnerID == a.me {
 			myCollections = append(myCollections, c)
 		}
 	}
@@ -414,7 +417,7 @@ func (a *App) getRestaurant(w http.ResponseWriter, r *http.Request) {
 	})
 }
 
-func (a *App) setSaved(w http.ResponseWriter, r *http.Request, save bool) {
+func (a ctx) setSaved(w http.ResponseWriter, r *http.Request, save bool) {
 	s := a.store
 	s.mu.Lock()
 	defer s.mu.Unlock()
@@ -426,20 +429,20 @@ func (a *App) setSaved(w http.ResponseWriter, r *http.Request, save bool) {
 	if s.d.Saved == nil {
 		s.d.Saved = map[string][]string{}
 	}
-	list := remove(s.d.Saved[CurrentUserID], id)
+	list := remove(s.d.Saved[a.me], id)
 	if s.d.SavedAt == nil {
 		s.d.SavedAt = map[string]map[string]time.Time{}
 	}
-	if s.d.SavedAt[CurrentUserID] == nil {
-		s.d.SavedAt[CurrentUserID] = map[string]time.Time{}
+	if s.d.SavedAt[a.me] == nil {
+		s.d.SavedAt[a.me] = map[string]time.Time{}
 	}
 	if save {
 		list = append([]string{id}, list...)
-		s.d.SavedAt[CurrentUserID][id] = time.Now().UTC()
+		s.d.SavedAt[a.me][id] = time.Now().UTC()
 	} else {
-		delete(s.d.SavedAt[CurrentUserID], id)
+		delete(s.d.SavedAt[a.me], id)
 	}
-	s.d.Saved[CurrentUserID] = list
+	s.d.Saved[a.me] = list
 	if err := s.saveLocked(); err != nil {
 		writeErr(w, 500, err.Error())
 		return
@@ -447,23 +450,23 @@ func (a *App) setSaved(w http.ResponseWriter, r *http.Request, save bool) {
 	writeJSON(w, 200, map[string]bool{"saved": save})
 }
 
-func (a *App) saveRestaurant(w http.ResponseWriter, r *http.Request)   { a.setSaved(w, r, true) }
-func (a *App) unsaveRestaurant(w http.ResponseWriter, r *http.Request) { a.setSaved(w, r, false) }
+func (a ctx) saveRestaurant(w http.ResponseWriter, r *http.Request)   { a.setSaved(w, r, true) }
+func (a ctx) unsaveRestaurant(w http.ResponseWriter, r *http.Request) { a.setSaved(w, r, false) }
 
-func (a *App) getWishlist(w http.ResponseWriter, r *http.Request) {
+func (a ctx) getWishlist(w http.ResponseWriter, r *http.Request) {
 	s := a.store
 	s.mu.RLock()
 	defer s.mu.RUnlock()
-	writeJSON(w, 200, a.views(a.byIDs(s.d.Saved[CurrentUserID])))
+	writeJSON(w, 200, a.views(a.byIDs(s.d.Saved[a.me])))
 }
 
-func (a *App) getDiary(w http.ResponseWriter, r *http.Request) {
+func (a ctx) getDiary(w http.ResponseWriter, r *http.Request) {
 	s := a.store
 	s.mu.RLock()
 	defer s.mu.RUnlock()
 	out := []VisitView{}
 	for _, v := range s.d.Visits {
-		if v.UserID == CurrentUserID {
+		if v.UserID == a.me {
 			out = append(out, a.visitView(v))
 		}
 	}
@@ -483,7 +486,7 @@ type rankedItem struct {
 	Sentiment string  `json:"sentiment"`
 }
 
-func (a *App) rankedList(userID string) []rankedItem {
+func (a ctx) rankedList(userID string) []rankedItem {
 	s := a.store
 	out := []rankedItem{}
 	rank := 0
@@ -501,19 +504,19 @@ func (a *App) rankedList(userID string) []rankedItem {
 	return out
 }
 
-func (a *App) getRankings(w http.ResponseWriter, r *http.Request) {
+func (a ctx) getRankings(w http.ResponseWriter, r *http.Request) {
 	s := a.store
 	s.mu.RLock()
 	defer s.mu.RUnlock()
 	groups := map[string][]string{}
 	for _, sent := range Sentiments {
-		ids := s.d.Rankings[CurrentUserID][sent]
+		ids := s.d.Rankings[a.me][sent]
 		if ids == nil {
 			ids = []string{}
 		}
 		groups[sent] = ids
 	}
-	writeJSON(w, 200, map[string]any{"ranked": a.rankedList(CurrentUserID), "groups": groups})
+	writeJSON(w, 200, map[string]any{"ranked": a.rankedList(a.me), "groups": groups})
 }
 
 type createVisitReq struct {
@@ -525,7 +528,7 @@ type createVisitReq struct {
 	Dishes       []string `json:"dishes"`
 }
 
-func (a *App) createVisit(w http.ResponseWriter, r *http.Request) {
+func (a ctx) createVisit(w http.ResponseWriter, r *http.Request) {
 	var req createVisitReq
 	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
 		writeErr(w, 400, "invalid JSON body")
@@ -563,14 +566,14 @@ func (a *App) createVisit(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	v := Visit{
-		ID: s.nextID("v"), UserID: CurrentUserID, RestaurantID: req.RestaurantID, Date: req.Date,
+		ID: s.nextID("v"), UserID: a.me, RestaurantID: req.RestaurantID, Date: req.Date,
 		Sentiment: req.Sentiment, Review: strings.TrimSpace(req.Review), Dishes: dishes, CreatedAt: time.Now().UTC(),
 	}
 	s.d.Visits = append(s.d.Visits, v)
-	s.placeInRanking(CurrentUserID, req.RestaurantID, req.Sentiment, req.Position)
+	s.placeInRanking(a.me, req.RestaurantID, req.Sentiment, req.Position)
 	// A visited place leaves the wishlist.
 	if s.d.Saved != nil {
-		s.d.Saved[CurrentUserID] = remove(s.d.Saved[CurrentUserID], req.RestaurantID)
+		s.d.Saved[a.me] = remove(s.d.Saved[a.me], req.RestaurantID)
 	}
 	if err := s.saveLocked(); err != nil {
 		writeErr(w, 500, err.Error())
@@ -579,14 +582,14 @@ func (a *App) createVisit(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, 201, a.visitView(v))
 }
 
-func (a *App) deleteVisit(w http.ResponseWriter, r *http.Request) {
+func (a ctx) deleteVisit(w http.ResponseWriter, r *http.Request) {
 	s := a.store
 	s.mu.Lock()
 	defer s.mu.Unlock()
 	id := r.PathValue("id")
 	idx := -1
 	for i, v := range s.d.Visits {
-		if v.ID == id && v.UserID == CurrentUserID {
+		if v.ID == id && v.UserID == a.me {
 			idx = i
 		}
 	}
@@ -598,13 +601,13 @@ func (a *App) deleteVisit(w http.ResponseWriter, r *http.Request) {
 	s.d.Visits = append(s.d.Visits[:idx], s.d.Visits[idx+1:]...)
 	stillVisited := false
 	for _, v := range s.d.Visits {
-		if v.UserID == CurrentUserID && v.RestaurantID == rid {
+		if v.UserID == a.me && v.RestaurantID == rid {
 			stillVisited = true
 		}
 	}
-	if !stillVisited && s.d.Rankings[CurrentUserID] != nil {
+	if !stillVisited && s.d.Rankings[a.me] != nil {
 		for _, sent := range Sentiments {
-			s.d.Rankings[CurrentUserID][sent] = remove(s.d.Rankings[CurrentUserID][sent], rid)
+			s.d.Rankings[a.me][sent] = remove(s.d.Rankings[a.me][sent], rid)
 		}
 	}
 	if err := s.saveLocked(); err != nil {
@@ -614,11 +617,11 @@ func (a *App) deleteVisit(w http.ResponseWriter, r *http.Request) {
 	w.WriteHeader(204)
 }
 
-func (a *App) getFeed(w http.ResponseWriter, r *http.Request) {
+func (a ctx) getFeed(w http.ResponseWriter, r *http.Request) {
 	s := a.store
 	s.mu.RLock()
 	defer s.mu.RUnlock()
-	writeJSON(w, 200, a.activity(s.d.Follows[CurrentUserID]))
+	writeJSON(w, 200, a.activity(s.d.Follows[a.me]))
 }
 
 type userView struct {
@@ -629,9 +632,9 @@ type userView struct {
 	Followers int  `json:"followers"`
 }
 
-func (a *App) userView(u User) userView {
+func (a ctx) userView(u User) userView {
 	s := a.store
-	uv := userView{User: u, Following: contains(s.d.Follows[CurrentUserID], u.ID)}
+	uv := userView{User: u, Following: contains(s.d.Follows[a.me], u.ID)}
 	for _, v := range s.d.Visits {
 		if v.UserID == u.ID {
 			uv.Visits++
@@ -646,20 +649,20 @@ func (a *App) userView(u User) userView {
 	return uv
 }
 
-func (a *App) listUsers(w http.ResponseWriter, r *http.Request) {
+func (a ctx) listUsers(w http.ResponseWriter, r *http.Request) {
 	s := a.store
 	s.mu.RLock()
 	defer s.mu.RUnlock()
 	out := []userView{}
 	for _, u := range s.d.Users {
-		if u.ID != CurrentUserID {
+		if u.ID != a.me {
 			out = append(out, a.userView(u))
 		}
 	}
 	writeJSON(w, 200, out)
 }
 
-func (a *App) getUser(w http.ResponseWriter, r *http.Request) {
+func (a ctx) getUser(w http.ResponseWriter, r *http.Request) {
 	s := a.store
 	s.mu.RLock()
 	defer s.mu.RUnlock()
@@ -671,23 +674,23 @@ func (a *App) getUser(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, 200, map[string]any{"user": a.userView(u), "ranked": a.rankedList(u.ID), "visits": a.activity([]string{u.ID})})
 }
 
-func (a *App) setFollow(w http.ResponseWriter, r *http.Request, follow bool) {
+func (a ctx) setFollow(w http.ResponseWriter, r *http.Request, follow bool) {
 	s := a.store
 	s.mu.Lock()
 	defer s.mu.Unlock()
 	id := r.PathValue("id")
-	if _, ok := s.user(id); !ok || id == CurrentUserID {
+	if _, ok := s.user(id); !ok || id == a.me {
 		writeErr(w, 404, "user not found")
 		return
 	}
 	if s.d.Follows == nil {
 		s.d.Follows = map[string][]string{}
 	}
-	list := remove(s.d.Follows[CurrentUserID], id)
+	list := remove(s.d.Follows[a.me], id)
 	if follow {
 		list = append(list, id)
 	}
-	s.d.Follows[CurrentUserID] = list
+	s.d.Follows[a.me] = list
 	if err := s.saveLocked(); err != nil {
 		writeErr(w, 500, err.Error())
 		return
@@ -695,18 +698,18 @@ func (a *App) setFollow(w http.ResponseWriter, r *http.Request, follow bool) {
 	writeJSON(w, 200, map[string]bool{"following": follow})
 }
 
-func (a *App) follow(w http.ResponseWriter, r *http.Request)   { a.setFollow(w, r, true) }
-func (a *App) unfollow(w http.ResponseWriter, r *http.Request) { a.setFollow(w, r, false) }
+func (a ctx) follow(w http.ResponseWriter, r *http.Request)   { a.setFollow(w, r, true) }
+func (a ctx) unfollow(w http.ResponseWriter, r *http.Request) { a.setFollow(w, r, false) }
 
 type collectionView struct {
 	Collection
 	Covers []string `json:"covers"`
 }
 
-func (a *App) collectionsWithCovers(curated bool) []collectionView {
+func (a ctx) collectionsWithCovers(curated bool) []collectionView {
 	out := []collectionView{}
 	for _, c := range a.store.d.Collections {
-		if c.Curated != curated || (!curated && c.OwnerID != CurrentUserID) {
+		if c.Curated != curated || (!curated && c.OwnerID != a.me) {
 			continue
 		}
 		cv := collectionView{Collection: c, Covers: []string{}}
@@ -720,14 +723,14 @@ func (a *App) collectionsWithCovers(curated bool) []collectionView {
 	return out
 }
 
-func (a *App) listCollections(w http.ResponseWriter, r *http.Request) {
+func (a ctx) listCollections(w http.ResponseWriter, r *http.Request) {
 	s := a.store
 	s.mu.RLock()
 	defer s.mu.RUnlock()
 	writeJSON(w, 200, map[string]any{"curated": a.collectionsWithCovers(true), "mine": a.collectionsWithCovers(false)})
 }
 
-func (a *App) createCollection(w http.ResponseWriter, r *http.Request) {
+func (a ctx) createCollection(w http.ResponseWriter, r *http.Request) {
 	var req struct {
 		Title       string `json:"title"`
 		Description string `json:"description"`
@@ -744,7 +747,7 @@ func (a *App) createCollection(w http.ResponseWriter, r *http.Request) {
 	s := a.store
 	s.mu.Lock()
 	defer s.mu.Unlock()
-	c := Collection{ID: s.nextID("c"), OwnerID: CurrentUserID, Title: req.Title, Description: strings.TrimSpace(req.Description), RestaurantIDs: []string{}}
+	c := Collection{ID: s.nextID("c"), OwnerID: a.me, Title: req.Title, Description: strings.TrimSpace(req.Description), RestaurantIDs: []string{}}
 	s.d.Collections = append(s.d.Collections, c)
 	if err := s.saveLocked(); err != nil {
 		writeErr(w, 500, err.Error())
@@ -753,7 +756,7 @@ func (a *App) createCollection(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, 201, c)
 }
 
-func (a *App) findCollection(id string) int {
+func (a ctx) findCollection(id string) int {
 	for i, c := range a.store.d.Collections {
 		if c.ID == id {
 			return i
@@ -762,7 +765,7 @@ func (a *App) findCollection(id string) int {
 	return -1
 }
 
-func (a *App) getCollection(w http.ResponseWriter, r *http.Request) {
+func (a ctx) getCollection(w http.ResponseWriter, r *http.Request) {
 	s := a.store
 	s.mu.RLock()
 	defer s.mu.RUnlock()
@@ -772,10 +775,10 @@ func (a *App) getCollection(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	c := s.d.Collections[i]
-	writeJSON(w, 200, map[string]any{"collection": c, "restaurants": a.views(a.byIDs(c.RestaurantIDs)), "editable": c.OwnerID == CurrentUserID})
+	writeJSON(w, 200, map[string]any{"collection": c, "restaurants": a.views(a.byIDs(c.RestaurantIDs)), "editable": c.OwnerID == a.me})
 }
 
-func (a *App) addCollectionItem(w http.ResponseWriter, r *http.Request) {
+func (a ctx) addCollectionItem(w http.ResponseWriter, r *http.Request) {
 	var req struct {
 		RestaurantID string `json:"restaurantId"`
 	}
@@ -787,7 +790,7 @@ func (a *App) addCollectionItem(w http.ResponseWriter, r *http.Request) {
 	s.mu.Lock()
 	defer s.mu.Unlock()
 	i := a.findCollection(r.PathValue("id"))
-	if i < 0 || s.d.Collections[i].OwnerID != CurrentUserID {
+	if i < 0 || s.d.Collections[i].OwnerID != a.me {
 		writeErr(w, 404, "collection not found")
 		return
 	}
@@ -806,12 +809,12 @@ func (a *App) addCollectionItem(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, 200, c)
 }
 
-func (a *App) removeCollectionItem(w http.ResponseWriter, r *http.Request) {
+func (a ctx) removeCollectionItem(w http.ResponseWriter, r *http.Request) {
 	s := a.store
 	s.mu.Lock()
 	defer s.mu.Unlock()
 	i := a.findCollection(r.PathValue("id"))
-	if i < 0 || s.d.Collections[i].OwnerID != CurrentUserID {
+	if i < 0 || s.d.Collections[i].OwnerID != a.me {
 		writeErr(w, 404, "collection not found")
 		return
 	}
@@ -824,17 +827,17 @@ func (a *App) removeCollectionItem(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, 200, c)
 }
 
-func (a *App) getProfile(w http.ResponseWriter, r *http.Request) {
+func (a ctx) getProfile(w http.ResponseWriter, r *http.Request) {
 	s := a.store
 	s.mu.RLock()
 	defer s.mu.RUnlock()
-	u, _ := s.user(CurrentUserID)
-	ranked := a.rankedList(CurrentUserID)
+	u, _ := s.user(a.me)
+	ranked := a.rankedList(a.me)
 	visits := 0
 	cuisineCount := map[string]int{}
 	areaCount := map[string]int{}
 	for _, v := range s.d.Visits {
-		if v.UserID != CurrentUserID {
+		if v.UserID != a.me {
 			continue
 		}
 		visits++
@@ -866,7 +869,7 @@ func (a *App) getProfile(w http.ResponseWriter, r *http.Request) {
 	}
 	followers := 0
 	for _, list := range s.d.Follows {
-		if contains(list, CurrentUserID) {
+		if contains(list, a.me) {
 			followers++
 		}
 	}
@@ -874,8 +877,8 @@ func (a *App) getProfile(w http.ResponseWriter, r *http.Request) {
 		"user":        u,
 		"visits":      visits,
 		"rankedCount": len(ranked),
-		"saved":       len(s.d.Saved[CurrentUserID]),
-		"following":   len(s.d.Follows[CurrentUserID]),
+		"saved":       len(s.d.Saved[a.me]),
+		"following":   len(s.d.Follows[a.me]),
 		"followers":   followers,
 		"top":         top,
 		"cuisines":    toSorted(cuisineCount),

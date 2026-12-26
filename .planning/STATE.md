@@ -2,10 +2,10 @@
 gsd_state_version: '1.0'
 status: complete
 progress:
-  total_phases: 5
-  completed_phases: 5
-  total_plans: 5
-  completed_plans: 5
+  total_phases: 6
+  completed_phases: 6
+  total_plans: 6
+  completed_plans: 6
   percent: 100
 ---
 
@@ -20,10 +20,10 @@ See: .planning/PROJECT.md (updated 2026-12-26)
 
 ## Current Position
 
-Phase: 5 of 5 (Coverage & Add-a-Place)
+Phase: 6 of 6 (Accounts & Polish)
 Plan: 1 of 1 in current phase
 Status: Phase complete
-Last activity: 2026-12-26 — Phase 5: 437 places, add-a-place, black theme, overlap fixes
+Last activity: 2026-12-26 — Phase 6: sign-up-first accounts, data-honesty audit, smoothness fixes
 
 Progress: [██████████] 100%
 
@@ -36,6 +36,7 @@ Progress: [██████████] 100%
 
 ### Pending Todos
 - Visual QA pass in a real browser (desktop + mobile)
+- Email verification / password reset
 - v0.2: accounts, photo uploads, recommendations, multi-city
 
 ### Blockers/Concerns

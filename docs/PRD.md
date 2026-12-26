@@ -52,7 +52,7 @@ Tastory should feel personal and social: a beautiful diary you're proud to show 
 - Table reservations or booking
 - Restaurant-owner tools or analytics
 - Monetisation or ads
-- Real authentication or multi-tenant accounts (MVP runs as a single demo user)
+- Third-party login, email verification and password reset (later)
 
 ## 6. Core concept: head-to-head ranking
 
@@ -72,6 +72,16 @@ Stars are absolute and inflated. Tastory ranks **relatively**:
 Scores spread out by linear interpolation within the band. Every new visit can move other places' scores. Like taste itself, the ranking changes over time.
 
 ## 7. Functional requirements
+
+### 7.0 Accounts (AUTH)
+| ID | Requirement | Acceptance criteria |
+|---|---|---|
+| AUTH-01 | The app opens on sign-up for new visitors | No other page or API data is reachable until signed in (API returns 401) |
+| AUTH-02 | Sign up with name, email and password (8+ characters) | Duplicate emails are rejected; the email is case-insensitive |
+| AUTH-03 | Log in and log out | Sessions last 30 days; logging out ends the session |
+| AUTH-04 | Per-account data | Diary, rankings, wishlist, collections and follows belong to the signed-in member |
+| AUTH-05 | Onboarding | After sign-up, a welcome step suggests people to follow (sample profiles, clearly labelled) |
+| AUTH-06 | Secure storage | Salted PBKDF2 password hashes; hashed session tokens; failed logins rate-limited |
 
 ### 7.1 Navigation (NAV)
 | ID | Requirement | Acceptance criteria |
@@ -186,7 +196,7 @@ Scores spread out by linear interpolation within the band. Every new visit can m
 | Phase | Scope |
 |---|---|
 | **MVP (now)** | Everything in §7, Vijayawada only, single demo user |
-| **v0.2** | Real accounts (email magic link), user photo uploads, shareable public profiles |
+| **v0.2** | Email verification and password reset, user photo uploads, shareable public profiles |
 | **v0.3** | Taste-based recommendations ("people with your top 10 also loved…"), friend-overlap scores |
 | **v0.4** | Multi-city: Hyderabad, Bengaluru, Chennai, Mumbai, Delhi; city switcher |
 | **v1.0** | Native mobile apps, notifications, lists you can follow, year-in-food recap |
@@ -204,8 +214,8 @@ Scores spread out by linear interpolation within the band. Every new visit can m
 
 ## 13. Assumptions
 
-- **Restaurant listings are real.** There are 436 Vijayawada places from OpenStreetMap, including every chain branch, bakeries, sweet shops and bars (© OpenStreetMap contributors, ODbL), each with a name, location, cuisine and nearest neighbourhood.
+- **Restaurant listings are real.** There are 432 Vijayawada places from OpenStreetMap, including every chain branch, bakeries, sweet shops and bars (© OpenStreetMap contributors, ODbL), each with a name, location, cuisine and nearest neighbourhood.
 - **No invented opinions.** The seed contains no ratings, reviews or rankings of real businesses. Scores appear only after members log visits.
-- **Demo people are labelled.** The MVP runs as a single signed-in demo user (`Ananya Rao`) with six built-in friends. All are tagged *Sample* in the UI, and friends' seeded activity is limited to places they want to try.
+- **Real accounts, labelled sample people.** People sign up for their own accounts. Seven built-in sample profiles, including `Ananya Rao`, exist so the social features have someone to follow. All are tagged *Sample* in the UI, and friends' seeded activity is limited to places they want to try.
 - **Descriptions and neighbourhoods are derived only from OpenStreetMap.** Cuisines the app infers from a name are flagged on the page. Photos are labelled as stock.
 - **Coverage follows OpenStreetMap.** Some cuisines (Japanese, Korean, Mexican) have no Vijayawada listings yet.

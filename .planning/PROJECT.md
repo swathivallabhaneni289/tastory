@@ -20,7 +20,6 @@ See `.planning/REQUIREMENTS.md`.
 - Food delivery — not the product
 - Table booking / reservations — not the product
 - Restaurant-owner dashboards — consumer product only
-- Real authentication / multi-tenant accounts — single demo user for MVP
 - Paid services of any kind — zero-cost constraint
 
 ## Context

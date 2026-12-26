@@ -10,6 +10,7 @@ Three coarse phases take Tastory from empty folder to a public, documented MVP w
 - [x] **Phase 2: Diary, Rankings & Social** - Visit logging, pairwise rankings, collections, friends feed, profile
 - [x] **Phase 3: Docs & Release** - PRD, README, verification, GitHub repo
 - [x] **Phase 4: Real Data & Light Theme** - Real Vijayawada listings from OpenStreetMap, honest scoring, light visual theme
+- [x] **Phase 6: Accounts & Polish** - Sign-up-first flow, per-user data, onboarding, data-honesty audit, smoothness fixes
 - [x] **Phase 5: Coverage & Add-a-Place** - All branches + bakeries/bars, member-added places, history-preserving data refresh, black theme, overlap fixes
 
 ## Phase Details
@@ -80,6 +81,20 @@ Plans:
 Plans:
 - [x] 05-01: Wider import, stable IDs, migration, add-place flow, theme and overlap fixes
 
+### Phase 6: Accounts & Polish
+**Goal**: Start from sign-up, give every member their own data, and remove any invented data
+**Depends on**: Phase 5
+**Requirements**: AUTH-01..06, DATA-04, UX-01
+**Success Criteria** (what must be TRUE):
+  1. A new visitor sees sign-up; no API data is available without a session
+  2. Each member's diary, rankings, saves, collections and follows are their own
+  3. The seed holds no invented opinions; descriptions, neighbourhoods and listings come from OpenStreetMap; sample people and stock photos are labelled
+  4. No double submissions; stale renders ignored; errors give feedback
+**Plans**: 1 plan
+
+Plans:
+- [x] 06-01: Auth, per-request user context, onboarding, honesty audit, reviewer fixes
+
 ## Progress
 
 | Phase | Plans Complete | Status | Completed |
@@ -89,3 +104,4 @@ Plans:
 | 3. Docs & Release | 1/1 | Complete | 2026-12-26 |
 | 4. Real Data & Light Theme | 1/1 | Complete | 2026-12-26 |
 | 5. Coverage & Add-a-Place | 1/1 | Complete | 2026-12-26 |
+| 6. Accounts & Polish | 1/1 | Complete | 2026-12-26 |

@@ -20,7 +20,11 @@
     });
     if (res.status === 204) return null;
     const data = await res.json().catch(() => ({}));
-    if (!res.ok) throw new Error(data.error || `Request failed (${res.status})`);
+    if (res.status === 401 && !path.startsWith("/auth/")) {
+      showAuth("login");
+      throw new Error("Please sign in to continue.");
+    }
+    if (!res.ok) throw Object.assign(new Error(data.error || `Request failed (${res.status})`), { status: res.status, data });
     return data;
   }
 
@@ -31,6 +35,8 @@
     clearTimeout(toast._t);
     toast._t = setTimeout(() => t.classList.remove("show"), 2400);
   }
+
+  const localDate = (ymd) => new Date(ymd + "T00:00");
 
   function relTime(iso) {
     const d = new Date(iso);
@@ -44,7 +50,11 @@
 
   const sentLabel = { loved: "Loved it", fine: "It was fine", disliked: "Didn't like it", want: "Wants to try" };
   const sentVerb = { loved: "loved", fine: "thought was fine", disliked: "didn't love", want: "wants to try" };
-  const kindLabel = { restaurant: "Restaurant", cafe: "Café", fast_food: "Quick service", ice_cream: "Ice cream parlour" };
+  const kindLabel = {
+    restaurant: "Restaurant", cafe: "Café", fast_food: "Quick service", ice_cream: "Ice cream parlour",
+    bakery: "Bakery", pastry: "Pastry shop", confectionery: "Sweet shop", sweets: "Sweet shop",
+    bar: "Bar", pub: "Pub", biergarten: "Beer garden", food_court: "Food court",
+  };
 
   // ---------- Icons ----------
   const I = {
@@ -143,6 +153,7 @@
     [/^r\/([\w-]+)$/, viewRestaurant],
     [/^c\/([\w-]+)$/, viewCollection],
     [/^u\/([\w-]+)$/, viewUser],
+    [/^welcome$/, viewWelcome],
   ];
 
   function parseHash() {
@@ -151,7 +162,10 @@
     return { path: path.replace(/\/$/, ""), params: new URLSearchParams(qs || "") };
   }
 
+  let renderSeq = 0;
   async function render() {
+    if (!state.me) return;
+    const seq = ++renderSeq;
     const { path, params } = parseHash();
     if (activeMap) { activeMap.remove(); activeMap = null; }
     renderNav(path);
@@ -162,8 +176,10 @@
     view.innerHTML = skeleton();
     try {
       await match[1](view, params, ...args);
+      if (seq !== renderSeq) return; // a newer navigation took over
       view.insertAdjacentHTML("beforeend", `<footer class="site-foot"><span>Restaurant listings © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> (ODbL). Photos are illustrative stock images from Unsplash. Other people shown are sample profiles.</span><span>Tastory · Vijayawada</span></footer>`);
     } catch (err) {
+      if (seq !== renderSeq || !state.me) return;
       console.error(err);
       view.innerHTML = empty(I.close, "Something went wrong", err.message, `<button class="btn" onclick="location.reload()">Retry</button>`);
     }
@@ -408,7 +424,7 @@
         <div class="who" style="margin-bottom:0">
           <a href="${v.userId === state.me.id ? "#/profile" : "#/u/" + v.user.id}">${avatar(v.user)}</a>
           <div style="flex:1"><b>${v.userId === state.me.id ? "You" : esc(v.user.name)}</b>
-            <div class="meta"><span class="sent ${v.sentiment}">${sentLabel[v.sentiment]}</span><span class="dot"></span>${new Date(v.date).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}</div></div>
+            <div class="meta"><span class="sent ${v.sentiment}">${sentLabel[v.sentiment]}</span><span class="dot"></span>${localDate(v.date).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}</div></div>
           ${v.score != null ? `<span class="score-ring ${v.sentiment}">${fmt1(v.score)}</span>` : ""}
         </div>
         ${v.review ? `<p>${esc(v.review)}</p>` : ""}
@@ -450,7 +466,7 @@
       if (!diary.length) { body.innerHTML = empty(I.book, "No visits yet", "Your dining diary is empty. Log a meal to start.", `<button class="btn btn-accent" data-action="quick-log">Log a meal</button>`); return; }
       let month = "";
       body.innerHTML = diary.map((v) => {
-        const d = new Date(v.date);
+        const d = localDate(v.date);
         const m = d.toLocaleDateString("en-IN", { month: "long", year: "numeric" });
         const head = m !== month ? `<div class="timeline-month">${m}</div>` : "";
         month = m;
@@ -468,9 +484,11 @@
       }).join("");
       $$("[data-del-visit]", body).forEach((b) => b.addEventListener("click", async () => {
         if (!confirm("Delete this visit from your diary?")) return;
-        await api("/visits/" + b.dataset.delVisit, { method: "DELETE" });
-        toast("Visit deleted");
-        render();
+        try {
+          await api("/visits/" + b.dataset.delVisit, { method: "DELETE" });
+          toast("Visit deleted");
+          render();
+        } catch (err) { toast(err.message); }
       }));
     }
   }
@@ -523,9 +541,11 @@
         : empty(I.list, "This collection is empty", "Open any restaurant and choose “Add to collection”.", `<a class="btn btn-accent" href="#/discover">Find restaurants</a>`);
       $$("[data-remove-item]", body).forEach((b) => b.addEventListener("click", async (e) => {
         e.preventDefault(); e.stopPropagation();
-        await api(`/collections/${c.id}/items/${b.dataset.removeItem}`, { method: "DELETE" });
-        toast("Removed from collection");
-        render();
+        try {
+          await api(`/collections/${c.id}/items/${b.dataset.removeItem}`, { method: "DELETE" });
+          toast("Removed from collection");
+          render();
+        } catch (err) { toast(err.message); }
       }));
     };
     showGrid();
@@ -605,10 +625,10 @@
         <div style="flex:1;min-width:240px">
           <div class="eyebrow">${o.self ? "Your profile" : "@" + esc(o.user.handle)}${o.self ? "" : sampleTag(o.user)}</div>
           <h1 class="h1" style="margin:6px 0 4px">${esc(o.user.name)}</h1>
-          <div class="sub">${esc(o.user.bio)}</div>
+          ${o.user.bio ? `<div class="sub">${esc(o.user.bio)}</div>` : o.self ? `<div class="sub">Member since you signed up. Log meals to build your taste profile.</div>` : ""}
           <div class="profile-stats">${o.stats.map(([n, l]) => `<div><b>${n}</b><span>${l}</span></div>`).join("")}</div>
         </div>
-        ${o.self ? `<button class="btn btn-accent" data-action="quick-log">${I.plus} Log a meal</button>`
+        ${o.self ? `<div class="actions"><button class="btn btn-accent" data-action="quick-log">${I.plus} Log a meal</button><button class="btn" data-action="logout">Log out</button></div>`
           : `<button class="btn ${o.following ? "" : "btn-accent"}" data-follow="${o.user.id}" data-on="${o.following}">${o.following ? "Following" : "Follow"}</button>`}
       </section>
 
@@ -703,9 +723,12 @@
       $("#v-next", m.el).disabled = false;
     }));
 
+    let submitting = false;
     $("#visit-form", m.el).addEventListener("submit", async (e) => {
       e.preventDefault();
-      if (!sentiment) return;
+      if (!sentiment || submitting) return;
+      submitting = true;
+      $("#v-next", m.el).disabled = true;
       const payload = {
         restaurantId: r.id, sentiment,
         date: $("#v-date", m.el).value,
@@ -717,7 +740,7 @@
       if (position == null) return;
       try {
         await api("/visits", { method: "POST", body: { ...payload, position } });
-      } catch (err) { toast(err.message); return; }
+      } catch (err) { toast(err.message); m.close(); return; }
       const fresh = await api("/rankings");
       const mine = fresh.ranked.find((x) => x.id === r.id);
       m.el.innerHTML = `
@@ -755,7 +778,10 @@
             <button class="compare-card" data-pick="old">${imgTag(other.image, "")}<div><b>${esc(other.name)}</b><span class="meta">${esc(other.cuisine)} · ${esc(other.area)}</span></div></button>
           </div>
           <div style="text-align:center;margin-top:18px"><button class="btn btn-ghost btn-sm" data-pick="tie">Too close to call</button></div>`;
+        let answered = false;
         $$("[data-pick]", el).forEach((b) => b.addEventListener("click", () => {
+          if (answered) return;
+          answered = true;
           const p = b.dataset.pick;
           if (p === "new") hi = mid;
           else if (p === "old") lo = mid + 1;
@@ -782,13 +808,22 @@
       </form>`);
     $("#ap-form", m.el).addEventListener("submit", async (e) => {
       e.preventDefault();
+      const btn = $("button[type=submit]", m.el);
+      if (btn.disabled) return;
+      btn.disabled = true;
       const res = await fetch("/api/restaurants", {
         method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ name: $("#ap-name", m.el).value, cuisine: $("#ap-cuisine", m.el).value, area: $("#ap-area", m.el).value, address: $("#ap-addr", m.el).value }),
       });
       const data = await res.json().catch(() => ({}));
-      if (res.status === 409 && data.id) { m.close(); toast("Already listed. Opening it."); go("#/r/" + data.id); return; }
-      if (!res.ok) { toast(data.error || "Couldn't add that place"); return; }
+      if (res.status === 401) { m.close(); showAuth("login"); return; }
+      if (res.status === 409 && data.id) {
+        m.close();
+        toast("Already listed");
+        if (then) { const existing = await api("/restaurants/" + data.id); then(existing.restaurant); } else go("#/r/" + data.id);
+        return;
+      }
+      if (!res.ok) { btn.disabled = false; toast(data.error || "Couldn't add that place"); return; }
       m.close();
       toast(`Added ${data.name}`);
       if (then) then(data); else go("#/r/" + data.id);
@@ -804,13 +839,16 @@
       </form>`);
     $("#nc-form", m.el).addEventListener("submit", async (e) => {
       e.preventDefault();
+      const btn = $("button[type=submit]", m.el);
+      if (btn.disabled) return;
+      btn.disabled = true;
       try {
         const c = await api("/collections", { method: "POST", body: { title: $("#nc-title", m.el).value, description: $("#nc-desc", m.el).value } });
         if (thenAdd) await api(`/collections/${c.id}/items`, { method: "POST", body: { restaurantId: thenAdd } });
         m.close();
         toast(thenAdd ? `Added to “${c.title}”` : "Collection created");
         render();
-      } catch (err) { toast(err.message); }
+      } catch (err) { btn.disabled = false; toast(err.message); }
     });
   }
 
@@ -823,9 +861,15 @@
       }).join("") || `<p class="muted">You don't have any collections yet.</p>`}</div>
       <button class="btn btn-block" style="margin-top:16px" id="nc-from-picker">${I.plus} New collection</button>`);
     $$("[data-coll]", m.el).forEach((b) => b.addEventListener("click", async () => {
+      if (b.disabled) return;
       const has = b.dataset.has === "true";
-      if (has) await api(`/collections/${b.dataset.coll}/items/${r.id}`, { method: "DELETE" });
-      else await api(`/collections/${b.dataset.coll}/items`, { method: "POST", body: { restaurantId: r.id } });
+      const coll = mine.find((c) => c.id === b.dataset.coll);
+      b.disabled = true;
+      try {
+        if (has) await api(`/collections/${b.dataset.coll}/items/${r.id}`, { method: "DELETE" });
+        else await api(`/collections/${b.dataset.coll}/items`, { method: "POST", body: { restaurantId: r.id } });
+      } catch (err) { toast(err.message); return; } finally { b.disabled = false; }
+      if (coll) coll.restaurantIds = has ? coll.restaurantIds.filter((x) => x !== r.id) : [...coll.restaurantIds, r.id];
       b.dataset.has = String(!has);
       b.classList.toggle("btn-accent", has);
       b.innerHTML = !has ? I.check + " Added" : "Add";
@@ -855,30 +899,125 @@
     const follow = e.target.closest("[data-follow]");
     if (follow) {
       e.preventDefault();
+      if (follow.disabled) return;
+      follow.disabled = true;
       const on = follow.dataset.on === "true";
-      await api(`/users/${follow.dataset.follow}/follow`, { method: on ? "DELETE" : "POST" });
-      toast(on ? "Unfollowed" : "Following");
-      render();
+      try {
+        await api(`/users/${follow.dataset.follow}/follow`, { method: on ? "DELETE" : "POST" });
+        follow.dataset.on = String(!on);
+        follow.classList.toggle("btn-accent", on);
+        follow.textContent = on ? "Follow" : "Following";
+        toast(on ? "Unfollowed" : "Following");
+        if (parseHash().path !== "welcome") render();
+      } catch (err) { toast(err.message); } finally { follow.disabled = false; }
       return;
     }
     const log = e.target.closest("[data-log]");
     if (log) {
       e.preventDefault();
-      const { restaurant } = await api("/restaurants/" + log.dataset.log);
-      openLogVisit(restaurant);
+      try {
+        const { restaurant } = await api("/restaurants/" + log.dataset.log);
+        openLogVisit(restaurant);
+      } catch (err) { toast(err.message); }
       return;
     }
-    if (e.target.closest('[data-action="quick-log"]')) { e.preventDefault(); openRestaurantPicker(); return; }
+    if (e.target.closest('[data-action="logout"]')) {
+      e.preventDefault();
+      await fetch("/api/auth/logout", { method: "POST" }).catch(() => {});
+      state.me = null;
+      location.hash = "#/";
+      showAuth("login");
+      toast("Logged out");
+      return;
+    }
+    if (e.target.closest('[data-action="quick-log"]')) { e.preventDefault(); openRestaurantPicker().catch((err) => toast(err.message)); return; }
     const add = e.target.closest('[data-action="add-place"]');
     if (add) { e.preventDefault(); openAddPlace(add.dataset.prefill || ""); }
   });
 
+  // ---------- Auth ----------
+  function showAuth(mode = "signup") {
+    state.me = null;
+    renderSeq++;
+    if (activeMap) { activeMap.remove(); activeMap = null; }
+    $("#modal-root").innerHTML = "";
+    document.body.classList.add("signed-out");
+    const signup = mode === "signup";
+    $("#view").innerHTML = `
+      <section class="auth">
+        <div class="auth-card">
+          <a class="brand" href="#/" style="padding:0;margin-bottom:28px"><span class="brand-mark">t</span><span class="brand-word">tastory</span></a>
+          <h1 class="h1" style="font-size:32px">${signup ? "Create your account" : "Welcome back"}</h1>
+          <p class="sub" style="margin:8px 0 26px">${signup ? "Log your meals, rank the places you love and see where friends eat in Vijayawada." : "Log in to your dining diary."}</p>
+          <form id="auth-form" novalidate>
+            ${signup ? `<div class="field"><label for="au-name">Your name</label><input class="input" id="au-name" autocomplete="name" maxlength="60" required></div>` : ""}
+            <div class="field"><label for="au-email">Email</label><input class="input" id="au-email" type="email" autocomplete="email" required></div>
+            <div class="field"><label for="au-pass">Password</label><input class="input" id="au-pass" type="password" autocomplete="${signup ? "new-password" : "current-password"}" minlength="8" required>
+              ${signup ? `<small class="muted">At least 8 characters.</small>` : ""}</div>
+            <p class="auth-error" id="au-err" role="alert"></p>
+            <button class="btn btn-accent btn-block" type="submit" style="height:48px">${signup ? "Sign up" : "Log in"}</button>
+          </form>
+          <p class="sub" style="margin:22px 0 0;text-align:center">${signup ? "Already have an account?" : "New to Tastory?"}
+            <button class="link-btn" id="au-switch">${signup ? "Log in" : "Create an account"}</button></p>
+        </div>
+        <div class="auth-art" aria-hidden="true">${imgTag("https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1400&q=80", "")}</div>
+      </section>`;
+    $("#au-switch").addEventListener("click", () => showAuth(signup ? "login" : "signup"));
+    setTimeout(() => $(signup ? "#au-name" : "#au-email")?.focus(), 30);
+    $("#auth-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = $("button[type=submit]", e.target);
+      const err = $("#au-err");
+      if (btn.disabled) return;
+      err.textContent = "";
+      const body = { email: $("#au-email").value, password: $("#au-pass").value };
+      if (signup) body.name = $("#au-name").value;
+      if (signup && body.password.length < 8) { err.textContent = "Password must be at least 8 characters."; return; }
+      btn.disabled = true;
+      btn.textContent = signup ? "Creating account…" : "Logging in…";
+      try {
+        const me = await api(signup ? "/auth/signup" : "/auth/login", { method: "POST", body });
+        await enterApp(me, signup ? "#/welcome" : null);
+      } catch (ex) {
+        err.textContent = ex.message;
+        btn.disabled = false;
+        btn.textContent = signup ? "Sign up" : "Log in";
+      }
+    });
+  }
+
+  async function enterApp(me, hash) {
+    state.me = me;
+    document.body.classList.remove("signed-out");
+    $("#me-chip").innerHTML = `${avatar(state.me)}<span><b>${esc(state.me.name)}</b><small>@${esc(state.me.handle)}</small></span>`;
+    if (hash && location.hash !== hash) location.hash = hash; // hashchange renders
+    else render();
+  }
+
+  async function viewWelcome(el) {
+    const people = await api("/users");
+    el.innerHTML = `
+      <section class="welcome">
+        <div class="eyebrow">Welcome, ${esc(firstName(state.me.name))}</div>
+        <h1 class="h1" style="margin:8px 0 10px">Follow a few people</h1>
+        <p class="sub" style="margin:0 0 24px;max-width:560px">Their visits and wishlists fill your feed. These are built-in sample profiles, so you can see how the social side works before your friends join.</p>
+        <div class="panel">${people.map((p) => `
+          <div class="person">
+            ${avatar(p, "md")}
+            <div class="person-info"><b>${esc(p.name)}${sampleTag(p)}</b><span>${esc(p.bio || "@" + p.handle)}</span></div>
+            <button class="btn btn-sm ${p.following ? "" : "btn-accent"}" data-follow="${p.id}" data-on="${p.following}">${p.following ? "Following" : "Follow"}</button>
+          </div>`).join("")}</div>
+        <div class="actions" style="margin-top:22px"><a class="btn btn-accent" href="#/">Continue to Tastory</a><a class="btn btn-ghost" href="#/discover">Skip and explore</a></div>
+      </section>`;
+  }
+
   // ---------- Boot ----------
   async function boot() {
-    state.me = await api("/me");
-    $("#me-chip").innerHTML = `${avatar(state.me)}<span><b>${esc(state.me.name)}</b><small>@${esc(state.me.handle)}</small></span>`;
     window.addEventListener("hashchange", () => { render(); window.scrollTo({ top: 0, behavior: "instant" }); });
-    render();
+    const res = await fetch("/api/me");
+    if (res.status === 401) { showAuth("signup"); return; }
+    if (!res.ok) throw new Error(`Server error (${res.status})`);
+    await enterApp(await res.json());
   }
   boot().catch((err) => { $("#view").innerHTML = empty(I.close, "Can't reach Tastory", err.message, ""); });
 })();

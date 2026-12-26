@@ -17,8 +17,9 @@ var webFS embed.FS
 
 // App wires the store to HTTP handlers.
 type App struct {
-	store  *Store
-	static http.Handler
+	store   *Store
+	static  http.Handler
+	limiter *loginLimiter
 }
 
 func main() {
@@ -31,7 +32,7 @@ func main() {
 		log.Fatalf("open store: %v", err)
 	}
 	sub, _ := fs.Sub(webFS, "web")
-	app := &App{store: store, static: http.FileServer(http.FS(sub))}
+	app := &App{store: store, static: http.FileServer(http.FS(sub)), limiter: &loginLimiter{}}
 
 	srv := &http.Server{
 		Addr:              *addr,

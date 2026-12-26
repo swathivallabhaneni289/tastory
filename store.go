@@ -42,7 +42,7 @@ type Restaurant struct {
 	ApproxLocation bool `json:"approxLocation,omitempty"`
 }
 
-// User is a Tastory member. The MVP has one signed-in demo user (CurrentUserID).
+// User is a Tastory member: a signed-up account or a built-in sample profile.
 type User struct {
 	ID     string `json:"id"`
 	Name   string `json:"name"`
@@ -87,6 +87,9 @@ type Data struct {
 	SavedAt  map[string]map[string]time.Time `json:"savedAt"`
 	Follows  map[string][]string             `json:"follows"`
 	Seq      int                             `json:"seq"`
+	// Credentials and Sessions hold account data; never sent to clients.
+	Credentials map[string]Credential `json:"credentials"`
+	Sessions    map[string]Session    `json:"sessions"`
 	// SeedVersion lets the server reseed when the bundled dataset changes.
 	SeedVersion int `json:"seedVersion"`
 }
@@ -199,9 +202,10 @@ func (s *Store) scoreFor(userID, restaurantID string) (float64, string, bool) {
 	return 0, "", false
 }
 
-// migrate swaps in the bundled restaurant dataset while keeping the
-// signed-in user's history. Old restaurant IDs are matched to new ones by ID,
-// then by name and neighbourhood, then by name; member-added places are kept.
+// migrate swaps in the bundled restaurant dataset while keeping everything
+// people created: accounts, sessions, visits, rankings, saves, follows,
+// collections and member-added places. Old restaurant IDs are matched to new
+// ones by ID, then by name and neighbourhood, then by name.
 func migrate(old Data) Data {
 	fresh := seedData()
 	norm := func(s string) string { return strings.ToLower(strings.Join(strings.Fields(s), " ")) }
@@ -240,7 +244,20 @@ func migrate(old Data) Data {
 		return out
 	}
 
-	me := CurrentUserID
+	// Which users carry their own data forward: real accounts, plus the
+	// legacy single-user profile from before sign-up existed.
+	sampleSeeded := map[string]bool{}
+	for _, u := range fresh.Users {
+		sampleSeeded[u.ID] = true
+	}
+	keep := map[string]bool{legacyUserID: true}
+	for _, u := range old.Users {
+		if !u.Sample && !sampleSeeded[u.ID] {
+			keep[u.ID] = true
+			fresh.Users = append(fresh.Users, u)
+		}
+	}
+
 	fresh.Visits = []Visit{}
 	for _, v := range old.Visits {
 		if n, ok := idMap[v.RestaurantID]; ok {
@@ -254,34 +271,43 @@ func migrate(old Data) Data {
 			fresh.Rankings[uid][sent] = mapList(ids)
 		}
 	}
-	if list, ok := old.Saved[me]; ok {
-		fresh.Saved[me] = mapList(list)
-		fresh.SavedAt[me] = map[string]time.Time{}
-		for id, t := range old.SavedAt[me] {
-			if n, ok := idMap[id]; ok {
-				fresh.SavedAt[me][n] = t
+	for uid := range keep {
+		if list, ok := old.Saved[uid]; ok {
+			fresh.Saved[uid] = mapList(list)
+			fresh.SavedAt[uid] = map[string]time.Time{}
+			for id, t := range old.SavedAt[uid] {
+				if n, ok := idMap[id]; ok {
+					fresh.SavedAt[uid][n] = t
+				}
 			}
 		}
+		if f, ok := old.Follows[uid]; ok {
+			fresh.Follows[uid] = f
+		}
 	}
-	if f, ok := old.Follows[me]; ok {
-		fresh.Follows[me] = f
+	// Curated and sample collections come from the new seed; people's own
+	// collections carry over.
+	var colls []Collection
+	oldOwned := map[string]bool{}
+	for _, c := range old.Collections {
+		if !c.Curated && keep[c.OwnerID] {
+			oldOwned[c.OwnerID] = true
+		}
 	}
-	// Keep the user's own collections (curated ones come from the new seed).
-	kept := []Collection{}
 	for _, c := range fresh.Collections {
-		if c.Curated {
-			kept = append(kept, c)
+		if c.Curated || !oldOwned[c.OwnerID] {
+			colls = append(colls, c)
 		}
 	}
 	for _, c := range old.Collections {
-		if !c.Curated && c.OwnerID == me {
+		if !c.Curated && keep[c.OwnerID] {
 			c.RestaurantIDs = mapList(c.RestaurantIDs)
-			kept = append(kept, c)
+			colls = append(colls, c)
 		}
 	}
-	if len(old.Collections) > 0 {
-		fresh.Collections = kept
-	}
+	fresh.Collections = colls
+	fresh.Credentials = old.Credentials
+	fresh.Sessions = old.Sessions
 	if old.Seq > fresh.Seq {
 		fresh.Seq = old.Seq
 	}

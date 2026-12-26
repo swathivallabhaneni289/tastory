@@ -43,11 +43,16 @@
 - [x] **ADD-01**: Members can add missing places
 - [x] **UI-03**: Black-and-white palette; no overlapping text
 
+### Accounts (added 2026-12-26)
+- [x] **AUTH-01..06**: Sign-up-first flow, login/logout, per-account data, onboarding, secure storage
+- [x] **DATA-04**: No invented data: OSM-derived descriptions and neighbourhoods, inferred cuisines flagged, sample people and stock photos labelled
+- [x] **UX-01**: No double submits, stale-render guard, error feedback
+
 ### Persistence
 - [x] **DATA-01**: All user actions persist across server restarts
 
 ## v2 Requirements
-- **AUTH-01**: Real accounts and sign-in
+- **AUTH-07**: Email verification, password reset
 - **REC-01**: Taste-based recommendation model
 - **CITY-01**: Multi-city expansion (Hyderabad, Bengaluru, Chennai…)
 - **PHOTO-01**: User photo uploads

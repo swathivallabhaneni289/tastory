@@ -785,63 +785,6 @@
       "osm": "https://www.openstreetmap.org/node/12422552977"
     },
     {
-      "id": "osm-n12862623578",
-      "name": "Bakery",
-      "cuisine": "Desserts",
-      "kind": "bakery",
-      "area": "Ajit Singh Nagar",
-      "city": "Vijayawada",
-      "lat": 16.53148,
-      "lng": 80.64746,
-      "image": "https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=1200&q=80",
-      "tags": [
-        "Bakery"
-      ],
-      "description": "Bakery in Ajit Singh Nagar, Vijayawada.",
-      "cuisineInferred": false,
-      "hours": "",
-      "address": "",
-      "osm": "https://www.openstreetmap.org/node/12862623578"
-    },
-    {
-      "id": "osm-n12994303164",
-      "name": "Bakery",
-      "cuisine": "Desserts",
-      "kind": "bakery",
-      "area": "Machavaram",
-      "city": "Vijayawada",
-      "lat": 16.5192,
-      "lng": 80.65223,
-      "image": "https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=1200&q=80",
-      "tags": [
-        "Bakery"
-      ],
-      "description": "Bakery in Machavaram, Vijayawada.",
-      "cuisineInferred": false,
-      "hours": "",
-      "address": "",
-      "osm": "https://www.openstreetmap.org/node/12994303164"
-    },
-    {
-      "id": "osm-n12728595554",
-      "name": "Bakery",
-      "cuisine": "Desserts",
-      "kind": "bakery",
-      "area": "Poranki",
-      "city": "Vijayawada",
-      "lat": 16.49869,
-      "lng": 80.71616,
-      "image": "https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=1200&q=80",
-      "tags": [
-        "Bakery"
-      ],
-      "description": "Bakery in Poranki, Vijayawada.",
-      "cuisineInferred": false,
-      "hours": "Mo-Su 09:00-21:00",
-      "address": "near narayana puram colony poranki road",
-      "osm": "https://www.openstreetmap.org/node/12728595554"
-    },
-    {
       "id": "osm-n12993737054",
       "name": "Bakery and Sweets",
       "cuisine": "Desserts",
@@ -967,23 +910,6 @@
       "hours": "",
       "address": "",
       "osm": "https://www.openstreetmap.org/node/12860106785"
-    },
-    {
-      "id": "osm-n11697633201",
-      "name": "Bar",
-      "cuisine": "Bars",
-      "kind": "bar",
-      "area": "Satyanarayana Puram",
-      "city": "Vijayawada",
-      "lat": 16.53015,
-      "lng": 80.63822,
-      "image": "https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=1200&q=80",
-      "tags": [],
-      "description": "Bar in Satyanarayana Puram, Vijayawada.",
-      "cuisineInferred": false,
-      "hours": "",
-      "address": "",
-      "osm": "https://www.openstreetmap.org/node/11697633201"
     },
     {
       "id": "osm-n12871712115",
@@ -2187,14 +2113,14 @@
       "osm": "https://www.openstreetmap.org/node/12875361890"
     },
     {
-      "id": "osm-n12871020509",
+      "id": "osm-n14068867012",
       "name": "Domino's",
       "cuisine": "Italian",
       "kind": "fast_food",
       "area": "Gurunanak Nagar",
       "city": "Vijayawada",
-      "lat": 16.49891,
-      "lng": 80.6539,
+      "lat": 16.49901,
+      "lng": 80.65176,
       "image": "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=1200&q=80",
       "tags": [
         "Pizza"
@@ -2202,8 +2128,8 @@
       "description": "Quick-service spot in Gurunanak Nagar, Vijayawada. OpenStreetMap lists its cuisine as pizza.",
       "cuisineInferred": false,
       "hours": "",
-      "address": "",
-      "osm": "https://www.openstreetmap.org/node/12871020509"
+      "address": "Bandar Road",
+      "osm": "https://www.openstreetmap.org/node/14068867012"
     },
     {
       "id": "osm-n12871496658",
@@ -2225,14 +2151,14 @@
       "osm": "https://www.openstreetmap.org/node/12871496658"
     },
     {
-      "id": "osm-n14068867012",
+      "id": "osm-n12871020509",
       "name": "Domino's",
       "cuisine": "Italian",
       "kind": "fast_food",
       "area": "Gurunanak Nagar",
       "city": "Vijayawada",
-      "lat": 16.49901,
-      "lng": 80.65176,
+      "lat": 16.49891,
+      "lng": 80.6539,
       "image": "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=1200&q=80",
       "tags": [
         "Pizza"
@@ -2240,8 +2166,8 @@
       "description": "Quick-service spot in Gurunanak Nagar, Vijayawada. OpenStreetMap lists its cuisine as pizza.",
       "cuisineInferred": false,
       "hours": "",
-      "address": "Bandar Road",
-      "osm": "https://www.openstreetmap.org/node/14068867012"
+      "address": "",
+      "osm": "https://www.openstreetmap.org/node/12871020509"
     },
     {
       "id": "osm-n11779581523",

@@ -102,7 +102,7 @@ func loadAreas(path string) error {
 
 var (
 	// Names that don't identify a specific place.
-	generic  = regexp.MustCompile(`(?i)^(restaurant|restorant|cafe|canteen|tiffins?|tiffin (centre|center|spot)|fast food( cent(er|re)| unit)?|tea (shop|point|coffee)|coffee (shop|cup)|chat( point| and drink)?|pani puri|chicken shop|ice cream (point|shop)|halim|haleem|catering stall|juice.*|fresh.*juice|fruit.*juice|coconut.*|sugar ?can.*|family restaurant|food in|old toll gate road|m\.?k\.?r complex|raj towers|bernard floods|party place|good morning|seven days|barbeque|tea coffee|coff|brew|harsha|ramu|syed|tuba|alfa|k hotel)$`)
+	generic  = regexp.MustCompile(`(?i)^(restaurant|restorant|cafe|canteen|tiffins?|tiffin (centre|center|spot)|fast food( cent(er|re)| unit)?|tea (shop|point|coffee)|coffee (shop|cup)|chat( point| and drink)?|pani puri|chicken shop|ice cream (point|shop)|halim|haleem|catering stall|juice.*|fresh.*juice|fruit.*juice|coconut.*|sugar ?can.*|family restaurant|food in|old toll gate road|m\.?k\.?r complex|raj towers|bernard floods|party place|good morning|seven days|barbeque|tea coffee|coff|brew|harsha|ramu|syed|tuba|alfa|k hotel|bakery|bakers?|sweets?( shop)?|cake shop|bar|hotel|mess|dhaba|food court|snacks?|ice ?creams?)$`)
 	skipKind = regexp.MustCompile(`(?i)juice|frozen_yogurt|beef|coconut|sugar ?cane|catering|recreational|chicken shop|chiken center|bajji punugu bandi|anna canteen`)
 
 	reDessert  = regexp.MustCompile(`(?i)ice ?cream|falooda|faludha|sweet|kova|bakery|bake|waffle|chocolate|baskin|ibaco|cream stone|gelato|milk ?shake|thick ?shake|froffles|dessert|badam milk|roll over|iceberg|kingdom ice|yaminer|amul|mittai`)
