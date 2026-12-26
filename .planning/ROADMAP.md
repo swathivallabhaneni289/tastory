@@ -1,0 +1,60 @@
+# Roadmap: Tastory
+
+## Overview
+
+Three coarse phases take Tastory from empty folder to a public, documented MVP within one hour: a working discovery core, the personal and social layer, then docs and release.
+
+## Phases
+
+- [ ] **Phase 1: Discovery Core** - Go API, JSON store, seed data, app shell, Home, Discover, Map, Wishlist, Detail
+- [ ] **Phase 2: Diary, Rankings & Social** - Visit logging, pairwise rankings, collections, friends feed, profile
+- [ ] **Phase 3: Docs & Release** - PRD, README, verification, GitHub repo
+
+## Phase Details
+
+### Phase 1: Discovery Core
+**Goal**: A user can browse, search, map and save Vijayawada restaurants in a polished dark UI
+**Depends on**: Nothing (first phase)
+**Requirements**: DATA-01, NAV-01, NAV-02, HOME-01, HOME-02, HOME-03, HOME-04, HOME-05, DISC-01, DISC-02, WISH-01
+**Success Criteria** (what must be TRUE):
+  1. `go run .` serves the app on :8080 with all 6 nav routes working
+  2. Search/filter returns matching restaurants; map shows pins
+  3. Saving a restaurant survives a server restart
+**Plans**: 1 plan
+
+Plans:
+- [ ] 01-01: Backend + store + seed + SPA shell + discovery pages
+
+### Phase 2: Diary, Rankings & Social
+**Goal**: A user can log visits, build a ranked list, curate collections and follow friends
+**Depends on**: Phase 1
+**Requirements**: DIARY-01, DIARY-02, RANK-01, COLL-01, SOC-01, SOC-02, PROF-01
+**Success Criteria** (what must be TRUE):
+  1. Logging a visit triggers pairwise comparisons and places it in the ranking
+  2. Social feed shows friends' activity; follow toggles persist
+  3. Profile stats reflect logged visits
+**Plans**: 1 plan
+
+Plans:
+- [ ] 02-01: Diary, ranking engine, collections, social, profile
+
+### Phase 3: Docs & Release
+**Goal**: Recruiter-ready repository on GitHub
+**Depends on**: Phase 2
+**Requirements**: (none — release)
+**Success Criteria** (what must be TRUE):
+  1. README and docs/PRD.md describe the product, stack and how to run
+  2. `go vet` and `go build` pass; smoke tests pass against live endpoints
+  3. Public GitHub repo created and pushed
+**Plans**: 1 plan
+
+Plans:
+- [ ] 03-01: PRD, README, verify, publish
+
+## Progress
+
+| Phase | Plans Complete | Status | Completed |
+|-------|----------------|--------|-----------|
+| 1. Discovery Core | 0/1 | Not started | - |
+| 2. Diary, Rankings & Social | 0/1 | Not started | - |
+| 3. Docs & Release | 0/1 | Not started | - |
