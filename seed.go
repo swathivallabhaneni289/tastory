@@ -131,6 +131,7 @@ func seedData() Data {
 		Saved:       saved,
 		SavedAt:     savedAt,
 		Follows:     map[string][]string{"u1": {"u2", "u3", "u4", "u5"}},
+		Photos:      []Photo{},
 		Credentials: map[string]Credential{},
 		Sessions:    map[string]Session{},
 		Seq:         1000,

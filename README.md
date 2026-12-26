@@ -31,6 +31,7 @@ Tastory is **not** a delivery app, a booking app or a listings site. It's about 
 |---|---|
 | ✨ **Landing page** | Signed-out visitors see a home page that opens on a full-screen "which would you pick?" split (rank four dishes head to head), then how it works, features and real counts from the dataset, with **Sign up** and **Log in** |
 | 🔐 **Accounts** | Sign up and log in with email and password. Each person's diary, rankings, wishlist, collections and follows are their own. New members pick people to follow on a welcome screen |
+| 📸 **Member photos** | Add photos when you log a meal or from a restaurant's page. A place's newest member photo replaces the stock picture everywhere. Photos are resized in the browser and re-encoded on the server, which strips location metadata. You can delete your own |
 | 🏠 **Home** | Personalised greeting and search, *Explore Vijayawada*, cuisine tiles, *Popular with friends* and curated collections |
 | ➕ **Add a place** | Can't find a restaurant? Add it in seconds (name, cuisine, neighbourhood) and log your visit straight away |
 | 📍 **Google Maps links** | Every place links to Google Maps for reviews, photos and directions; searches with no results can jump to Google Maps |
@@ -45,6 +46,26 @@ Tastory is **not** a delivery app, a booking app or a listings site. It's about 
 | 📱 **Responsive** | Sidebar on desktop, floating bottom nav on mobile |
 
 ## Quick start
+
+### With Docker (recommended)
+
+Everything (the app, accounts, visits and uploaded photos) runs in a container and a Docker volume. Nothing is written to your project folder.
+
+```bash
+git clone https://github.com/swathivallabhaneni289/tastory.git
+cd tastory
+docker compose up -d --build
+```
+
+Open **http://localhost:8080**. The port is bound to `127.0.0.1`, so only your computer can reach it.
+
+```bash
+docker compose logs -f          # watch the server log
+docker compose down             # stop (data is kept in the volume)
+docker compose down -v          # stop and delete all data, including photos
+```
+
+### Without Docker
 
 Requires **Go 1.24+** (it uses `net/http` routing patterns and the standard-library `crypto/pbkdf2`).
 
@@ -138,6 +159,9 @@ The score logic is in [`store.go`](store.go) (`positionScore`, `placeInRanking`)
 ├── main.go          # entrypoint, flags, embedded static server
 ├── api.go           # HTTP routes + handlers + view models
 ├── auth.go          # sign-up, login, sessions, password hashing
+├── photos.go        # photo upload, re-encoding, serving, deletion
+├── Dockerfile       # static build → distroless, non-root
+├── docker-compose.yml # app + named volume for data and photos
 ├── store.go         # data model, JSON persistence, ranking logic
 ├── seed.go          # loads the dataset, demo people, collections
 ├── seed/vijayawada.json   # 432 real places from OpenStreetMap (ODbL)
@@ -178,6 +202,9 @@ Signed-in endpoints:
 | `GET` | `/api/rankings` | Ranked list and sentiment groups |
 | `POST` | `/api/visits` | Log a visit `{restaurantId, sentiment, position, date, dishes[], review}` |
 | `DELETE` | `/api/visits/{id}` | Delete a visit |
+| `POST` | `/api/restaurants/{id}/photos` | Upload a photo (multipart field `photo`, optional `visitId`) |
+| `DELETE` | `/api/photos/{id}` | Delete one of your photos |
+| `GET` | `/uploads/{file}` | A member photo (signed-in members only) |
 | `GET` | `/api/feed` | Activity from people you follow (visits and wants-to-try) |
 | `GET` | `/api/users` · `/api/users/{id}` | People, and a person's profile |
 | `POST` / `DELETE` | `/api/users/{id}/follow` | Follow or unfollow |
@@ -209,7 +236,8 @@ Inter at 400–800 weight. Pill buttons, 18 px card radius, hairline borders and
 - **Accounts:** emails and password hashes are stored apart from the public profile, so the API never returns them.
 - **Sessions:** a random 256-bit token in an `HttpOnly`, `SameSite=Lax` cookie, valid for 30 days. Only a SHA-256 hash of each token is stored.
 - **Login protection:** failed logins are rate-limited per email, and unknown emails take as long to check as real ones, so response timing doesn't reveal which accounts exist.
-- **Not production-ready yet:** there's no email verification or password reset, and data lives in a local JSON file.
+- **Photos:** only JPEG and PNG up to 10 MB and 4096 px are accepted. Every upload is decoded and re-encoded as a new JPEG, so hidden metadata (including GPS location) is dropped and nothing but a real image is stored. Files get random names, are served only to signed-in members with `nosniff`, and uploads are limited to 30 an hour per member.
+- **Not production-ready yet:** there's no email verification or password reset, and data lives in a JSON file (in a Docker volume when run with Docker).
 
 ## Built with GSD
 

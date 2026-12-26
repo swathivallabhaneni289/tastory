@@ -71,6 +71,7 @@
     plus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
     eye: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',
     eyeOff: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.6 5.1A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a17.6 17.6 0 0 1-3.2 4.1M6.6 6.6A17.4 17.4 0 0 0 2 12s3.6 7 10 7a9.7 9.7 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="M3 3l18 18"/></svg>',
+    camera: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/></svg>',
     back: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>',
     close: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>',
     trash: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>',
@@ -99,6 +100,36 @@
   const avatar = (u, size = "") =>
     `<span class="avatar ${size}" style="background:${shade(u.id)}" aria-hidden="true">${esc(initials(u.name))}</span>`;
 
+  // A member's photo beats the stock picture.
+  const cover = (r) => r.memberPhoto || r.image;
+  const isStock = (r) => !r.memberPhoto;
+
+  // Shrink and re-encode in the browser (also handles iPhone HEIC in Safari and
+  // drops location metadata), then upload. The server re-encodes again.
+  async function prepPhoto(file) {
+    let bmp;
+    try { bmp = await createImageBitmap(file, { imageOrientation: "from-image" }); }
+    catch { throw new Error("That photo format isn't supported. Try a JPEG or PNG."); }
+    const scale = Math.min(1, 1600 / Math.max(bmp.width, bmp.height));
+    const c = document.createElement("canvas");
+    c.width = Math.round(bmp.width * scale);
+    c.height = Math.round(bmp.height * scale);
+    c.getContext("2d").drawImage(bmp, 0, 0, c.width, c.height);
+    return new Promise((res, rej) => c.toBlob((b) => (b ? res(b) : rej(new Error("Couldn't process that photo."))), "image/jpeg", 0.85));
+  }
+  async function uploadPhoto(restaurantId, file, visitId) {
+    const fd = new FormData();
+    fd.append("photo", await prepPhoto(file), "photo.jpg");
+    if (visitId) fd.append("visitId", visitId);
+    const res = await fetch(`/api/restaurants/${restaurantId}/photos`, { method: "POST", body: fd });
+    const data = await res.json().catch(() => ({}));
+    if (res.status === 401) { location.hash = "#/login"; throw new Error("Please sign in to continue."); }
+    if (!res.ok) throw new Error(data.error || "Upload failed");
+    return data;
+  }
+  const photoStrip = (urls) => urls?.length
+    ? `<div class="photo-strip">${urls.slice(0, 4).map((u) => `<span class="ps-item">${imgTag(u, "Member photo")}</span>`).join("")}</div>` : "";
+
   function restaurantCard(r, opts = {}) {
     const scoreBadge = r.myScore != null
       ? `<span class="score mine" title="Your score">${fmt1(r.myScore)}</span>`
@@ -108,8 +139,8 @@
     return `
       <a class="rcard ${opts.landscape ? "landscape" : ""}" href="#/r/${r.id}">
         <div class="rcard-media">
-          ${imgTag(r.image, "Illustrative photo for " + r.cuisine)}
-          <span class="photo-tag">Stock photo</span>
+          ${imgTag(cover(r), isStock(r) ? "Illustrative photo for " + r.cuisine : "Member photo of " + r.name)}
+          ${isStock(r) ? `<span class="photo-tag">Stock photo</span>` : ""}
           <div class="rcard-top">
             ${opts.rank ? `<span class="medal">${opts.rank}</span>` : scoreBadge}
             <button class="icon-btn ${r.saved ? "on" : ""}" data-save="${r.id}" aria-label="${r.saved ? "Remove from wishlist" : "Save to wishlist"}" aria-pressed="${r.saved}">${I.bookmark}</button>
@@ -260,13 +291,14 @@
   function friendCard(v) {
     return `
       <a class="fcard" href="#/r/${v.restaurant.id}">
-        <div class="fcard-img">${imgTag(v.restaurant.image, v.restaurant.name)}</div>
+        <div class="fcard-img">${imgTag(v.photos?.[0] || cover(v.restaurant), v.restaurant.name)}</div>
         <div class="fcard-body">
           <div class="who">${avatar(v.user)}<div><b>${esc(v.user.name)}${sampleTag(v.user)}</b><div class="meta">${v.sentiment === "want" ? "Wants to try · " : ""}${relTime(v.createdAt)}</div></div>
             ${v.score != null ? `<span class="score-ring ${v.sentiment}" style="margin-left:auto">${fmt1(v.score)}</span>` : ""}</div>
           <div class="h3">${esc(v.restaurant.name)}</div>
           <div class="meta">${esc(v.restaurant.cuisine)}<span class="dot"></span>${esc(v.restaurant.area)}</div>
           ${v.review ? `<p class="quote">“${esc(v.review)}”</p>` : ""}
+          ${v.photos?.length > 1 ? photoStrip(v.photos.slice(1)) : ""}
         </div>
       </a>`;
   }
@@ -351,7 +383,7 @@
         ? L.divIcon({ className: "", html: `<div class="pin ${r.myScore != null ? "mine" : ""}">${fmt1(sc)}</div>`, iconSize: [34, 34], iconAnchor: [17, 17] })
         : L.divIcon({ className: "", html: `<div class="pin dot"></div>`, iconSize: [16, 16], iconAnchor: [8, 8] });
       const m = L.marker([r.lat, r.lng], { icon }).addTo(map);
-      m.bindPopup(`<a class="popup" href="#/r/${r.id}">${imgTag(r.image, r.name)}<span><b>${esc(r.name)}</b><span class="meta">${esc(r.cuisine)} · ${esc(r.area)}</span></span></a>`);
+      m.bindPopup(`<a class="popup" href="#/r/${r.id}">${imgTag(cover(r), r.name)}<span><b>${esc(r.name)}</b><span class="meta">${esc(r.cuisine)} · ${esc(r.area)}</span></span></a>`);
       pts.push([r.lat, r.lng]);
     });
     if (pts.length === 1) map.setView(pts[0], 15);
@@ -364,9 +396,9 @@
     const friendReviews = data.reviews.filter((v) => v.userId !== state.me.id);
     el.innerHTML = `
       <section class="detail-hero">
-        ${imgTag(r.image, r.name)}
+        ${imgTag(cover(r), r.name)}
         <button class="icon-btn back" onclick="history.length > 1 ? history.back() : (location.hash='#/discover')" aria-label="Back">${I.back}</button>
-        <span class="photo-note">Illustrative photo</span>
+        <span class="photo-note">${isStock(r) ? "Stock photo" : "Member photo"}</span>
       </section>
       <div class="detail-head">
           <div class="detail-title">
@@ -391,6 +423,17 @@
           <section class="section" style="margin-top:36px">
             <h2 class="h2" style="margin-bottom:10px">About</h2>
             <p class="sub" style="font-size:16px;margin:0">${esc(r.description)}${r.cuisineInferred ? ` Tastory groups it under ${esc(r.cuisine)} based on its name.` : ""} ${r.communityScore == null ? "No one on Tastory has ranked it yet." : ""}</p>
+          </section>
+          <section class="section" style="margin-top:40px">
+            <div class="section-head"><div><h2 class="h2">Photos</h2><p>${data.photos.length ? `${data.photos.length} from members` : "No member photos yet. Add the first one."}</p></div>
+              <label class="btn btn-sm" for="ph-input">${I.camera} Add photos</label>
+              <input type="file" id="ph-input" accept="image/*" multiple hidden></div>
+            ${data.photos.length ? `<div class="photo-grid">${data.photos.map((ph) => `
+              <figure class="ph">
+                <a href="${esc(ph.url)}" target="_blank" rel="noopener">${imgTag(ph.url, "Photo by " + ph.user.name)}</a>
+                <figcaption>${ph.mine ? "You" : esc(ph.user.name)}</figcaption>
+                ${ph.mine ? `<button class="ph-del" data-del-photo="${ph.id}" aria-label="Delete photo" title="Delete photo">${I.trash}</button>` : ""}
+              </figure>`).join("")}</div>` : ""}
           </section>
           <section class="section" style="margin-top:40px">
             <div class="section-head"><h2 class="h2">Reviews</h2><span class="meta">${data.reviews.length} visit${data.reviews.length === 1 ? "" : "s"} logged</span></div>
@@ -421,6 +464,22 @@
 
     drawMap($("#mini-map"), [r], { static: true });
     $("#add-to-coll").addEventListener("click", () => openCollectionPicker(r, data.myCollections));
+    $("#ph-input").addEventListener("change", async (e) => {
+      const files = [...e.target.files].slice(0, 6);
+      e.target.value = "";
+      if (!files.length) return;
+      toast(files.length > 1 ? `Uploading ${files.length} photos…` : "Uploading photo…");
+      let ok = 0;
+      for (const f of files) {
+        try { await uploadPhoto(r.id, f); ok++; } catch (err) { toast(err.message); }
+      }
+      if (ok) { toast(ok > 1 ? `${ok} photos added` : "Photo added"); render(); }
+    });
+    $$("[data-del-photo]", el).forEach((b) => b.addEventListener("click", async () => {
+      if (!confirm("Delete this photo?")) return;
+      try { await api("/photos/" + b.dataset.delPhoto, { method: "DELETE" }); toast("Photo deleted"); render(); }
+      catch (err) { toast(err.message); }
+    }));
   }
 
   function reviewRow(v) {
@@ -434,6 +493,7 @@
         </div>
         ${v.review ? `<p>${esc(v.review)}</p>` : ""}
         ${v.dishes?.length ? `<div class="chips" style="margin-top:10px">${v.dishes.map((d) => `<span class="chip">${esc(d)}</span>`).join("")}</div>` : ""}
+        ${photoStrip(v.photos)}
       </div>`;
   }
 
@@ -462,7 +522,7 @@
         return `<div class="rank-group"><h3><span class="sent ${s}"></span>${sentLabel[s]} · ${items.length}</h3>
           ${items.map((x) => `
             <a class="rank-row" href="#/r/${x.id}">
-              <span class="rank-num">${x.rank}</span>${imgTag(x.image, x.name)}
+              <span class="rank-num">${x.rank}</span>${imgTag(cover(x), x.name)}
               <div><h4>${esc(x.name)}</h4><div class="meta">${esc(x.cuisine)}<span class="dot"></span>${esc(x.area)}</div></div>
               <span class="score-ring ${s}">${fmt1(x.score)}</span>
             </a>`).join("")}</div>`;
@@ -478,7 +538,7 @@
         return `${head}
           <div class="vrow">
             <div class="vdate"><b>${d.getDate()}</b><span>${d.toLocaleDateString("en-IN", { weekday: "short" })}</span></div>
-            <a href="#/r/${v.restaurant.id}">${imgTag(v.restaurant.image, v.restaurant.name)}</a>
+            <a href="#/r/${v.restaurant.id}">${imgTag(v.photos?.[0] || cover(v.restaurant), v.restaurant.name)}</a>
             <div><a href="#/r/${v.restaurant.id}" class="h3">${esc(v.restaurant.name)}</a>
               <div class="meta"><span class="sent ${v.sentiment}">${sentLabel[v.sentiment]}</span><span class="dot"></span>${esc(v.restaurant.area)}${v.score != null ? `<span class="dot"></span>Score ${fmt1(v.score)}` : ""}</div>
               ${v.review ? `<p>${esc(v.review)}</p>` : ""}
@@ -592,7 +652,7 @@
           ${v.review ? `<p class="quote" style="font-size:15px">“${esc(v.review)}”</p>` : ""}
           ${v.dishes?.length ? `<div class="chips" style="margin-top:12px">${v.dishes.map((d) => `<span class="chip">${esc(d)}</span>`).join("")}</div>` : ""}
         </div>
-        <a href="#/r/${v.restaurant.id}">${imgTag(v.restaurant.image, v.restaurant.name)}</a>
+        <a href="#/r/${v.restaurant.id}">${imgTag(v.photos?.[0] || cover(v.restaurant), v.restaurant.name)}</a>
       </article>`;
   }
 
@@ -688,7 +748,7 @@
     const draw = (q) => {
       const ql = q.toLowerCase();
       const rows = results.filter((r) => !ql || (r.name + r.cuisine + r.area).toLowerCase().includes(ql));
-      list.innerHTML = rows.map((r) => `<button class="picker-item" data-pick="${r.id}">${imgTag(r.image, "")}<span><b>${esc(r.name)}</b><div class="meta">${esc(r.cuisine)} · ${esc(r.area)}</div></span></button>`).join("") || `<p class="muted" style="padding:12px">No matches.</p>`;
+      list.innerHTML = rows.map((r) => `<button class="picker-item" data-pick="${r.id}">${imgTag(cover(r), "")}<span><b>${esc(r.name)}</b><div class="meta">${esc(r.cuisine)} · ${esc(r.area)}</div></span></button>`).join("") || `<p class="muted" style="padding:12px">No matches.</p>`;
     };
     draw("");
     $("#pick-q", m.el).addEventListener("input", (e) => draw(e.target.value));
@@ -718,8 +778,23 @@
         <div class="field"><label for="v-dishes">What did you order? <span class="muted">(comma separated)</span></label>
           <input class="input" id="v-dishes" placeholder="e.g. Chicken biryani, Mirchi bajji"></div>
         <div class="field"><label for="v-review">Notes</label><textarea class="textarea" id="v-review" maxlength="2000" placeholder="What made it memorable?"></textarea></div>
+        <div class="field"><label>Photos <span class="muted">(optional, up to 4)</span></label>
+          <div class="ph-pick" id="v-thumbs"><label class="ph-add" for="v-photos" aria-label="Add photos">${I.camera}</label></div>
+          <input type="file" id="v-photos" accept="image/*" multiple hidden></div>
         <button class="btn btn-accent btn-block" type="submit" id="v-next" disabled>Continue</button>
       </form>`);
+
+    let photos = [];
+    const drawThumbs = () => {
+      $("#v-thumbs", m.el).innerHTML = photos.map((f, i) => `<span class="ph-thumb"><img src="${URL.createObjectURL(f)}" alt=""><button type="button" data-unpick="${i}" aria-label="Remove photo">×</button></span>`).join("")
+        + (photos.length < 4 ? `<label class="ph-add" for="v-photos" aria-label="Add photos">${I.camera}</label>` : "");
+      $$("[data-unpick]", m.el).forEach((b) => b.addEventListener("click", () => { photos.splice(+b.dataset.unpick, 1); drawThumbs(); }));
+    };
+    $("#v-photos", m.el).addEventListener("change", (e) => {
+      photos = [...photos, ...e.target.files].filter((f) => f.type.startsWith("image/") || /\.(heic|heif)$/i.test(f.name)).slice(0, 4);
+      e.target.value = "";
+      drawThumbs();
+    });
 
     let sentiment = "";
     $$("[data-sent]", m.el).forEach((b) => b.addEventListener("click", () => {
@@ -743,9 +818,21 @@
       const group = (rank.groups[sentiment] || []).filter((id) => id !== r.id && byId[id]);
       const position = await compareFlow(m.el, r, group.map((id) => byId[id]));
       if (position == null) return;
+      let visit;
       try {
-        await api("/visits", { method: "POST", body: { ...payload, position } });
+        visit = await api("/visits", { method: "POST", body: { ...payload, position } });
       } catch (err) { toast(err.message); m.close(); return; }
+      if (photos.length) {
+        m.el.innerHTML = `<div class="result"><div class="eyebrow">Uploading photos…</div><p class="sub">0 of ${photos.length}</p></div>`;
+        let done = 0, failed = 0;
+        for (const f of photos) {
+          try { await uploadPhoto(r.id, f, visit.id); } catch { failed++; }
+          done++;
+          const p2 = $(".result .sub", m.el);
+          if (p2) p2.textContent = `${done} of ${photos.length}`;
+        }
+        if (failed) toast(`${failed} photo${failed > 1 ? "s" : ""} couldn't be uploaded`);
+      }
       const fresh = await api("/rankings");
       const mine = fresh.ranked.find((x) => x.id === r.id);
       m.el.innerHTML = `
@@ -778,9 +865,9 @@
         el.innerHTML = `${modalHead("Which did you prefer?", `Comparison ${asked} of up to ${total}. Pick the one you'd go back to.`)}
           <div class="progress"><i style="width:${(asked / total) * 100}%"></i></div>
           <div class="compare">
-            <button class="compare-card" data-pick="new">${imgTag(r.image, "")}<div><b>${esc(r.name)}</b><span class="meta">${esc(r.cuisine)} · ${esc(r.area)}</span></div></button>
+            <button class="compare-card" data-pick="new">${imgTag(cover(r), "")}<div><b>${esc(r.name)}</b><span class="meta">${esc(r.cuisine)} · ${esc(r.area)}</span></div></button>
             <div class="compare-or">OR</div>
-            <button class="compare-card" data-pick="old">${imgTag(other.image, "")}<div><b>${esc(other.name)}</b><span class="meta">${esc(other.cuisine)} · ${esc(other.area)}</span></div></button>
+            <button class="compare-card" data-pick="old">${imgTag(cover(other), "")}<div><b>${esc(other.name)}</b><span class="meta">${esc(other.cuisine)} · ${esc(other.area)}</span></div></button>
           </div>
           <div style="text-align:center;margin-top:18px"><button class="btn btn-ghost btn-sm" data-pick="tie">Too close to call</button></div>`;
         let answered = false;

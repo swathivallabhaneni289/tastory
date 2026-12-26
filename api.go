@@ -27,6 +27,7 @@ type VisitView struct {
 	Restaurant Restaurant `json:"restaurant"`
 	User       User       `json:"user"`
 	Score      *float64   `json:"score,omitempty"`
+	Photos     []string   `json:"photos"` // URLs of photos attached to this visit
 }
 
 var Cuisines = []string{"Indian", "Biryani", "Italian", "Chinese", "Japanese", "Korean", "Mexican", "Cafes", "Street Food", "Desserts", "Fast Food", "Bars"}
@@ -56,6 +57,9 @@ func (a *App) routes() http.Handler {
 	mux.HandleFunc("POST /api/collections/{id}/items", a.authed(ctx.addCollectionItem))
 	mux.HandleFunc("DELETE /api/collections/{id}/items/{rid}", a.authed(ctx.removeCollectionItem))
 	mux.HandleFunc("GET /api/profile", a.authed(ctx.getProfile))
+	mux.HandleFunc("POST /api/restaurants/{id}/photos", a.authed(ctx.uploadPhoto))
+	mux.HandleFunc("DELETE /api/photos/{id}", a.authed(ctx.deletePhoto))
+	mux.HandleFunc("GET /uploads/{name}", a.authed(ctx.serveUpload))
 	mux.HandleFunc("GET /api/public/stats", a.publicStats)
 	mux.HandleFunc("POST /api/auth/signup", a.signup)
 	mux.HandleFunc("POST /api/auth/login", a.login)
@@ -156,7 +160,7 @@ func (a ctx) activity(userIDs []string) []VisitView {
 			at := s.d.SavedAt[uid][rid]
 			out = append(out, VisitView{
 				Visit:      Visit{ID: "s-" + uid + "-" + rid, UserID: uid, RestaurantID: rid, Sentiment: "want", Date: at.Format("2006-01-02"), CreatedAt: at, Dishes: []string{}},
-				Restaurant: r, User: u,
+				Restaurant: r, User: u, Photos: []string{},
 			})
 		}
 	}
@@ -176,7 +180,12 @@ func (a ctx) visitView(v Visit) VisitView {
 	s := a.store
 	r, _ := s.restaurant(v.RestaurantID)
 	u, _ := s.user(v.UserID)
-	vv := VisitView{Visit: v, Restaurant: r, User: u}
+	vv := VisitView{Visit: v, Restaurant: r, User: u, Photos: []string{}}
+	for _, p := range s.d.Photos {
+		if p.VisitID != "" && p.VisitID == v.ID {
+			vv.Photos = append(vv.Photos, photoURL(p.File))
+		}
+	}
 	if sc, _, ok := s.scoreFor(v.UserID, v.RestaurantID); ok {
 		vv.Score = &sc
 	}
@@ -415,6 +424,7 @@ func (a ctx) getRestaurant(w http.ResponseWriter, r *http.Request) {
 		"reviews":       reviews,
 		"similar":       a.views(similar),
 		"myCollections": myCollections,
+		"photos":        a.photoViews(func(p Photo) bool { return p.RestaurantID == rs.ID }),
 	})
 }
 
@@ -600,6 +610,7 @@ func (a ctx) deleteVisit(w http.ResponseWriter, r *http.Request) {
 	}
 	rid := s.d.Visits[idx].RestaurantID
 	s.d.Visits = append(s.d.Visits[:idx], s.d.Visits[idx+1:]...)
+	s.removeVisitPhotosLocked(id)
 	stillVisited := false
 	for _, v := range s.d.Visits {
 		if v.UserID == a.me && v.RestaurantID == rid {
@@ -716,7 +727,11 @@ func (a ctx) collectionsWithCovers(curated bool) []collectionView {
 		cv := collectionView{Collection: c, Covers: []string{}}
 		for _, r := range a.byIDs(c.RestaurantIDs) {
 			if len(cv.Covers) < 3 {
-				cv.Covers = append(cv.Covers, r.Image)
+				if r.MemberPhoto != "" {
+					cv.Covers = append(cv.Covers, r.MemberPhoto)
+				} else {
+					cv.Covers = append(cv.Covers, r.Image)
+				}
 			}
 		}
 		out = append(out, cv)

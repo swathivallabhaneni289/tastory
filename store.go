@@ -40,6 +40,8 @@ type Restaurant struct {
 	AddedBy string `json:"addedBy,omitempty"`
 	// ApproxLocation means the pin sits at the neighbourhood centre.
 	ApproxLocation bool `json:"approxLocation,omitempty"`
+	// MemberPhoto is the newest photo a member uploaded (URL); shown instead of Image.
+	MemberPhoto string `json:"memberPhoto,omitempty"`
 }
 
 // User is a Tastory member: a signed-up account or a built-in sample profile.
@@ -81,6 +83,7 @@ type Data struct {
 	Users       []User       `json:"users"`
 	Visits      []Visit      `json:"visits"`
 	Collections []Collection `json:"collections"`
+	Photos      []Photo      `json:"photos"`
 	// Rankings[userID][sentiment] is an ordered list of restaurant IDs, best first.
 	Rankings map[string]map[string][]string  `json:"rankings"`
 	Saved    map[string][]string             `json:"saved"`
@@ -306,6 +309,18 @@ func migrate(old Data) Data {
 		}
 	}
 	fresh.Collections = colls
+	fresh.Photos = []Photo{}
+	for _, p := range old.Photos {
+		if n, ok := idMap[p.RestaurantID]; ok {
+			p.RestaurantID = n
+			fresh.Photos = append(fresh.Photos, p)
+		}
+	}
+	s := &Store{d: fresh}
+	for _, p := range fresh.Photos {
+		s.refreshCover(p.RestaurantID)
+	}
+	fresh = s.d
 	fresh.Credentials = old.Credentials
 	fresh.Sessions = old.Sessions
 	if old.Seq > fresh.Seq {

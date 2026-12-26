@@ -1,0 +1,13 @@
+services:
+  tastory:
+    build: .
+    image: tastory:local
+    container_name: tastory
+    ports:
+      - "127.0.0.1:8080:8080" # only reachable from this computer
+    volumes:
+      - tastory-data:/data # accounts, visits and uploaded photos
+    restart: unless-stopped
+
+volumes:
+  tastory-data:

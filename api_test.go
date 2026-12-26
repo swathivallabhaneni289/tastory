@@ -3,7 +3,10 @@ package main
 import (
 	"bytes"
 	"encoding/json"
+	"image"
+	pngenc "image/png"
 	"io"
+	"mime/multipart"
 	"net/http"
 	"net/http/cookiejar"
 	"net/http/httptest"
@@ -260,5 +263,82 @@ func TestEndToEndFlows(t *testing.T) {
 	}
 	if len(reopened.d.Visits) != len(store.d.Visits) || len(reopened.d.Restaurants) != len(store.d.Restaurants) || len(reopened.d.Credentials) != 1 {
 		t.Fatal("data did not persist")
+	}
+}
+
+func upload(t *testing.T, c *client, rid string, data []byte, wantStatus int) map[string]any {
+	t.Helper()
+	var buf bytes.Buffer
+	mw := multipart.NewWriter(&buf)
+	fw, _ := mw.CreateFormFile("photo", "x.png")
+	fw.Write(data)
+	mw.Close()
+	req, _ := http.NewRequest("POST", c.srv.URL+"/api/restaurants/"+rid+"/photos", &buf)
+	req.Header.Set("Content-Type", mw.FormDataContentType())
+	res, err := c.Do(req)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer res.Body.Close()
+	out := map[string]any{}
+	json.NewDecoder(res.Body).Decode(&out)
+	if res.StatusCode != wantStatus {
+		t.Fatalf("upload: status %d, want %d (%v)", res.StatusCode, wantStatus, out)
+	}
+	return out
+}
+
+func TestPhotos(t *testing.T) {
+	srv, store := newTestServer(t)
+	alice, bob, anon := newClient(srv), newClient(srv), newClient(srv)
+	call(t, alice, "POST", "/api/auth/signup", map[string]any{"name": "Alice", "email": "a@x.io", "password": "longenough"}, 201)
+	call(t, bob, "POST", "/api/auth/signup", map[string]any{"name": "Bob", "email": "b@x.io", "password": "longenough"}, 201)
+	rid := store.d.Restaurants[0].ID
+
+	img := image.NewRGBA(image.Rect(0, 0, 200, 120))
+	var png bytes.Buffer
+	if err := pngenc.Encode(&png, img); err != nil {
+		t.Fatal(err)
+	}
+	upload(t, alice, rid, []byte("<script>alert(1)</script>"), 400)
+	upload(t, alice, "nope", png.Bytes(), 404)
+	p := upload(t, alice, rid, png.Bytes(), 201)
+	url := p["url"].(string)
+	if !strings.HasPrefix(url, "/uploads/") || !strings.HasSuffix(url, ".jpg") {
+		t.Fatalf("url %q", url)
+	}
+
+	d := call(t, bob, "GET", "/api/restaurants/"+rid, nil, 200)
+	if d["restaurant"].(map[string]any)["memberPhoto"] != url {
+		t.Fatalf("cover not updated: %v", d["restaurant"])
+	}
+	photos := d["photos"].([]any)
+	if len(photos) != 1 || photos[0].(map[string]any)["mine"] != false {
+		t.Fatalf("photos for bob: %v", photos)
+	}
+
+	get := func(c *client) int {
+		res, err := c.Get(srv.URL + url)
+		if err != nil {
+			t.Fatal(err)
+		}
+		res.Body.Close()
+		return res.StatusCode
+	}
+	if code := get(bob); code != 200 {
+		t.Fatalf("member GET photo: %d", code)
+	}
+	if code := get(anon); code != 401 {
+		t.Fatalf("anonymous GET photo: %d", code)
+	}
+
+	call(t, bob, "DELETE", "/api/photos/"+p["id"].(string), nil, 404) // not bob's
+	call(t, alice, "DELETE", "/api/photos/"+p["id"].(string), nil, 204)
+	d = call(t, alice, "GET", "/api/restaurants/"+rid, nil, 200)
+	if _, has := d["restaurant"].(map[string]any)["memberPhoto"]; has {
+		t.Fatal("cover not cleared after delete")
+	}
+	if code := get(alice); code != 404 {
+		t.Fatalf("deleted photo still served: %d", code)
 	}
 }
