@@ -31,6 +31,7 @@ Tastory is **not** a delivery app, a booking app or a listings site. It's about 
 |---|---|
 | 🏠 **Home** | Personalised greeting and search, *Explore Vijayawada*, cuisine tiles, *Popular with friends* and curated collections |
 | ➕ **Add a place** | Can't find a restaurant? Add it in seconds (name, cuisine, neighbourhood) and log your visit straight away |
+| 📍 **Google Maps links** | Every place links to Google Maps for reviews, photos and directions; searches with no results can jump to Google Maps |
 | 🧭 **Discover** | Search by name, cuisine, neighbourhood or street. Filter by cuisine and area, and sort by most saved, highest ranked or name. Switch between a **grid** and a **map** |
 | 📖 **My Diary** | Log visits (sentiment, date, dishes, notes). See your **rankings** grouped by sentiment and a **timeline** by month |
 | ⚖️ **Head-to-head ranking** | Binary-insertion comparisons, at most ⌈log₂(n+1)⌉ questions, give a 0–10 score inside a sentiment band |

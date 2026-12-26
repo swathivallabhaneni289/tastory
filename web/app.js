@@ -9,6 +9,8 @@
   const fmt1 = (n) => (Math.round(n * 10) / 10).toFixed(1);
   const initials = (name) => name.split(" ").map((p) => p[0]).slice(0, 2).join("").toUpperCase();
   const firstName = (name) => name.split(" ")[0];
+  // Google Maps search URL: free, no API key (https://developers.google.com/maps/documentation/urls).
+  const gmaps = (q) => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q);
 
   async function api(path, opts = {}) {
     const res = await fetch("/api" + path, {
@@ -295,7 +297,7 @@
 
     const results = $("#results", el);
     if (!data.results.length) {
-      results.innerHTML = empty(I.search, "No matches", f.cuisine && !f.q && !f.area ? `No ${f.cuisine} places are listed in Vijayawada yet.` : "Can't find it? It may not be listed yet. Add it and you can log your visit right away.", `<div class="actions" style="justify-content:center"><button class="btn btn-accent" data-action="add-place" data-prefill="${esc(f.q)}">${I.plus} Add ${f.q ? "“" + esc(f.q) + "”" : "a place"}</button><a class="btn" href="#/discover">Reset filters</a></div>`);
+      results.innerHTML = empty(I.search, "No matches", f.cuisine && !f.q && !f.area ? `No ${f.cuisine} places are listed in Vijayawada yet.` : "Can't find it? It may not be listed yet. Add it and you can log your visit right away.", `<div class="actions" style="justify-content:center"><button class="btn btn-accent" data-action="add-place" data-prefill="${esc(f.q)}">${I.plus} Add ${f.q ? "“" + esc(f.q) + "”" : "a place"}</button>${f.q ? `<a class="btn" href="${gmaps(f.q + ", Vijayawada")}" target="_blank" rel="noopener">Search Google Maps</a>` : ""}<a class="btn" href="#/discover">Reset filters</a></div>`);
     } else if (f.view === "map") {
       results.innerHTML = `<div class="map" id="map"></div>`;
       drawMap($("#map"), data.results);
@@ -380,7 +382,7 @@
             <div><span>Hours</span><b style="text-align:right">${r.hours ? esc(r.hours) : '<span class="muted" style="font-weight:500">Not listed</span>'}</b></div>
             ${r.phone ? `<div><span>Phone</span><b><a href="tel:${esc(r.phone)}">${esc(r.phone)}</a></b></div>` : ""}
             ${/^https?:\/\//.test(r.website || "") ? `<div><span>Website</span><b><a href="${esc(r.website)}" target="_blank" rel="noopener noreferrer">Visit site</a></b></div>` : ""}
-            <div><span>Directions</span><b><a href="https://www.openstreetmap.org/directions?to=${r.lat},${r.lng}" target="_blank" rel="noopener">Open map</a></b></div>
+            <div><span>Google Maps</span><b><a href="${gmaps(`${r.name}, ${r.area}, Vijayawada`)}" target="_blank" rel="noopener">Reviews, photos &amp; directions</a></b></div>
           </div>
           <p class="note" style="margin:16px 0 0">${r.source === "member"
             ? `Added by a Tastory member.${r.approxLocation ? " The map pin shows the neighbourhood, not the exact spot." : ""}`
