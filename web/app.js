@@ -1091,12 +1091,13 @@
     const total = 5; // most comparisons four items can need
     let ranked, next, lo, hi, asked;
     const reset = () => { ranked = [dishes[0]]; next = 1; lo = 0; hi = 1; asked = 0; ask(); };
+    const lines = (t) => t.split(" ").map((w) => `<span>${esc(w)}</span>`).join("");
     const bar = () => `
-      <div class="sp-bar">
+      <div class="sp-bar"><div class="sp-bar-inner">
         <div class="sp-steps">${Array.from({ length: total }, (_, i) => `<i class="${i < asked ? "on" : ""}"></i>`).join("")}</div>
         <span class="sp-bar-text">Tastory is a food diary for Vijayawada. You rank places by choosing between two.</span>
         <a class="sp-bar-cta" href="#/signup">Sign up free →</a>
-      </div>`;
+      </div></div>`;
     const ask = () => {
       if (next >= dishes.length) return done();
       if (lo >= hi) { ranked.splice(lo, 0, dishes[next]); next++; lo = 0; hi = ranked.length; return ask(); }
@@ -1105,8 +1106,8 @@
       root.className = "lp-split";
       root.innerHTML = `
         <div class="sp-label">Which would you pick?</div>
-        <button class="sp-side sp-light" data-pick="new"><span class="sp-name">${esc(a.name)}</span><span class="sp-note">${esc(a.note)}</span></button>
-        <button class="sp-side sp-dark" data-pick="old"><span class="sp-name">${esc(b.name)}</span><span class="sp-note">${esc(b.note)}</span></button>
+        <button class="sp-side sp-light" data-pick="new"><span class="sp-name">${lines(a.name)}</span><span class="sp-note">${esc(a.note)}</span></button>
+        <button class="sp-side sp-dark" data-pick="old"><span class="sp-name">${lines(b.name)}</span><span class="sp-note">${esc(b.note)}</span></button>
         <span class="sp-or" aria-hidden="true">or</span>
         ${bar()}`;
       let answered = false;
