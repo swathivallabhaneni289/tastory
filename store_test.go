@@ -57,3 +57,32 @@ func TestStorePersists(t *testing.T) {
 		t.Fatalf("saved after reload = %v", got)
 	}
 }
+
+func TestMigrateKeepsUserHistory(t *testing.T) {
+	fresh := seedData()
+	target := fresh.Restaurants[0]
+	old := Data{
+		Restaurants: []Restaurant{
+			{ID: "r7", Name: target.Name, Area: target.Area},                     // old-style ID, same place
+			{ID: "m9", Name: "Member Spot", Area: target.Area, Source: "member"}, // member-added
+			{ID: "r8", Name: "Closed Forever", Area: "Nowhere"},                  // gone from dataset
+		},
+		Visits:   []Visit{{ID: "v1", UserID: CurrentUserID, RestaurantID: "r7"}, {ID: "v2", UserID: CurrentUserID, RestaurantID: "r8"}},
+		Rankings: map[string]map[string][]string{CurrentUserID: {"loved": {"r7", "m9", "r8"}}},
+		Saved:    map[string][]string{CurrentUserID: {"r8", "m9"}},
+		Seq:      5000,
+	}
+	got := migrate(old)
+	if len(got.Visits) != 1 || got.Visits[0].RestaurantID != target.ID {
+		t.Fatalf("visits not remapped: %+v", got.Visits)
+	}
+	if l := got.Rankings[CurrentUserID]["loved"]; len(l) != 2 || l[0] != target.ID || l[1] != "m9" {
+		t.Fatalf("rankings = %v", l)
+	}
+	if s := got.Saved[CurrentUserID]; len(s) != 1 || s[0] != "m9" {
+		t.Fatalf("saved = %v", s)
+	}
+	if got.Seq != 5000 || got.SeedVersion != currentSeedVersion {
+		t.Fatalf("seq=%d version=%d", got.Seq, got.SeedVersion)
+	}
+}

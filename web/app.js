@@ -266,9 +266,12 @@
       <div class="page-head">
         <div><div class="eyebrow">Discover</div><h1 class="h1" style="margin-top:8px">Find your next table</h1>
           <p>${data.results.length} real places in Vijayawada, filtered your way.</p></div>
-        <div class="seg" role="tablist">
-          <button class="${f.view === "grid" ? "active" : ""}" data-view="grid">Grid</button>
-          <button class="${f.view === "map" ? "active" : ""}" data-view="map">Map</button>
+        <div class="actions" style="align-items:center">
+          <button class="btn" data-action="add-place">${I.plus} Add a place</button>
+          <div class="seg" role="tablist">
+            <button class="${f.view === "grid" ? "active" : ""}" data-view="grid">Grid</button>
+            <button class="${f.view === "map" ? "active" : ""}" data-view="map">Map</button>
+          </div>
         </div>
       </div>
       <div class="filters">
@@ -292,7 +295,7 @@
 
     const results = $("#results", el);
     if (!data.results.length) {
-      results.innerHTML = empty(I.search, "No matches", f.cuisine && !f.q && !f.area ? `No ${f.cuisine} places are listed in Vijayawada yet.` : "Try a different name, cuisine or neighbourhood.", `<a class="btn" href="#/discover">Reset filters</a>`);
+      results.innerHTML = empty(I.search, "No matches", f.cuisine && !f.q && !f.area ? `No ${f.cuisine} places are listed in Vijayawada yet.` : "Can't find it? It may not be listed yet. Add it and you can log your visit right away.", `<div class="actions" style="justify-content:center"><button class="btn btn-accent" data-action="add-place" data-prefill="${esc(f.q)}">${I.plus} Add ${f.q ? "“" + esc(f.q) + "”" : "a place"}</button><a class="btn" href="#/discover">Reset filters</a></div>`);
     } else if (f.view === "map") {
       results.innerHTML = `<div class="map" id="map"></div>`;
       drawMap($("#map"), data.results);
@@ -379,7 +382,9 @@
             ${/^https?:\/\//.test(r.website || "") ? `<div><span>Website</span><b><a href="${esc(r.website)}" target="_blank" rel="noopener noreferrer">Visit site</a></b></div>` : ""}
             <div><span>Directions</span><b><a href="https://www.openstreetmap.org/directions?to=${r.lat},${r.lng}" target="_blank" rel="noopener">Open map</a></b></div>
           </div>
-          <p class="note" style="margin:16px 0 0">Listing from <a href="${esc(r.osm)}" target="_blank" rel="noopener" style="text-decoration:underline">OpenStreetMap</a>. Spotted a mistake? You can fix it there.</p></div>
+          <p class="note" style="margin:16px 0 0">${r.source === "member"
+            ? `Added by a Tastory member.${r.approxLocation ? " The map pin shows the neighbourhood, not the exact spot." : ""}`
+            : `Listing from <a href="${esc(r.osm)}" target="_blank" rel="noopener" style="text-decoration:underline">OpenStreetMap</a>. Spotted a mistake? You can fix it there.`}</p></div>
           <div class="panel" style="padding:0;overflow:hidden"><div class="map sm" id="mini-map" style="border:0;border-radius:0"></div></div>
           ${friendReviews.length ? `<div class="panel"><div class="h3" style="margin-bottom:12px">Friends who've been</div>
             ${friendReviews.slice(0, 4).map((v) => `<a class="person" href="#/u/${v.user.id}">${avatar(v.user)}<div class="person-info"><b>${esc(v.user.name)}</b><span class="sent ${v.sentiment}">${sentLabel[v.sentiment]}</span></div></a>`).join("")}</div>` : ""}
@@ -642,7 +647,13 @@
     const { results } = await api("/restaurants");
     const m = openModal(`${modalHead("Log a meal", "Where did you eat?")}
       <div class="search" style="height:48px;background:var(--card)">${I.search}<input id="pick-q" placeholder="Search restaurants" autocomplete="off"></div>
-      <div class="picker-list" id="pick-list"></div>`);
+      <div class="picker-list" id="pick-list"></div>
+      <button class="btn btn-block" style="margin-top:14px" id="pick-add">${I.plus} Can't find it? Add a missing place</button>`);
+    $("#pick-add", m.el).addEventListener("click", () => {
+      const q = $("#pick-q", m.el).value.trim();
+      m.close();
+      openAddPlace(q, (created) => openLogVisit(created));
+    });
     const list = $("#pick-list", m.el);
     const draw = (q) => {
       const ql = q.toLowerCase();
@@ -750,6 +761,34 @@
     });
   }
 
+  // Add a restaurant that isn't listed yet. `then` receives the new place.
+  async function openAddPlace(prefill = "", then) {
+    const meta = await api("/restaurants?q=__none__");
+    const m = openModal(`${modalHead("Add a missing place", "Know a Vijayawada spot that isn't listed? Add it for everyone.")}
+      <form id="ap-form">
+        <div class="field"><label for="ap-name">Name</label><input class="input" id="ap-name" maxlength="80" required value="${esc(prefill)}" placeholder="e.g. Babai Hotel"></div>
+        <div class="field"><label for="ap-cuisine">Cuisine</label><select class="input" id="ap-cuisine" required>
+          ${meta.cuisines.map((c) => `<option>${esc(c)}</option>`).join("")}</select></div>
+        <div class="field"><label for="ap-area">Neighbourhood</label><select class="input" id="ap-area" required>
+          ${meta.areas.map((a) => `<option>${esc(a)}</option>`).join("")}</select></div>
+        <div class="field"><label for="ap-addr">Street or landmark <span class="muted">(optional)</span></label><input class="input" id="ap-addr" maxlength="200" placeholder="e.g. Near Benz Circle flyover"></div>
+        <button class="btn btn-accent btn-block" type="submit">Add place</button>
+      </form>`);
+    $("#ap-form", m.el).addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const res = await fetch("/api/restaurants", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name: $("#ap-name", m.el).value, cuisine: $("#ap-cuisine", m.el).value, area: $("#ap-area", m.el).value, address: $("#ap-addr", m.el).value }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (res.status === 409 && data.id) { m.close(); toast("Already listed. Opening it."); go("#/r/" + data.id); return; }
+      if (!res.ok) { toast(data.error || "Couldn't add that place"); return; }
+      m.close();
+      toast(`Added ${data.name}`);
+      if (then) then(data); else go("#/r/" + data.id);
+    });
+  }
+
   function openNewCollection(thenAdd) {
     const m = openModal(`${modalHead("New collection", "Group places for a mood, an occasion or a friend.")}
       <form id="nc-form">
@@ -823,7 +862,9 @@
       openLogVisit(restaurant);
       return;
     }
-    if (e.target.closest('[data-action="quick-log"]')) { e.preventDefault(); openRestaurantPicker(); }
+    if (e.target.closest('[data-action="quick-log"]')) { e.preventDefault(); openRestaurantPicker(); return; }
+    const add = e.target.closest('[data-action="add-place"]');
+    if (add) { e.preventDefault(); openAddPlace(add.dataset.prefill || ""); }
   });
 
   // ---------- Boot ----------

@@ -8,6 +8,7 @@ import (
 	"math"
 	"os"
 	"path/filepath"
+	"strings"
 	"sync"
 	"time"
 )
@@ -32,6 +33,11 @@ type Restaurant struct {
 	Phone       string   `json:"phone,omitempty"`
 	Website     string   `json:"website,omitempty"`
 	OSM         string   `json:"osm"`
+	// Source is "member" for places added in the app (OpenStreetMap otherwise).
+	Source  string `json:"source,omitempty"`
+	AddedBy string `json:"addedBy,omitempty"`
+	// ApproxLocation means the pin sits at the neighbourhood centre.
+	ApproxLocation bool `json:"approxLocation,omitempty"`
 }
 
 // User is a Tastory member. The MVP has one signed-in demo user (CurrentUserID).
@@ -111,8 +117,8 @@ func OpenStore(path string) (*Store, error) {
 		return nil, fmt.Errorf("parse %s: %w", path, err)
 	}
 	if s.d.SeedVersion != currentSeedVersion {
-		log.Printf("data file is from an older dataset (v%d); reseeding with v%d", s.d.SeedVersion, currentSeedVersion)
-		s.d = seedData()
+		log.Printf("refreshing restaurant dataset v%d -> v%d (keeping your visits, rankings, saves and collections)", s.d.SeedVersion, currentSeedVersion)
+		s.d = migrate(s.d)
 		return s, s.saveLocked()
 	}
 	return s, nil
@@ -187,6 +193,95 @@ func (s *Store) scoreFor(userID, restaurantID string) (float64, string, bool) {
 		}
 	}
 	return 0, "", false
+}
+
+// migrate swaps in the bundled restaurant dataset while keeping the
+// signed-in user's history. Old restaurant IDs are matched to new ones by ID,
+// then by name and neighbourhood, then by name; member-added places are kept.
+func migrate(old Data) Data {
+	fresh := seedData()
+	norm := func(s string) string { return strings.ToLower(strings.Join(strings.Fields(s), " ")) }
+	byID, byKey, byName := map[string]bool{}, map[string]string{}, map[string]string{}
+	for _, r := range fresh.Restaurants {
+		byID[r.ID] = true
+		k := norm(r.Name) + "|" + r.Area
+		if _, ok := byKey[k]; !ok {
+			byKey[k] = r.ID
+		}
+		if _, ok := byName[norm(r.Name)]; !ok {
+			byName[norm(r.Name)] = r.ID
+		}
+	}
+	idMap := map[string]string{}
+	for _, r := range old.Restaurants {
+		switch {
+		case r.Source == "member":
+			fresh.Restaurants = append(fresh.Restaurants, r)
+			idMap[r.ID] = r.ID
+		case byID[r.ID]:
+			idMap[r.ID] = r.ID
+		case byKey[norm(r.Name)+"|"+r.Area] != "":
+			idMap[r.ID] = byKey[norm(r.Name)+"|"+r.Area]
+		case byName[norm(r.Name)] != "":
+			idMap[r.ID] = byName[norm(r.Name)]
+		}
+	}
+	mapList := func(ids []string) []string {
+		out := []string{}
+		for _, id := range ids {
+			if n, ok := idMap[id]; ok && !contains(out, n) {
+				out = append(out, n)
+			}
+		}
+		return out
+	}
+
+	me := CurrentUserID
+	fresh.Visits = []Visit{}
+	for _, v := range old.Visits {
+		if n, ok := idMap[v.RestaurantID]; ok {
+			v.RestaurantID = n
+			fresh.Visits = append(fresh.Visits, v)
+		}
+	}
+	for uid, groups := range old.Rankings {
+		fresh.Rankings[uid] = map[string][]string{}
+		for sent, ids := range groups {
+			fresh.Rankings[uid][sent] = mapList(ids)
+		}
+	}
+	if list, ok := old.Saved[me]; ok {
+		fresh.Saved[me] = mapList(list)
+		fresh.SavedAt[me] = map[string]time.Time{}
+		for id, t := range old.SavedAt[me] {
+			if n, ok := idMap[id]; ok {
+				fresh.SavedAt[me][n] = t
+			}
+		}
+	}
+	if f, ok := old.Follows[me]; ok {
+		fresh.Follows[me] = f
+	}
+	// Keep the user's own collections (curated ones come from the new seed).
+	kept := []Collection{}
+	for _, c := range fresh.Collections {
+		if c.Curated {
+			kept = append(kept, c)
+		}
+	}
+	for _, c := range old.Collections {
+		if !c.Curated && c.OwnerID == me {
+			c.RestaurantIDs = mapList(c.RestaurantIDs)
+			kept = append(kept, c)
+		}
+	}
+	if len(old.Collections) > 0 {
+		fresh.Collections = kept
+	}
+	if old.Seq > fresh.Seq {
+		fresh.Seq = old.Seq
+	}
+	return fresh
 }
 
 // communityScore averages every member's score for a restaurant.

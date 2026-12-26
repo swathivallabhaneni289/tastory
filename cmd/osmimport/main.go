@@ -3,7 +3,7 @@
 //
 // Fetch the input (free, no key):
 //
-//	curl -s --data-urlencode 'data=[out:json][timeout:60];(nwr["amenity"~"^(restaurant|cafe|fast_food|ice_cream)$"]["name"](16.45,80.57,16.57,80.72););out center tags;' \
+//	curl -s --data-urlencode 'data=[out:json][timeout:90];(nwr["amenity"~"^(restaurant|cafe|fast_food|ice_cream|food_court|bar|pub|biergarten)$"]["name"](16.44,80.55,16.60,80.76);nwr["shop"~"^(bakery|confectionery|pastry|sweets)$"]["name"](16.44,80.55,16.60,80.76););out center tags;' \
 //	  https://overpass-api.de/api/interpreter -o vja.json
 //	go run ./cmd/osmimport vja.json > seed/vijayawada.json
 //
@@ -62,7 +62,8 @@ var areas = []area{
 	{"Gandhinagar", 16.5160, 80.6290}, {"Kanuru", 16.4850, 80.6930}, {"Suryaraopet", 16.5110, 80.6330},
 	{"Ajit Singh Nagar", 16.5350, 80.6400}, {"Satyanarayanapuram", 16.5250, 80.6330}, {"Auto Nagar", 16.4890, 80.6780},
 	{"Krishna Lanka", 16.5000, 80.6230}, {"Ramavarappadu", 16.5150, 80.6850}, {"Payakapuram", 16.5450, 80.6550},
-	{"Gollapudi", 16.5380, 80.5800}, {"Poranki", 16.4720, 80.7050},
+	{"Gollapudi", 16.5380, 80.5800}, {"Poranki", 16.4720, 80.7050}, {"Vidyadharapuram", 16.5280, 80.6000},
+	{"Penamaluru", 16.4650, 80.7200}, {"Enikepadu", 16.5080, 80.7350}, {"Nunna", 16.5800, 80.6650}, {"Prasadampadu", 16.5100, 80.7100},
 }
 
 var (
@@ -95,12 +96,19 @@ var images = map[string][]string{
 	"Street Food": {"1601050690597-df0568f70950", "1606491956689-2ea866880c84", "1603133872878-684f208fb84b"},
 	"Desserts":    {"1488477181946-6428a0291777", "1567188040759-fb8a883dc6d8", "1551024601-bec78aea704b"},
 	"Fast Food":   {"1550547660-d9450f859349", "1546069901-ba9599a7e63c"},
+	"Bars":        {"1514933651103-005eec06c04b", "1559339352-11d035aa65de"},
 }
 
-func classify(name, cuisine, amenity string) (string, []string) {
+func classify(name, cuisine, amenity, shop string) (string, []string) {
 	s := name + " " + strings.ReplaceAll(cuisine, ";", " ")
 	var tags []string
 	switch {
+	case shop == "bakery" || shop == "pastry":
+		return "Desserts", append(tags, "Bakery")
+	case shop == "confectionery" || shop == "sweets":
+		return "Desserts", append(tags, "Sweet shop")
+	case amenity == "bar" || amenity == "pub" || amenity == "biergarten":
+		return "Bars", tags
 	case amenity == "cafe" && regexp.MustCompile(`(?i)caf[eé]|coffee`).MatchString(name):
 		return "Cafes", tags
 	case amenity == "ice_cream" || reDessert.MatchString(s):
@@ -170,7 +178,19 @@ func pick(list []string, key string) string {
 	return "https://images.unsplash.com/photo-" + list[int(h.Sum32())%len(list)] + "?auto=format&fit=crop&w=1200&q=80"
 }
 
-var kindLabel = map[string]string{"restaurant": "restaurant", "cafe": "café", "fast_food": "quick-service spot", "ice_cream": "ice cream parlour"}
+var kindLabel = map[string]string{
+	"restaurant": "restaurant", "cafe": "café", "fast_food": "quick-service spot", "ice_cream": "ice cream parlour",
+	"food_court": "food court", "bar": "bar", "pub": "pub", "biergarten": "beer garden",
+	"bakery": "bakery", "pastry": "pastry shop", "confectionery": "sweet shop", "sweets": "sweet shop",
+}
+
+// southOfRiver approximates the Krishna's course: Vijayawada is on the north bank.
+func southOfRiver(lat, lng float64) bool {
+	if lng >= 80.605 {
+		return lat < 16.506-(lng-80.605)*0.45
+	}
+	return lat < 16.506+(80.605-lng)*0.4
+}
 
 func main() {
 	if len(os.Args) != 2 {
@@ -188,7 +208,7 @@ func main() {
 		os.Exit(1)
 	}
 
-	seen := map[string]bool{}
+	seen := map[string][][2]float64{}
 	var res []out
 	for _, e := range in.Elements {
 		t := e.Tags
@@ -201,29 +221,53 @@ func main() {
 		switch {
 		case name == "" || len(name) < 3 || generic.MatchString(name):
 			continue
+		case t["shop"] == "dairy" || (t["shop"] != "" && !regexp.MustCompile(`^(bakery|confectionery|pastry|sweets)$`).MatchString(t["shop"])):
+			continue // milk booths and other shops aren't places to eat
 		case skipKind.MatchString(t["cuisine"]) || skipKind.MatchString(name):
 			continue
 		case strings.Contains(addr, "tadepal") || strings.Contains(addr, "tadeppal") || strings.Contains(addr, "kunchanapalli") || strings.Contains(addr, "nidamanuru"):
 			continue // across the river / outside city limits
-		case lat < 16.497 && lng < 80.625: // south bank of the Krishna (Tadepalli)
-			continue
-		case lng > 80.705 || lat > 16.56:
+		case southOfRiver(lat, lng): // Tadepalli, Mangalagiri: not Vijayawada
 			continue
 		}
-		key := strings.ToLower(regexp.MustCompile(`[^a-z0-9]`).ReplaceAllString(strings.ToLower(name), ""))
-		if seen[key] {
-			continue // one entry per name (chains keep their first branch)
+		// Keep every branch of a chain, but drop duplicate pins of the same
+		// place (same name within ~150 m).
+		key := regexp.MustCompile(`[^a-z0-9]`).ReplaceAllString(strings.ToLower(name), "")
+		dup := false
+		for _, p := range seen[key] {
+			if math.Hypot((lat-p[0])*111, (lng-p[1])*111*math.Cos(lat*math.Pi/180)) < 0.15 {
+				dup = true
+			}
 		}
-		seen[key] = true
+		if dup {
+			continue
+		}
+		seen[key] = append(seen[key], [2]float64{lat, lng})
 
 		ar, dist := nearest(lat, lng)
 		if dist > 3.5 {
 			continue
 		}
 		name = titleCase(name)
-		cuisine, tags := classify(name, t["cuisine"], t["amenity"])
-		kind := kindLabel[t["amenity"]]
-		desc := fmt.Sprintf("%s %s in %s, Vijayawada.", article(cuisine), strings.TrimSpace(cuisineNoun(cuisine)+" "+kind), ar)
+		cuisine, tags := classify(name, t["cuisine"], t["amenity"], t["shop"])
+		kindKey := t["amenity"]
+		if kindKey == "" {
+			kindKey = t["shop"]
+		}
+		kind := kindLabel[kindKey]
+		if kind == "" {
+			kind = "place to eat"
+		}
+		noun := cuisineNoun(cuisine)
+		if cuisine == "Desserts" && kindKey != "restaurant" && kindKey != "cafe" && kindKey != "fast_food" {
+			noun = "" // "a sweet shop", not "a dessert sweet shop"
+		}
+		phrase := strings.TrimSpace(noun + " " + kind)
+		art := "a"
+		if strings.ContainsRune("aeiouAEIOU", rune(phrase[0])) {
+			art = "an"
+		}
+		desc := fmt.Sprintf("%s %s in %s, Vijayawada.", art, phrase, ar)
 		desc = strings.ToUpper(desc[:1]) + desc[1:]
 		var addrParts []string
 		for _, k := range []string{"addr:housenumber", "addr:street", "addr:suburb"} {
@@ -235,7 +279,8 @@ func main() {
 			tags = []string{}
 		}
 		res = append(res, out{
-			Name: name, Cuisine: cuisine, Kind: t["amenity"], Area: ar, City: "Vijayawada",
+			ID:   fmt.Sprintf("osm-%s%d", e.Type[:1], e.ID), // stable across re-imports
+			Name: name, Cuisine: cuisine, Kind: kindKey, Area: ar, City: "Vijayawada",
 			Lat: math.Round(lat*1e5) / 1e5, Lng: math.Round(lng*1e5) / 1e5,
 			Image: pick(images[cuisine], name), Tags: tags, Description: desc,
 			Hours: t["opening_hours"], Address: strings.Join(addrParts, ", "),
@@ -243,10 +288,12 @@ func main() {
 			OSM: fmt.Sprintf("https://www.openstreetmap.org/%s/%d", e.Type, e.ID),
 		})
 	}
-	sort.Slice(res, func(i, j int) bool { return res[i].Name < res[j].Name })
-	for i := range res {
-		res[i].ID = fmt.Sprintf("r%d", i+1)
-	}
+	sort.Slice(res, func(i, j int) bool {
+		if res[i].Name != res[j].Name {
+			return res[i].Name < res[j].Name
+		}
+		return res[i].Area < res[j].Area
+	})
 	enc := json.NewEncoder(os.Stdout)
 	enc.SetIndent("", "  ")
 	enc.SetEscapeHTML(false)
@@ -277,19 +324,10 @@ func cuisineNoun(c string) string {
 		return "fast food"
 	case "Biryani":
 		return "biryani"
+	case "Bars":
+		return ""
 	}
 	return c
-}
-
-func article(c string) string {
-	n := strings.ToLower(cuisineNoun(c))
-	if n == "" {
-		return "a"
-	}
-	if strings.ContainsRune("aeiou", rune(n[0])) {
-		return "an"
-	}
-	return "a"
 }
 
 func firstNonEmpty(v ...string) string {

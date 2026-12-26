@@ -4,7 +4,7 @@
 
 **Rank, remember and share where you eat.**
 
-A social restaurant discovery app. Log your meals, rank places head-to-head, keep a wishlist, build collections and see where your friends are eating. Launching in **Vijayawada** with **275 real places** from OpenStreetMap.
+A social restaurant discovery app. Log your meals, rank places head-to-head, keep a wishlist, build collections and see where your friends are eating. Launching in **Vijayawada** with **437 real places** from OpenStreetMap, and members can add any place that's missing.
 
 ![Go](https://img.shields.io/badge/Go-1.22%2B-00ADD8?logo=go&logoColor=white)
 ![Dependencies](https://img.shields.io/badge/dependencies-0-success)
@@ -30,6 +30,7 @@ Tastory is **not** a delivery app, a booking app or a listings site. It's about 
 | | |
 |---|---|
 | 🏠 **Home** | Personalised greeting and search, *Explore Vijayawada*, cuisine tiles, *Popular with friends* and curated collections |
+| ➕ **Add a place** | Can't find a restaurant? Add it in seconds (name, cuisine, neighbourhood) and log your visit straight away |
 | 🧭 **Discover** | Search by name, cuisine, neighbourhood or street. Filter by cuisine and area, and sort by most saved, highest ranked or name. Switch between a **grid** and a **map** |
 | 📖 **My Diary** | Log visits (sentiment, date, dishes, notes). See your **rankings** grouped by sentiment and a **timeline** by month |
 | ⚖️ **Head-to-head ranking** | Binary-insertion comparisons, at most ⌈log₂(n+1)⌉ questions, give a 0–10 score inside a sentiment band |
@@ -69,21 +70,24 @@ go test ./...
 
 ## Where the data comes from
 
-- **Listings are real.** All 275 places come from [OpenStreetMap](https://www.openstreetmap.org/), the free, community-edited map. Each one has its real name, location, neighbourhood and, where mapped, its address, opening hours, phone and website, plus a link back to its OpenStreetMap entry.
+- **Listings are real.** All 437 places come from [OpenStreetMap](https://www.openstreetmap.org/), the free, community-edited map. Each one has its real name, location, neighbourhood and, where mapped, its address, opening hours, phone and website, plus a link back to its OpenStreetMap entry.
 - **Scores are earned, not invented.** Tastory doesn't make up ratings or reviews for real businesses. A place's *Tastory score* is the average of members' head-to-head rankings, so a new install starts with every place marked *Not ranked*.
 - **Demo people are fictional.** The signed-in user and six friends are sample personas. Friends' seeded activity is limited to places they *want to try*; their visits and reviews appear only once they log them.
 - **Photos are illustrative.** They're free stock images chosen by cuisine, not photos of the venues, and the detail page says so.
 - **Coverage follows the map.** Cuisines with no Vijayawada listings yet (Japanese, Korean, Mexican) show *None listed yet*.
 
+- **Coverage.** Every branch of a chain is listed separately (Domino's has six). Bakeries, sweet shops, bars and food courts are included, and the city's suburbs (Poranki, Gollapudi, Ramavarappadu and others) are covered. OpenStreetMap still misses places, so members can **add a missing place** in the app. Member-added places say so, and their pin sits at the neighbourhood centre.
+- **Your data survives refreshes.** Places have permanent IDs taken from OpenStreetMap. When the bundled dataset changes, the server swaps it in and keeps your visits, rankings, saves, collections and added places.
+
 To refresh the dataset (free, no API key):
 
 ```bash
-curl -s --data-urlencode 'data=[out:json][timeout:60];(nwr["amenity"~"^(restaurant|cafe|fast_food|ice_cream)$"]["name"](16.45,80.57,16.57,80.72););out center tags;' \
+curl -s --data-urlencode 'data=[out:json][timeout:90];(nwr["amenity"~"^(restaurant|cafe|fast_food|ice_cream|food_court|bar|pub|biergarten)$"]["name"](16.44,80.55,16.60,80.76);nwr["shop"~"^(bakery|confectionery|pastry|sweets)$"]["name"](16.44,80.55,16.60,80.76););out center tags;' \
   https://overpass-api.de/api/interpreter -o vja.json
 go run ./cmd/osmimport vja.json > seed/vijayawada.json
 ```
 
-The importer drops generic or duplicate names, juice and meat stalls, and places across the river in Tadepalli. It assigns each place a cuisine and its nearest neighbourhood.
+The importer drops generic names, duplicate pins of the same place, juice, milk and meat stalls, and anything south of the Krishna (Tadepalli, Mangalagiri). It assigns each place a cuisine and its nearest neighbourhood. Then bump `currentSeedVersion` in `seed.go`.
 
 ## The ranking algorithm
 
@@ -128,7 +132,7 @@ The score logic is in [`store.go`](store.go) (`positionScore`, `placeInRanking`)
 ├── api.go           # HTTP routes + handlers + view models
 ├── store.go         # data model, JSON persistence, ranking logic
 ├── seed.go          # loads the dataset, demo people, collections
-├── seed/vijayawada.json   # 275 real places from OpenStreetMap (ODbL)
+├── seed/vijayawada.json   # 437 real places from OpenStreetMap (ODbL)
 ├── cmd/osmimport/   # turns an Overpass export into the seed file
 ├── store_test.go    # ranking + persistence tests
 ├── web/
@@ -148,6 +152,7 @@ All endpoints return JSON. The MVP acts as a single demo user.
 | `GET` | `/api/me` | Current user |
 | `GET` | `/api/home` | Trending, friends' picks, cuisine tiles, curated collections |
 | `GET` | `/api/restaurants?q=&cuisine=&area=&sort=` | Search and filter (`sort`: blank for most saved, `score`, `name`) |
+| `POST` | `/api/restaurants` | Add a missing place `{name, cuisine, area, address}` (409 if it's already listed) |
 | `GET` | `/api/restaurants/{id}` | Detail, reviews, similar places, your collections |
 | `POST` / `DELETE` | `/api/restaurants/{id}/save` | Save or unsave |
 | `GET` | `/api/wishlist` | Saved restaurants |

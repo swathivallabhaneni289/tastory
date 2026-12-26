@@ -38,7 +38,10 @@
 
 ### Data & Theme (added 2026-12-26)
 - [x] **DATA-02**: Real Vijayawada listings from OpenStreetMap with ODbL attribution; no invented ratings for real businesses
-- [x] **UI-02**: Light, warm visual theme
+- [x] **UI-02**: Light visual theme
+- [x] **DATA-03**: Fuller coverage (all branches, bakeries, sweet shops, bars) with stable IDs and history-preserving refresh
+- [x] **ADD-01**: Members can add missing places
+- [x] **UI-03**: Black-and-white palette; no overlapping text
 
 ### Persistence
 - [x] **DATA-01**: All user actions persist across server restarts
@@ -63,6 +66,7 @@
 | DIARY-01, DIARY-02, RANK-01, COLL-01, SOC-01, SOC-02, PROF-01 | Phase 2 | Complete |
 | (docs + release) | Phase 3 | Complete |
 | DATA-02, UI-02 | Phase 4 | Complete |
+| DATA-03, ADD-01, UI-03 | Phase 5 | Complete |
 
 ---
 *Last updated: 2026-12-26*

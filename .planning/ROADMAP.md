@@ -10,6 +10,7 @@ Three coarse phases take Tastory from empty folder to a public, documented MVP w
 - [x] **Phase 2: Diary, Rankings & Social** - Visit logging, pairwise rankings, collections, friends feed, profile
 - [x] **Phase 3: Docs & Release** - PRD, README, verification, GitHub repo
 - [x] **Phase 4: Real Data & Light Theme** - Real Vijayawada listings from OpenStreetMap, honest scoring, light visual theme
+- [x] **Phase 5: Coverage & Add-a-Place** - All branches + bakeries/bars, member-added places, history-preserving data refresh, black theme, overlap fixes
 
 ## Phase Details
 
@@ -65,6 +66,20 @@ Plans:
 Plans:
 - [x] 04-01: OSM importer, seed loader, community scores, light theme, docs
 
+### Phase 5: Coverage & Add-a-Place
+**Goal**: Close gaps in restaurant coverage and polish the visual theme
+**Depends on**: Phase 4
+**Requirements**: DATA-03, ADD-01, UI-03
+**Success Criteria** (what must be TRUE):
+  1. Chain branches, bakeries, sweet shops and bars are listed (437 places)
+  2. A member can add a missing place and log a visit to it immediately
+  3. Refreshing the dataset keeps the user's visits, rankings, saves and collections
+  4. Black-and-white theme; no text overlaps images or other text
+**Plans**: 1 plan
+
+Plans:
+- [x] 05-01: Wider import, stable IDs, migration, add-place flow, theme and overlap fixes
+
 ## Progress
 
 | Phase | Plans Complete | Status | Completed |
@@ -73,3 +88,4 @@ Plans:
 | 2. Diary, Rankings & Social | 1/1 | Complete | 2026-12-26 |
 | 3. Docs & Release | 1/1 | Complete | 2026-12-26 |
 | 4. Real Data & Light Theme | 1/1 | Complete | 2026-12-26 |
+| 5. Coverage & Add-a-Place | 1/1 | Complete | 2026-12-26 |

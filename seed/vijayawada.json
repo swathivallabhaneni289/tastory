@@ -2,7 +2,7 @@
   "license": "Data © OpenStreetMap contributors, ODbL 1.0 (https://opendatacommons.org/licenses/odbl/)",
   "restaurants": [
     {
-      "id": "r1",
+      "id": "osm-n12439001148",
       "name": "7 Spices",
       "cuisine": "Indian",
       "kind": "restaurant",
@@ -18,7 +18,7 @@
       "osm": "https://www.openstreetmap.org/node/12439001148"
     },
     {
-      "id": "r2",
+      "id": "osm-n12690406110",
       "name": "AAlankar",
       "cuisine": "Cafes",
       "kind": "cafe",
@@ -34,7 +34,7 @@
       "osm": "https://www.openstreetmap.org/node/12690406110"
     },
     {
-      "id": "r3",
+      "id": "osm-n12852590172",
       "name": "AL-Rahim Family Restaurant",
       "cuisine": "Indian",
       "kind": "restaurant",
@@ -50,7 +50,7 @@
       "osm": "https://www.openstreetmap.org/node/12852590172"
     },
     {
-      "id": "r4",
+      "id": "osm-n13207677270",
       "name": "Aaruchulu",
       "cuisine": "Indian",
       "kind": "restaurant",
@@ -68,7 +68,7 @@
       "osm": "https://www.openstreetmap.org/node/13207677270"
     },
     {
-      "id": "r5",
+      "id": "osm-n12993665545",
       "name": "Abdul Aziz,Tiffany And Fast Food Center",
       "cuisine": "Street Food",
       "kind": "fast_food",
@@ -85,7 +85,7 @@
       "osm": "https://www.openstreetmap.org/node/12993665545"
     },
     {
-      "id": "r6",
+      "id": "osm-n12993626332",
       "name": "Abdul Rafi Shop",
       "cuisine": "Street Food",
       "kind": "fast_food",
@@ -102,7 +102,7 @@
       "osm": "https://www.openstreetmap.org/node/12993626332"
     },
     {
-      "id": "r7",
+      "id": "osm-n12422552993",
       "name": "Abhiram Tiffins",
       "cuisine": "Indian",
       "kind": "fast_food",
@@ -120,7 +120,7 @@
       "osm": "https://www.openstreetmap.org/node/12422552993"
     },
     {
-      "id": "r8",
+      "id": "osm-n12995568708",
       "name": "Adhinarayana",
       "cuisine": "Indian",
       "kind": "restaurant",
@@ -137,7 +137,7 @@
       "osm": "https://www.openstreetmap.org/node/12995568708"
     },
     {
-      "id": "r9",
+      "id": "osm-n12989798115",
       "name": "Aditi Cafe",
       "cuisine": "Cafes",
       "kind": "cafe",
@@ -153,23 +153,89 @@
       "osm": "https://www.openstreetmap.org/node/12989798115"
     },
     {
-      "id": "r10",
+      "id": "osm-n12993650967",
+      "name": "Afrin Coffee Shop",
+      "cuisine": "Cafes",
+      "kind": "cafe",
+      "area": "Poranki",
+      "city": "Vijayawada",
+      "lat": 16.47722,
+      "lng": 80.70906,
+      "image": "https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=1200&q=80",
+      "tags": [],
+      "description": "A café in Poranki, Vijayawada.",
+      "hours": "",
+      "address": "",
+      "osm": "https://www.openstreetmap.org/node/12993650967"
+    },
+    {
+      "id": "osm-n12864021014",
+      "name": "Aha Cake House",
+      "cuisine": "Desserts",
+      "kind": "pastry",
+      "area": "Benz Circle",
+      "city": "Vijayawada",
+      "lat": 16.49945,
+      "lng": 80.65644,
+      "image": "https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=1200&q=80",
+      "tags": [
+        "Bakery"
+      ],
+      "description": "A pastry shop in Benz Circle, Vijayawada.",
+      "hours": "",
+      "address": "",
+      "osm": "https://www.openstreetmap.org/node/12864021014"
+    },
+    {
+      "id": "osm-n12193050917",
       "name": "Ahaa Biryani",
       "cuisine": "Biryani",
       "kind": "restaurant",
-      "area": "Bhavanipuram",
+      "area": "Vidyadharapuram",
       "city": "Vijayawada",
       "lat": 16.53282,
       "lng": 80.60622,
       "image": "https://images.unsplash.com/photo-1631515243349-e0cb75fb8d3a?auto=format&fit=crop&w=1200&q=80",
       "tags": [],
-      "description": "A biryani restaurant in Bhavanipuram, Vijayawada.",
+      "description": "A biryani restaurant in Vidyadharapuram, Vijayawada.",
       "hours": "",
       "address": "",
       "osm": "https://www.openstreetmap.org/node/12193050917"
     },
     {
-      "id": "r11",
+      "id": "osm-n12991923070",
+      "name": "Al Hameed Fast Food Centre",
+      "cuisine": "Street Food",
+      "kind": "fast_food",
+      "area": "Poranki",
+      "city": "Vijayawada",
+      "lat": 16.47593,
+      "lng": 80.70777,
+      "image": "https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=1200&q=80",
+      "tags": [],
+      "description": "A street food quick-service spot in Poranki, Vijayawada.",
+      "hours": "Mo-Sa 11:00-16:00",
+      "address": "",
+      "osm": "https://www.openstreetmap.org/node/12991923070"
+    },
+    {
+      "id": "osm-n12991923069",
+      "name": "Al-ameer Biryani Centre",
+      "cuisine": "Biryani",
+      "kind": "restaurant",
+      "area": "Poranki",
+      "city": "Vijayawada",
+      "lat": 16.47573,
+      "lng": 80.7084,
+      "image": "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=1200&q=80",
+      "tags": [],
+      "description": "A biryani restaurant in Poranki, Vijayawada.",
+      "hours": "Mo-Sa 11:00-22:00",
+      "address": "",
+      "osm": "https://www.openstreetmap.org/node/12991923069"
+    },
+    {
+      "id": "osm-n12189182982",
       "name": "Alankar Restaurant",
       "cuisine": "Indian",
       "kind": "restaurant",
@@ -185,7 +251,42 @@
       "osm": "https://www.openstreetmap.org/node/12189182982"
     },
     {
-      "id": "r12",
+      "id": "osm-n6202778199",
+      "name": "Alankar Resturant & Bar",
+      "cuisine": "Bars",
+      "kind": "bar",
+      "area": "Benz Circle",
+      "city": "Vijayawada",
+      "lat": 16.49687,
+      "lng": 80.65351,
+      "image": "https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=1200&q=80",
+      "tags": [],
+      "description": "A bar in Benz Circle, Vijayawada.",
+      "hours": "",
+      "address": "",
+      "phone": "2472444",
+      "osm": "https://www.openstreetmap.org/node/6202778199"
+    },
+    {
+      "id": "osm-n12189182981",
+      "name": "Alankar Sweets & Bakery",
+      "cuisine": "Desserts",
+      "kind": "confectionery",
+      "area": "Benz Circle",
+      "city": "Vijayawada",
+      "lat": 16.50163,
+      "lng": 80.65434,
+      "image": "https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=1200&q=80",
+      "tags": [
+        "Sweet shop"
+      ],
+      "description": "A sweet shop in Benz Circle, Vijayawada.",
+      "hours": "",
+      "address": "",
+      "osm": "https://www.openstreetmap.org/node/12189182981"
+    },
+    {
+      "id": "osm-n12607673808",
       "name": "Alfa Arabian Food",
       "cuisine": "Indian",
       "kind": "restaurant",
@@ -201,7 +302,7 @@
       "osm": "https://www.openstreetmap.org/node/12607673808"
     },
     {
-      "id": "r13",
+      "id": "osm-n11697416883",
       "name": "Alfa Irani Cafe",
       "cuisine": "Cafes",
       "kind": "cafe",
@@ -217,7 +318,7 @@
       "osm": "https://www.openstreetmap.org/node/11697416883"
     },
     {
-      "id": "r14",
+      "id": "osm-n12042137805",
       "name": "Alfa Irani Chain House",
       "cuisine": "Cafes",
       "kind": "cafe",
@@ -233,7 +334,7 @@
       "osm": "https://www.openstreetmap.org/node/12042137805"
     },
     {
-      "id": "r15",
+      "id": "osm-n12596397177",
       "name": "Amaravathi Food &Beverage Zone",
       "cuisine": "Indian",
       "kind": "restaurant",
@@ -249,7 +350,41 @@
       "osm": "https://www.openstreetmap.org/node/12596397177"
     },
     {
-      "id": "r16",
+      "id": "osm-n12993605677",
+      "name": "Amma Tiffin Center",
+      "cuisine": "Indian",
+      "kind": "fast_food",
+      "area": "Prasadampadu",
+      "city": "Vijayawada",
+      "lat": 16.50939,
+      "lng": 80.72069,
+      "image": "https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=1200&q=80",
+      "tags": [
+        "Tiffin & breakfast"
+      ],
+      "description": "An Indian quick-service spot in Prasadampadu, Vijayawada.",
+      "hours": "",
+      "address": "",
+      "osm": "https://www.openstreetmap.org/node/12993605677"
+    },
+    {
+      "id": "osm-n12993947508",
+      "name": "Amrutha Hotel",
+      "cuisine": "Street Food",
+      "kind": "fast_food",
+      "area": "Enikepadu",
+      "city": "Vijayawada",
+      "lat": 16.5095,
+      "lng": 80.72366,
+      "image": "https://images.unsplash.com/photo-1606491956689-2ea866880c84?auto=format&fit=crop&w=1200&q=80",
+      "tags": [],
+      "description": "A street food quick-service spot in Enikepadu, Vijayawada.",
+      "hours": "",
+      "address": "",
+      "osm": "https://www.openstreetmap.org/node/12993947508"
+    },
+    {
+      "id": "osm-n11998980363",
       "name": "Amrutha Kitchen",
       "cuisine": "Indian",
       "kind": "restaurant",
@@ -265,7 +400,7 @@
       "osm": "https://www.openstreetmap.org/node/11998980363"
     },
     {
-      "id": "r17",
+      "id": "osm-n6202793486",
       "name": "Amul Ice Creams",
       "cuisine": "Desserts",
       "kind": "ice_cream",
@@ -275,13 +410,13 @@
       "lng": 80.66049,
       "image": "https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?auto=format&fit=crop&w=1200&q=80",
       "tags": [],
-      "description": "A dessert ice cream parlour in Patamata, Vijayawada.",
+      "description": "An ice cream parlour in Patamata, Vijayawada.",
       "hours": "",
       "address": "",
       "osm": "https://www.openstreetmap.org/node/6202793486"
     },
     {
-      "id": "r18",
+      "id": "osm-n12993638784",
       "name": "Andhra Bojanam",
       "cuisine": "Indian",
       "kind": "restaurant",
@@ -299,7 +434,7 @@
       "osm": "https://www.openstreetmap.org/node/12993638784"
     },
     {
-      "id": "r19",
+      "id": "osm-n12597664512",
       "name": "Andhra Restaurant",
       "cuisine": "Indian",
       "kind": "restaurant",
@@ -317,7 +452,7 @@
       "osm": "https://www.openstreetmap.org/node/12597664512"
     },
     {
-      "id": "r20",
+      "id": "osm-n11581118988",
       "name": "Andhra Spice Restaurant",
       "cuisine": "Indian",
       "kind": "restaurant",
@@ -335,7 +470,7 @@
       "osm": "https://www.openstreetmap.org/node/11581118988"
     },
     {
-      "id": "r21",
+      "id": "osm-n11998980360",
       "name": "Andhra Tea House",
       "cuisine": "Cafes",
       "kind": "cafe",
@@ -351,7 +486,7 @@
       "osm": "https://www.openstreetmap.org/node/11998980360"
     },
     {
-      "id": "r22",
+      "id": "osm-n12852595570",
       "name": "Anjali Tiffin Centre",
       "cuisine": "Indian",
       "kind": "restaurant",
@@ -369,7 +504,7 @@
       "osm": "https://www.openstreetmap.org/node/12852595570"
     },
     {
-      "id": "r23",
+      "id": "osm-n12992420469",
       "name": "Anjaneya Food Plaza",
       "cuisine": "Street Food",
       "kind": "fast_food",
@@ -385,7 +520,7 @@
       "osm": "https://www.openstreetmap.org/node/12992420469"
     },
     {
-      "id": "r24",
+      "id": "osm-n12854808355",
       "name": "Annapurna",
       "cuisine": "Indian",
       "kind": "restaurant",
@@ -401,7 +536,25 @@
       "osm": "https://www.openstreetmap.org/node/12854808355"
     },
     {
-      "id": "r25",
+      "id": "osm-n12852896339",
+      "name": "Anubhava Home Foods",
+      "cuisine": "Desserts",
+      "kind": "confectionery",
+      "area": "MG Road",
+      "city": "Vijayawada",
+      "lat": 16.5099,
+      "lng": 80.63892,
+      "image": "https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=1200&q=80",
+      "tags": [
+        "Sweet shop"
+      ],
+      "description": "A sweet shop in MG Road, Vijayawada.",
+      "hours": "",
+      "address": "",
+      "osm": "https://www.openstreetmap.org/node/12852896339"
+    },
+    {
+      "id": "osm-n12846608865",
       "name": "Apsara Badam Milk",
       "cuisine": "Desserts",
       "kind": "fast_food",
@@ -417,7 +570,7 @@
       "osm": "https://www.openstreetmap.org/node/12846608865"
     },
     {
-      "id": "r26",
+      "id": "osm-n11583144722",
       "name": "Arabian Mandi",
       "cuisine": "Biryani",
       "kind": "restaurant",
@@ -435,7 +588,25 @@
       "osm": "https://www.openstreetmap.org/node/11583144722"
     },
     {
-      "id": "r27",
+      "id": "osm-n12189822958",
+      "name": "Arabian Mandi",
+      "cuisine": "Biryani",
+      "kind": "restaurant",
+      "area": "Labbipet",
+      "city": "Vijayawada",
+      "lat": 16.50187,
+      "lng": 80.64878,
+      "image": "https://images.unsplash.com/photo-1631515243349-e0cb75fb8d3a?auto=format&fit=crop&w=1200&q=80",
+      "tags": [
+        "Arabian mandi"
+      ],
+      "description": "A biryani restaurant in Labbipet, Vijayawada.",
+      "hours": "",
+      "address": "",
+      "osm": "https://www.openstreetmap.org/node/12189822958"
+    },
+    {
+      "id": "osm-n12871689290",
       "name": "Aromas",
       "cuisine": "Indian",
       "kind": "restaurant",
@@ -451,7 +622,23 @@
       "osm": "https://www.openstreetmap.org/node/12871689290"
     },
     {
-      "id": "r28",
+      "id": "osm-n6207645486",
+      "name": "Aruna Bar & Resturant",
+      "cuisine": "Bars",
+      "kind": "bar",
+      "area": "Bhavanipuram",
+      "city": "Vijayawada",
+      "lat": 16.52609,
+      "lng": 80.5936,
+      "image": "https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=1200&q=80",
+      "tags": [],
+      "description": "A bar in Bhavanipuram, Vijayawada.",
+      "hours": "",
+      "address": "",
+      "osm": "https://www.openstreetmap.org/node/6207645486"
+    },
+    {
+      "id": "osm-w407529538",
       "name": "Attarillu Restaurent",
       "cuisine": "Indian",
       "kind": "restaurant",
@@ -470,7 +657,7 @@
       "osm": "https://www.openstreetmap.org/way/407529538"
     },
     {
-      "id": "r29",
+      "id": "osm-n12995764529",
       "name": "Avant Cafe",
       "cuisine": "Cafes",
       "kind": "cafe",
@@ -486,7 +673,23 @@
       "osm": "https://www.openstreetmap.org/node/12995764529"
     },
     {
-      "id": "r30",
+      "id": "osm-n12995780417",
+      "name": "Avant Cafe",
+      "cuisine": "Cafes",
+      "kind": "cafe",
+      "area": "Ajit Singh Nagar",
+      "city": "Vijayawada",
+      "lat": 16.53617,
+      "lng": 80.63893,
+      "image": "https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=1200&q=80",
+      "tags": [],
+      "description": "A café in Ajit Singh Nagar, Vijayawada.",
+      "hours": "",
+      "address": "",
+      "osm": "https://www.openstreetmap.org/node/12995780417"
+    },
+    {
+      "id": "osm-n4446694613",
       "name": "Babai Hotel",
       "cuisine": "Indian",
       "kind": "restaurant",
@@ -504,7 +707,7 @@
       "osm": "https://www.openstreetmap.org/node/4446694613"
     },
     {
-      "id": "r31",
+      "id": "osm-n12993631750",
       "name": "Babai Mess",
       "cuisine": "Indian",
       "kind": "fast_food",
@@ -522,7 +725,111 @@
       "osm": "https://www.openstreetmap.org/node/12993631750"
     },
     {
-      "id": "r32",
+      "id": "osm-n12422552977",
+      "name": "Bacardi",
+      "cuisine": "Bars",
+      "kind": "bar",
+      "area": "MG Road",
+      "city": "Vijayawada",
+      "lat": 16.50858,
+      "lng": 80.64099,
+      "image": "https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=1200&q=80",
+      "tags": [],
+      "description": "A bar in MG Road, Vijayawada.",
+      "hours": "",
+      "address": "",
+      "osm": "https://www.openstreetmap.org/node/12422552977"
+    },
+    {
+      "id": "osm-n12862623578",
+      "name": "Bakery",
+      "cuisine": "Desserts",
+      "kind": "bakery",
+      "area": "Ajit Singh Nagar",
+      "city": "Vijayawada",
+      "lat": 16.53148,
+      "lng": 80.64746,
+      "image": "https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=1200&q=80",
+      "tags": [
+        "Bakery"
+      ],
+      "description": "A bakery in Ajit Singh Nagar, Vijayawada.",
+      "hours": "",
+      "address": "",
+      "osm": "https://www.openstreetmap.org/node/12862623578"
+    },
+    {
+      "id": "osm-n12994303164",
+      "name": "Bakery",
+      "cuisine": "Desserts",
+      "kind": "bakery",
+      "area": "Gunadala",
+      "city": "Vijayawada",
+      "lat": 16.5192,
+      "lng": 80.65223,
+      "image": "https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=1200&q=80",
+      "tags": [
+        "Bakery"
+      ],
+      "description": "A bakery in Gunadala, Vijayawada.",
+      "hours": "",
+      "address": "",
+      "osm": "https://www.openstreetmap.org/node/12994303164"
+    },
+    {
+      "id": "osm-n12728595554",
+      "name": "Bakery",
+      "cuisine": "Desserts",
+      "kind": "bakery",
+      "area": "Prasadampadu",
+      "city": "Vijayawada",
+      "lat": 16.49869,
+      "lng": 80.71616,
+      "image": "https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=1200&q=80",
+      "tags": [
+        "Bakery"
+      ],
+      "description": "A bakery in Prasadampadu, Vijayawada.",
+      "hours": "Mo-Su 09:00-21:00",
+      "address": "near narayana puram colony poranki road",
+      "osm": "https://www.openstreetmap.org/node/12728595554"
+    },
+    {
+      "id": "osm-n12993737054",
+      "name": "Bakery and Sweets",
+      "cuisine": "Desserts",
+      "kind": "bakery",
+      "area": "Ramavarappadu",
+      "city": "Vijayawada",
+      "lat": 16.52451,
+      "lng": 80.68426,
+      "image": "https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?auto=format&fit=crop&w=1200&q=80",
+      "tags": [
+        "Bakery"
+      ],
+      "description": "A bakery in Ramavarappadu, Vijayawada.",
+      "hours": "",
+      "address": "",
+      "osm": "https://www.openstreetmap.org/node/12993737054"
+    },
+    {
+      "id": "osm-n12991116630",
+      "name": "Balaji Hotel",
+      "cuisine": "Indian",
+      "kind": "restaurant",
+      "area": "Poranki",
+      "city": "Vijayawada",
+      "lat": 16.4756,
+      "lng": 80.70774,
+      "image": "https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=1200&q=80",
+      "tags": [],
+      "description": "An Indian restaurant in Poranki, Vijayawada.",
+      "hours": "",
+      "address": "",
+      "osm": "https://www.openstreetmap.org/node/12991116630"
+    },
+    {
+      "id": "osm-n12852793891",
       "name": "Balaji Tea Point",
       "cuisine": "Cafes",
       "kind": "cafe",
@@ -538,7 +845,7 @@
       "osm": "https://www.openstreetmap.org/node/12852793891"
     },
     {
-      "id": "r33",
+      "id": "osm-n12992116786",
       "name": "Balaji fast foods",
       "cuisine": "Street Food",
       "kind": "fast_food",
@@ -554,7 +861,77 @@
       "osm": "https://www.openstreetmap.org/node/12992116786"
     },
     {
-      "id": "r34",
+      "id": "osm-n12992918413",
+      "name": "Bandar Sweet Shop",
+      "cuisine": "Desserts",
+      "kind": "bakery",
+      "area": "Suryaraopet",
+      "city": "Vijayawada",
+      "lat": 16.51306,
+      "lng": 80.63896,
+      "image": "https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=1200&q=80",
+      "tags": [
+        "Bakery"
+      ],
+      "description": "A bakery in Suryaraopet, Vijayawada.",
+      "hours": "",
+      "address": "",
+      "osm": "https://www.openstreetmap.org/node/12992918413"
+    },
+    {
+      "id": "osm-n12993583807",
+      "name": "Bangalore Iyangar Bakery",
+      "cuisine": "Desserts",
+      "kind": "bakery",
+      "area": "Prasadampadu",
+      "city": "Vijayawada",
+      "lat": 16.50953,
+      "lng": 80.72046,
+      "image": "https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?auto=format&fit=crop&w=1200&q=80",
+      "tags": [
+        "Bakery"
+      ],
+      "description": "A bakery in Prasadampadu, Vijayawada.",
+      "hours": "",
+      "address": "",
+      "osm": "https://www.openstreetmap.org/node/12993583807"
+    },
+    {
+      "id": "osm-n12860106785",
+      "name": "Banglore bakery",
+      "cuisine": "Desserts",
+      "kind": "bakery",
+      "area": "Ajit Singh Nagar",
+      "city": "Vijayawada",
+      "lat": 16.53014,
+      "lng": 80.63763,
+      "image": "https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=1200&q=80",
+      "tags": [
+        "Bakery"
+      ],
+      "description": "A bakery in Ajit Singh Nagar, Vijayawada.",
+      "hours": "",
+      "address": "",
+      "osm": "https://www.openstreetmap.org/node/12860106785"
+    },
+    {
+      "id": "osm-n11697633201",
+      "name": "Bar",
+      "cuisine": "Bars",
+      "kind": "bar",
+      "area": "Ajit Singh Nagar",
+      "city": "Vijayawada",
+      "lat": 16.53015,
+      "lng": 80.63822,
+      "image": "https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=1200&q=80",
+      "tags": [],
+      "description": "A bar in Ajit Singh Nagar, Vijayawada.",
+      "hours": "",
+      "address": "",
+      "osm": "https://www.openstreetmap.org/node/11697633201"
+    },
+    {
+      "id": "osm-n12871712115",
       "name": "Barbeque Nation",
       "cuisine": "Indian",
       "kind": "restaurant",
@@ -572,7 +949,7 @@
       "osm": "https://www.openstreetmap.org/node/12871712115"
     },
     {
-      "id": "r35",
+      "id": "osm-n12871010136",
       "name": "Barbeque Pride",
       "cuisine": "Indian",
       "kind": "restaurant",
@@ -590,7 +967,23 @@
       "osm": "https://www.openstreetmap.org/node/12871010136"
     },
     {
-      "id": "r36",
+      "id": "osm-n11586125575",
+      "name": "Bars and Wines",
+      "cuisine": "Bars",
+      "kind": "bar",
+      "area": "Auto Nagar",
+      "city": "Vijayawada",
+      "lat": 16.4876,
+      "lng": 80.68266,
+      "image": "https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=1200&q=80",
+      "tags": [],
+      "description": "A bar in Auto Nagar, Vijayawada.",
+      "hours": "",
+      "address": "",
+      "osm": "https://www.openstreetmap.org/node/11586125575"
+    },
+    {
+      "id": "osm-n12994400618",
       "name": "Basha Pani Puri",
       "cuisine": "Street Food",
       "kind": "fast_food",
@@ -606,7 +999,25 @@
       "osm": "https://www.openstreetmap.org/node/12994400618"
     },
     {
-      "id": "r37",
+      "id": "osm-n11696860670",
+      "name": "Basha Tiffen Centre",
+      "cuisine": "Indian",
+      "kind": "food_court",
+      "area": "Prasadampadu",
+      "city": "Vijayawada",
+      "lat": 16.51312,
+      "lng": 80.70717,
+      "image": "https://images.unsplash.com/photo-1596797038530-2c107229654b?auto=format&fit=crop&w=1200&q=80",
+      "tags": [
+        "Tiffin & breakfast"
+      ],
+      "description": "An Indian food court in Prasadampadu, Vijayawada.",
+      "hours": "",
+      "address": "",
+      "osm": "https://www.openstreetmap.org/node/11696860670"
+    },
+    {
+      "id": "osm-n11618920791",
       "name": "Baskin-Robbins",
       "cuisine": "Desserts",
       "kind": "ice_cream",
@@ -616,13 +1027,29 @@
       "lng": 80.64809,
       "image": "https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?auto=format&fit=crop&w=1200&q=80",
       "tags": [],
-      "description": "A dessert ice cream parlour in Labbipet, Vijayawada.",
+      "description": "An ice cream parlour in Labbipet, Vijayawada.",
       "hours": "",
       "address": "",
       "osm": "https://www.openstreetmap.org/node/11618920791"
     },
     {
-      "id": "r38",
+      "id": "osm-n12873742224",
+      "name": "Baskin-Robbins",
+      "cuisine": "Desserts",
+      "kind": "ice_cream",
+      "area": "Labbipet",
+      "city": "Vijayawada",
+      "lat": 16.50197,
+      "lng": 80.64952,
+      "image": "https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?auto=format&fit=crop&w=1200&q=80",
+      "tags": [],
+      "description": "An ice cream parlour in Labbipet, Vijayawada.",
+      "hours": "",
+      "address": "",
+      "osm": "https://www.openstreetmap.org/node/12873742224"
+    },
+    {
+      "id": "osm-w343199665",
       "name": "Bawarchi",
       "cuisine": "Biryani",
       "kind": "restaurant",
@@ -638,7 +1065,7 @@
       "osm": "https://www.openstreetmap.org/way/343199665"
     },
     {
-      "id": "r39",
+      "id": "osm-n11573979325",
       "name": "Bejawada Bhawan",
       "cuisine": "Indian",
       "kind": "restaurant",
@@ -656,7 +1083,7 @@
       "osm": "https://www.openstreetmap.org/node/11573979325"
     },
     {
-      "id": "r40",
+      "id": "osm-n12993639244",
       "name": "Belal Khichdi Point",
       "cuisine": "Street Food",
       "kind": "fast_food",
@@ -673,7 +1100,25 @@
       "osm": "https://www.openstreetmap.org/node/12993639244"
     },
     {
-      "id": "r41",
+      "id": "osm-n12991082338",
+      "name": "Bengaluru Ayangar Bakery Shop",
+      "cuisine": "Desserts",
+      "kind": "bakery",
+      "area": "Prasadampadu",
+      "city": "Vijayawada",
+      "lat": 16.5095,
+      "lng": 80.72047,
+      "image": "https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=1200&q=80",
+      "tags": [
+        "Bakery"
+      ],
+      "description": "A bakery in Prasadampadu, Vijayawada.",
+      "hours": "",
+      "address": "",
+      "osm": "https://www.openstreetmap.org/node/12991082338"
+    },
+    {
+      "id": "osm-n12189104970",
       "name": "Bengaluru Bhavan",
       "cuisine": "Indian",
       "kind": "cafe",
@@ -691,7 +1136,43 @@
       "osm": "https://www.openstreetmap.org/node/12189104970"
     },
     {
-      "id": "r42",
+      "id": "osm-n12991026341",
+      "name": "Benguluru",
+      "cuisine": "Desserts",
+      "kind": "bakery",
+      "area": "Poranki",
+      "city": "Vijayawada",
+      "lat": 16.47615,
+      "lng": 80.70737,
+      "image": "https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?auto=format&fit=crop&w=1200&q=80",
+      "tags": [
+        "Bakery"
+      ],
+      "description": "A bakery in Poranki, Vijayawada.",
+      "hours": "",
+      "address": "",
+      "osm": "https://www.openstreetmap.org/node/12991026341"
+    },
+    {
+      "id": "osm-n12993653617",
+      "name": "Benguluru Bakery",
+      "cuisine": "Desserts",
+      "kind": "bakery",
+      "area": "Poranki",
+      "city": "Vijayawada",
+      "lat": 16.47744,
+      "lng": 80.7091,
+      "image": "https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=1200&q=80",
+      "tags": [
+        "Bakery"
+      ],
+      "description": "A bakery in Poranki, Vijayawada.",
+      "hours": "",
+      "address": "",
+      "osm": "https://www.openstreetmap.org/node/12993653617"
+    },
+    {
+      "id": "osm-n12993612110",
       "name": "Bezawada Biryani House",
       "cuisine": "Biryani",
       "kind": "restaurant",
@@ -707,7 +1188,7 @@
       "osm": "https://www.openstreetmap.org/node/12993612110"
     },
     {
-      "id": "r43",
+      "id": "osm-n12997725903",
       "name": "Bezwada Subani Biryani Hotel",
       "cuisine": "Biryani",
       "kind": "restaurant",
@@ -723,7 +1204,26 @@
       "osm": "https://www.openstreetmap.org/node/12997725903"
     },
     {
-      "id": "r44",
+      "id": "osm-n12993617667",
+      "name": "Bhagavan Poothrekulu",
+      "cuisine": "Desserts",
+      "kind": "confectionery",
+      "area": "Poranki",
+      "city": "Vijayawada",
+      "lat": 16.47588,
+      "lng": 80.707,
+      "image": "https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?auto=format&fit=crop&w=1200&q=80",
+      "tags": [
+        "Sweet shop"
+      ],
+      "description": "A sweet shop in Poranki, Vijayawada.",
+      "hours": "",
+      "address": "",
+      "phone": "+91 98660 05030",
+      "osm": "https://www.openstreetmap.org/node/12993617667"
+    },
+    {
+      "id": "osm-n12992457505",
       "name": "Bhavani Chainese",
       "cuisine": "Chinese",
       "kind": "fast_food",
@@ -740,7 +1240,7 @@
       "osm": "https://www.openstreetmap.org/node/12992457505"
     },
     {
-      "id": "r45",
+      "id": "osm-n11696722990",
       "name": "Bhavani Chinese And Biryani",
       "cuisine": "Biryani",
       "kind": "fast_food",
@@ -756,7 +1256,7 @@
       "osm": "https://www.openstreetmap.org/node/11696722990"
     },
     {
-      "id": "r46",
+      "id": "osm-n12993633602",
       "name": "Bhavani Pulka Point",
       "cuisine": "Indian",
       "kind": "fast_food",
@@ -775,7 +1275,7 @@
       "osm": "https://www.openstreetmap.org/node/12993633602"
     },
     {
-      "id": "r47",
+      "id": "osm-n12994290398",
       "name": "Binge Cafe",
       "cuisine": "Cafes",
       "kind": "cafe",
@@ -792,7 +1292,7 @@
       "osm": "https://www.openstreetmap.org/node/12994290398"
     },
     {
-      "id": "r48",
+      "id": "osm-n12993648832",
       "name": "Biryani Point",
       "cuisine": "Biryani",
       "kind": "restaurant",
@@ -809,7 +1309,59 @@
       "osm": "https://www.openstreetmap.org/node/12993648832"
     },
     {
-      "id": "r49",
+      "id": "osm-n12993687514",
+      "name": "Biryani Point",
+      "cuisine": "Biryani",
+      "kind": "restaurant",
+      "area": "Poranki",
+      "city": "Vijayawada",
+      "lat": 16.47599,
+      "lng": 80.70954,
+      "image": "https://images.unsplash.com/photo-1589302168068-964664d93dc0?auto=format&fit=crop&w=1200&q=80",
+      "tags": [],
+      "description": "A biryani restaurant in Poranki, Vijayawada.",
+      "hours": "",
+      "address": "",
+      "osm": "https://www.openstreetmap.org/node/12993687514"
+    },
+    {
+      "id": "osm-n12994379774",
+      "name": "Blasta Bakery",
+      "cuisine": "Desserts",
+      "kind": "bakery",
+      "area": "Moghalrajpuram",
+      "city": "Vijayawada",
+      "lat": 16.50514,
+      "lng": 80.64967,
+      "image": "https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?auto=format&fit=crop&w=1200&q=80",
+      "tags": [
+        "Bakery"
+      ],
+      "description": "A bakery in Moghalrajpuram, Vijayawada.",
+      "hours": "",
+      "address": "",
+      "osm": "https://www.openstreetmap.org/node/12994379774"
+    },
+    {
+      "id": "osm-n11579479483",
+      "name": "Bread Box",
+      "cuisine": "Desserts",
+      "kind": "bakery",
+      "area": "MG Road",
+      "city": "Vijayawada",
+      "lat": 16.50379,
+      "lng": 80.63659,
+      "image": "https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?auto=format&fit=crop&w=1200&q=80",
+      "tags": [
+        "Bakery"
+      ],
+      "description": "A bakery in MG Road, Vijayawada.",
+      "hours": "",
+      "address": "",
+      "osm": "https://www.openstreetmap.org/node/11579479483"
+    },
+    {
+      "id": "osm-n12993599034",
       "name": "Break Time",
       "cuisine": "Street Food",
       "kind": "fast_food",
@@ -825,7 +1377,7 @@
       "osm": "https://www.openstreetmap.org/node/12993599034"
     },
     {
-      "id": "r50",
+      "id": "osm-n12875433907",
       "name": "Brew Buzz",
       "cuisine": "Cafes",
       "kind": "restaurant",
@@ -841,7 +1393,7 @@
       "osm": "https://www.openstreetmap.org/node/12875433907"
     },
     {
-      "id": "r51",
+      "id": "osm-n12618091285",
       "name": "Brew Street",
       "cuisine": "Cafes",
       "kind": "cafe",
@@ -857,7 +1409,7 @@
       "osm": "https://www.openstreetmap.org/node/12618091285"
     },
     {
-      "id": "r52",
+      "id": "osm-n10841388788",
       "name": "Brewbakes Cafe & Restaurant",
       "cuisine": "Cafes",
       "kind": "cafe",
@@ -874,7 +1426,7 @@
       "osm": "https://www.openstreetmap.org/node/10841388788"
     },
     {
-      "id": "r53",
+      "id": "osm-w403249056",
       "name": "Brioche The Bake House Vijayawada",
       "cuisine": "Desserts",
       "kind": "cafe",
@@ -891,7 +1443,7 @@
       "osm": "https://www.openstreetmap.org/way/403249056"
     },
     {
-      "id": "r54",
+      "id": "osm-n14333908030",
       "name": "Bruvos Cafe",
       "cuisine": "Cafes",
       "kind": "cafe",
@@ -907,7 +1459,7 @@
       "osm": "https://www.openstreetmap.org/node/14333908030"
     },
     {
-      "id": "r55",
+      "id": "osm-n12850185597",
       "name": "Budget Fried Chicken - BFC",
       "cuisine": "Fast Food",
       "kind": "restaurant",
@@ -923,7 +1475,23 @@
       "osm": "https://www.openstreetmap.org/node/12850185597"
     },
     {
-      "id": "r56",
+      "id": "osm-n12875453466",
+      "name": "Burger King",
+      "cuisine": "Fast Food",
+      "kind": "fast_food",
+      "area": "Benz Circle",
+      "city": "Vijayawada",
+      "lat": 16.5031,
+      "lng": 80.66001,
+      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=1200&q=80",
+      "tags": [],
+      "description": "A fast food quick-service spot in Benz Circle, Vijayawada.",
+      "hours": "",
+      "address": "",
+      "osm": "https://www.openstreetmap.org/node/12875453466"
+    },
+    {
+      "id": "osm-n12872868274",
       "name": "Burger King",
       "cuisine": "Fast Food",
       "kind": "fast_food",
@@ -939,7 +1507,23 @@
       "osm": "https://www.openstreetmap.org/node/12872868274"
     },
     {
-      "id": "r57",
+      "id": "osm-n12027549432",
+      "name": "C Square Banquet hall",
+      "cuisine": "Indian",
+      "kind": "restaurant",
+      "area": "Penamaluru",
+      "city": "Vijayawada",
+      "lat": 16.47051,
+      "lng": 80.72164,
+      "image": "https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=1200&q=80",
+      "tags": [],
+      "description": "An Indian restaurant in Penamaluru, Vijayawada.",
+      "hours": "",
+      "address": "",
+      "osm": "https://www.openstreetmap.org/node/12027549432"
+    },
+    {
+      "id": "osm-n11618920792",
       "name": "Cafe Coffee Day",
       "cuisine": "Cafes",
       "kind": "cafe",
@@ -955,7 +1539,91 @@
       "osm": "https://www.openstreetmap.org/node/11618920792"
     },
     {
-      "id": "r58",
+      "id": "osm-n12875631907",
+      "name": "Cafe Coffee Day",
+      "cuisine": "Cafes",
+      "kind": "cafe",
+      "area": "Patamata",
+      "city": "Vijayawada",
+      "lat": 16.50285,
+      "lng": 80.66737,
+      "image": "https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?auto=format&fit=crop&w=1200&q=80",
+      "tags": [],
+      "description": "A café in Patamata, Vijayawada.",
+      "hours": "",
+      "address": "",
+      "osm": "https://www.openstreetmap.org/node/12875631907"
+    },
+    {
+      "id": "osm-n12993681382",
+      "name": "Cafe Coffee Day",
+      "cuisine": "Cafes",
+      "kind": "cafe",
+      "area": "Prasadampadu",
+      "city": "Vijayawada",
+      "lat": 16.50862,
+      "lng": 80.7199,
+      "image": "https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?auto=format&fit=crop&w=1200&q=80",
+      "tags": [],
+      "description": "A café in Prasadampadu, Vijayawada.",
+      "hours": "",
+      "address": "",
+      "osm": "https://www.openstreetmap.org/node/12993681382"
+    },
+    {
+      "id": "osm-n12993702352",
+      "name": "Cafetaria",
+      "cuisine": "Cafes",
+      "kind": "fast_food",
+      "area": "Prasadampadu",
+      "city": "Vijayawada",
+      "lat": 16.50921,
+      "lng": 80.72099,
+      "image": "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1200&q=80",
+      "tags": [],
+      "description": "A quick-service spot in Prasadampadu, Vijayawada.",
+      "hours": "",
+      "address": "",
+      "osm": "https://www.openstreetmap.org/node/12993702352"
+    },
+    {
+      "id": "osm-n12993639376",
+      "name": "Cake Bake",
+      "cuisine": "Desserts",
+      "kind": "bakery",
+      "area": "Poranki",
+      "city": "Vijayawada",
+      "lat": 16.47671,
+      "lng": 80.70892,
+      "image": "https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=1200&q=80",
+      "tags": [
+        "Bakery"
+      ],
+      "description": "A bakery in Poranki, Vijayawada.",
+      "hours": "",
+      "address": "",
+      "osm": "https://www.openstreetmap.org/node/12993639376"
+    },
+    {
+      "id": "osm-n12993688814",
+      "name": "Cake Makers Vijayawada",
+      "cuisine": "Desserts",
+      "kind": "bakery",
+      "area": "Poranki",
+      "city": "Vijayawada",
+      "lat": 16.47622,
+      "lng": 80.70956,
+      "image": "https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?auto=format&fit=crop&w=1200&q=80",
+      "tags": [
+        "Bakery"
+      ],
+      "description": "A bakery in Poranki, Vijayawada.",
+      "hours": "",
+      "address": "",
+      "osm": "https://www.openstreetmap.org/node/12993688814"
+    },
+    {
+      "id": "osm-n11652965030",
       "name": "Casserole",
       "cuisine": "Indian",
       "kind": "restaurant",
@@ -971,7 +1639,7 @@
       "osm": "https://www.openstreetmap.org/node/11652965030"
     },
     {
-      "id": "r59",
+      "id": "osm-n11998980364",
       "name": "Chai House",
       "cuisine": "Cafes",
       "kind": "cafe",
@@ -987,7 +1655,7 @@
       "osm": "https://www.openstreetmap.org/node/11998980364"
     },
     {
-      "id": "r60",
+      "id": "osm-n12993628852",
       "name": "Charminar",
       "cuisine": "Indian",
       "kind": "restaurant",
@@ -1004,7 +1672,7 @@
       "osm": "https://www.openstreetmap.org/node/12993628852"
     },
     {
-      "id": "r61",
+      "id": "osm-n12846602895",
       "name": "Chat Bandhar",
       "cuisine": "Street Food",
       "kind": "fast_food",
@@ -1020,7 +1688,23 @@
       "osm": "https://www.openstreetmap.org/node/12846602895"
     },
     {
-      "id": "r62",
+      "id": "osm-n12422552967",
+      "name": "Cheers Restaurant & Bar",
+      "cuisine": "Bars",
+      "kind": "bar",
+      "area": "Governorpet",
+      "city": "Vijayawada",
+      "lat": 16.51143,
+      "lng": 80.61909,
+      "image": "https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=1200&q=80",
+      "tags": [],
+      "description": "A bar in Governorpet, Vijayawada.",
+      "hours": "",
+      "address": "",
+      "osm": "https://www.openstreetmap.org/node/12422552967"
+    },
+    {
+      "id": "osm-n11648586242",
       "name": "Chennai Filter Coffee",
       "cuisine": "Cafes",
       "kind": "cafe",
@@ -1036,7 +1720,57 @@
       "osm": "https://www.openstreetmap.org/node/11648586242"
     },
     {
-      "id": "r63",
+      "id": "osm-w403044985",
+      "name": "Cherry's Sweet way",
+      "cuisine": "Desserts",
+      "kind": "confectionery",
+      "area": "Gunadala",
+      "city": "Vijayawada",
+      "lat": 16.51054,
+      "lng": 80.66656,
+      "image": "https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=1200&q=80",
+      "tags": [
+        "Sweet shop"
+      ],
+      "description": "A sweet shop in Gunadala, Vijayawada.",
+      "hours": "",
+      "address": "40-6/1-10A",
+      "osm": "https://www.openstreetmap.org/way/403044985"
+    },
+    {
+      "id": "osm-n12993700618",
+      "name": "Chicken",
+      "cuisine": "Street Food",
+      "kind": "fast_food",
+      "area": "Enikepadu",
+      "city": "Vijayawada",
+      "lat": 16.50951,
+      "lng": 80.72374,
+      "image": "https://images.unsplash.com/photo-1606491956689-2ea866880c84?auto=format&fit=crop&w=1200&q=80",
+      "tags": [],
+      "description": "A street food quick-service spot in Enikepadu, Vijayawada.",
+      "hours": "",
+      "address": "",
+      "osm": "https://www.openstreetmap.org/node/12993700618"
+    },
+    {
+      "id": "osm-n12993657101",
+      "name": "Chicken Center",
+      "cuisine": "Street Food",
+      "kind": "fast_food",
+      "area": "Prasadampadu",
+      "city": "Vijayawada",
+      "lat": 16.50933,
+      "lng": 80.72202,
+      "image": "https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=1200&q=80",
+      "tags": [],
+      "description": "A street food quick-service spot in Prasadampadu, Vijayawada.",
+      "hours": "",
+      "address": "",
+      "osm": "https://www.openstreetmap.org/node/12993657101"
+    },
+    {
+      "id": "osm-n12850573161",
       "name": "Chikmagalur Caffé",
       "cuisine": "Cafes",
       "kind": "cafe",
@@ -1052,7 +1786,7 @@
       "osm": "https://www.openstreetmap.org/node/12850573161"
     },
     {
-      "id": "r64",
+      "id": "osm-n11980488208",
       "name": "Chill out ice cream and pizza",
       "cuisine": "Desserts",
       "kind": "restaurant",
@@ -1068,7 +1802,7 @@
       "osm": "https://www.openstreetmap.org/node/11980488208"
     },
     {
-      "id": "r65",
+      "id": "osm-n12873774916",
       "name": "City Central Restaurant & Bar",
       "cuisine": "Indian",
       "kind": "restaurant",
@@ -1084,7 +1818,7 @@
       "osm": "https://www.openstreetmap.org/node/12873774916"
     },
     {
-      "id": "r66",
+      "id": "osm-n12875661083",
       "name": "Coorg Premium Coffee",
       "cuisine": "Cafes",
       "kind": "cafe",
@@ -1100,7 +1834,7 @@
       "osm": "https://www.openstreetmap.org/node/12875661083"
     },
     {
-      "id": "r67",
+      "id": "osm-n11586112591",
       "name": "Cream Stone",
       "cuisine": "Desserts",
       "kind": "ice_cream",
@@ -1110,13 +1844,29 @@
       "lng": 80.63649,
       "image": "https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?auto=format&fit=crop&w=1200&q=80",
       "tags": [],
-      "description": "A dessert ice cream parlour in MG Road, Vijayawada.",
+      "description": "An ice cream parlour in MG Road, Vijayawada.",
       "hours": "",
       "address": "",
       "osm": "https://www.openstreetmap.org/node/11586112591"
     },
     {
-      "id": "r68",
+      "id": "osm-w403243428",
+      "name": "Cross Roads Restaurant",
+      "cuisine": "Indian",
+      "kind": "restaurant",
+      "area": "Gollapudi",
+      "city": "Vijayawada",
+      "lat": 16.54429,
+      "lng": 80.57918,
+      "image": "https://images.unsplash.com/photo-1630383249896-424e482df921?auto=format&fit=crop&w=1200&q=80",
+      "tags": [],
+      "description": "An Indian restaurant in Gollapudi, Vijayawada.",
+      "hours": "",
+      "address": "",
+      "osm": "https://www.openstreetmap.org/way/403243428"
+    },
+    {
+      "id": "osm-n4446656966",
       "name": "Cross Roads Restaurant",
       "cuisine": "Indian",
       "kind": "restaurant",
@@ -1133,7 +1883,57 @@
       "osm": "https://www.openstreetmap.org/node/4446656966"
     },
     {
-      "id": "r69",
+      "id": "osm-n12994377809",
+      "name": "Cross-roads Restaurant",
+      "cuisine": "Indian",
+      "kind": "restaurant",
+      "area": "MG Road",
+      "city": "Vijayawada",
+      "lat": 16.50761,
+      "lng": 80.64317,
+      "image": "https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=1200&q=80",
+      "tags": [],
+      "description": "An Indian restaurant in MG Road, Vijayawada.",
+      "hours": "",
+      "address": "",
+      "osm": "https://www.openstreetmap.org/node/12994377809"
+    },
+    {
+      "id": "osm-n11618920801",
+      "name": "Darbar",
+      "cuisine": "Desserts",
+      "kind": "bakery",
+      "area": "Kanuru",
+      "city": "Vijayawada",
+      "lat": 16.48186,
+      "lng": 80.69125,
+      "image": "https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?auto=format&fit=crop&w=1200&q=80",
+      "tags": [
+        "Bakery"
+      ],
+      "description": "A bakery in Kanuru, Vijayawada.",
+      "hours": "",
+      "address": "",
+      "osm": "https://www.openstreetmap.org/node/11618920801"
+    },
+    {
+      "id": "osm-n12422552990",
+      "name": "Darmateja Restaurant & Bar",
+      "cuisine": "Bars",
+      "kind": "bar",
+      "area": "MG Road",
+      "city": "Vijayawada",
+      "lat": 16.51554,
+      "lng": 80.64236,
+      "image": "https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=1200&q=80",
+      "tags": [],
+      "description": "A bar in MG Road, Vijayawada.",
+      "hours": "",
+      "address": "",
+      "osm": "https://www.openstreetmap.org/node/12422552990"
+    },
+    {
+      "id": "osm-w342928230",
       "name": "Dasami The Organic Restaurant",
       "cuisine": "Indian",
       "kind": "restaurant",
@@ -1149,7 +1949,7 @@
       "osm": "https://www.openstreetmap.org/way/342928230"
     },
     {
-      "id": "r70",
+      "id": "osm-n12852751079",
       "name": "Dashing Ruchulu",
       "cuisine": "Indian",
       "kind": "restaurant",
@@ -1167,7 +1967,7 @@
       "osm": "https://www.openstreetmap.org/node/12852751079"
     },
     {
-      "id": "r71",
+      "id": "osm-n12846608882",
       "name": "Degree Coffee",
       "cuisine": "Cafes",
       "kind": "cafe",
@@ -1183,7 +1983,7 @@
       "osm": "https://www.openstreetmap.org/node/12846608882"
     },
     {
-      "id": "r72",
+      "id": "osm-n12996869363",
       "name": "Delight Fast Food And Biryani",
       "cuisine": "Biryani",
       "kind": "fast_food",
@@ -1200,7 +2000,7 @@
       "osm": "https://www.openstreetmap.org/node/12996869363"
     },
     {
-      "id": "r73",
+      "id": "osm-n12995785796",
       "name": "Dilwale Falooda &Ice Cream",
       "cuisine": "Desserts",
       "kind": "fast_food",
@@ -1216,7 +2016,23 @@
       "osm": "https://www.openstreetmap.org/node/12995785796"
     },
     {
-      "id": "r74",
+      "id": "osm-n11583276207",
+      "name": "Dimple",
+      "cuisine": "Bars",
+      "kind": "bar",
+      "area": "MG Road",
+      "city": "Vijayawada",
+      "lat": 16.50307,
+      "lng": 80.63989,
+      "image": "https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=1200&q=80",
+      "tags": [],
+      "description": "A bar in MG Road, Vijayawada.",
+      "hours": "",
+      "address": "",
+      "osm": "https://www.openstreetmap.org/node/11583276207"
+    },
+    {
+      "id": "osm-n12873758118",
       "name": "Dinesh Restaurant",
       "cuisine": "Indian",
       "kind": "restaurant",
@@ -1232,7 +2048,7 @@
       "osm": "https://www.openstreetmap.org/node/12873758118"
     },
     {
-      "id": "r75",
+      "id": "osm-n12875361890",
       "name": "Dolphin's Family Restaurant",
       "cuisine": "Indian",
       "kind": "restaurant",
@@ -1248,7 +2064,61 @@
       "osm": "https://www.openstreetmap.org/node/12875361890"
     },
     {
-      "id": "r76",
+      "id": "osm-n14068867012",
+      "name": "Domino's",
+      "cuisine": "Italian",
+      "kind": "fast_food",
+      "area": "Benz Circle",
+      "city": "Vijayawada",
+      "lat": 16.49901,
+      "lng": 80.65176,
+      "image": "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=1200&q=80",
+      "tags": [
+        "Pizza"
+      ],
+      "description": "An Italian quick-service spot in Benz Circle, Vijayawada.",
+      "hours": "",
+      "address": "Bandar Road",
+      "osm": "https://www.openstreetmap.org/node/14068867012"
+    },
+    {
+      "id": "osm-n12871020509",
+      "name": "Domino's",
+      "cuisine": "Italian",
+      "kind": "fast_food",
+      "area": "Benz Circle",
+      "city": "Vijayawada",
+      "lat": 16.49891,
+      "lng": 80.6539,
+      "image": "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=1200&q=80",
+      "tags": [
+        "Pizza"
+      ],
+      "description": "An Italian quick-service spot in Benz Circle, Vijayawada.",
+      "hours": "",
+      "address": "",
+      "osm": "https://www.openstreetmap.org/node/12871020509"
+    },
+    {
+      "id": "osm-n12871496658",
+      "name": "Domino's",
+      "cuisine": "Italian",
+      "kind": "fast_food",
+      "area": "Benz Circle",
+      "city": "Vijayawada",
+      "lat": 16.49722,
+      "lng": 80.65114,
+      "image": "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=1200&q=80",
+      "tags": [
+        "Pizza"
+      ],
+      "description": "An Italian quick-service spot in Benz Circle, Vijayawada.",
+      "hours": "",
+      "address": "",
+      "osm": "https://www.openstreetmap.org/node/12871496658"
+    },
+    {
+      "id": "osm-n11652965017",
       "name": "Domino's",
       "cuisine": "Italian",
       "kind": "fast_food",
@@ -1266,7 +2136,43 @@
       "osm": "https://www.openstreetmap.org/node/11652965017"
     },
     {
-      "id": "r77",
+      "id": "osm-n11779581523",
+      "name": "Domino's",
+      "cuisine": "Italian",
+      "kind": "fast_food",
+      "area": "Kanuru",
+      "city": "Vijayawada",
+      "lat": 16.48222,
+      "lng": 80.68937,
+      "image": "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=1200&q=80",
+      "tags": [
+        "Pizza"
+      ],
+      "description": "An Italian quick-service spot in Kanuru, Vijayawada.",
+      "hours": "",
+      "address": "",
+      "osm": "https://www.openstreetmap.org/node/11779581523"
+    },
+    {
+      "id": "osm-n12422552985",
+      "name": "Domino's",
+      "cuisine": "Italian",
+      "kind": "fast_food",
+      "area": "Suryaraopet",
+      "city": "Vijayawada",
+      "lat": 16.51554,
+      "lng": 80.63845,
+      "image": "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=1200&q=80",
+      "tags": [
+        "Pizza"
+      ],
+      "description": "An Italian quick-service spot in Suryaraopet, Vijayawada.",
+      "hours": "",
+      "address": "",
+      "osm": "https://www.openstreetmap.org/node/12422552985"
+    },
+    {
+      "id": "osm-n12873389819",
       "name": "Dosa Palace",
       "cuisine": "Indian",
       "kind": "restaurant",
@@ -1284,7 +2190,7 @@
       "osm": "https://www.openstreetmap.org/node/12873389819"
     },
     {
-      "id": "r78",
+      "id": "osm-n11697633205",
       "name": "Eagles Pizza",
       "cuisine": "Italian",
       "kind": "fast_food",
@@ -1302,7 +2208,39 @@
       "osm": "https://www.openstreetmap.org/node/11697633205"
     },
     {
-      "id": "r79",
+      "id": "osm-n11584340892",
+      "name": "Eat Street Food Court",
+      "cuisine": "Indian",
+      "kind": "food_court",
+      "area": "MG Road",
+      "city": "Vijayawada",
+      "lat": 16.50523,
+      "lng": 80.63663,
+      "image": "https://images.unsplash.com/photo-1630383249896-424e482df921?auto=format&fit=crop&w=1200&q=80",
+      "tags": [],
+      "description": "An Indian food court in MG Road, Vijayawada.",
+      "hours": "",
+      "address": "",
+      "osm": "https://www.openstreetmap.org/node/11584340892"
+    },
+    {
+      "id": "osm-n12690483904",
+      "name": "Eat street",
+      "cuisine": "Indian",
+      "kind": "food_court",
+      "area": "MG Road",
+      "city": "Vijayawada",
+      "lat": 16.50439,
+      "lng": 80.6363,
+      "image": "https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=1200&q=80",
+      "tags": [],
+      "description": "An Indian food court in MG Road, Vijayawada.",
+      "hours": "",
+      "address": "",
+      "osm": "https://www.openstreetmap.org/node/12690483904"
+    },
+    {
+      "id": "osm-n11978891524",
       "name": "Falooda and Ice creams",
       "cuisine": "Desserts",
       "kind": "restaurant",
@@ -1318,7 +2256,57 @@
       "osm": "https://www.openstreetmap.org/node/11978891524"
     },
     {
-      "id": "r80",
+      "id": "osm-n12993650974",
+      "name": "Family Mandi",
+      "cuisine": "Biryani",
+      "kind": "restaurant",
+      "area": "Poranki",
+      "city": "Vijayawada",
+      "lat": 16.47808,
+      "lng": 80.7099,
+      "image": "https://images.unsplash.com/photo-1589302168068-964664d93dc0?auto=format&fit=crop&w=1200&q=80",
+      "tags": [
+        "Arabian mandi"
+      ],
+      "description": "A biryani restaurant in Poranki, Vijayawada.",
+      "hours": "",
+      "address": "",
+      "osm": "https://www.openstreetmap.org/node/12993650974"
+    },
+    {
+      "id": "osm-n12993657051",
+      "name": "Family Mode",
+      "cuisine": "Indian",
+      "kind": "restaurant",
+      "area": "Poranki",
+      "city": "Vijayawada",
+      "lat": 16.4764,
+      "lng": 80.70868,
+      "image": "https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=1200&q=80",
+      "tags": [],
+      "description": "An Indian restaurant in Poranki, Vijayawada.",
+      "hours": "",
+      "address": "",
+      "osm": "https://www.openstreetmap.org/node/12993657051"
+    },
+    {
+      "id": "osm-n12991069648",
+      "name": "Farooq bhai,Fastfood And Briyani Point",
+      "cuisine": "Biryani",
+      "kind": "fast_food",
+      "area": "Prasadampadu",
+      "city": "Vijayawada",
+      "lat": 16.50981,
+      "lng": 80.71944,
+      "image": "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=1200&q=80",
+      "tags": [],
+      "description": "A biryani quick-service spot in Prasadampadu, Vijayawada.",
+      "hours": "",
+      "address": "",
+      "osm": "https://www.openstreetmap.org/node/12991069648"
+    },
+    {
+      "id": "osm-n11583144733",
       "name": "Fiesta",
       "cuisine": "Indian",
       "kind": "restaurant",
@@ -1334,7 +2322,7 @@
       "osm": "https://www.openstreetmap.org/node/11583144733"
     },
     {
-      "id": "r81",
+      "id": "osm-w403022851",
       "name": "Flavours Sweets and Bakery",
       "cuisine": "Desserts",
       "kind": "restaurant",
@@ -1351,7 +2339,39 @@
       "osm": "https://www.openstreetmap.org/way/403022851"
     },
     {
-      "id": "r82",
+      "id": "osm-n12993617614",
+      "name": "Food On Wheel",
+      "cuisine": "Street Food",
+      "kind": "fast_food",
+      "area": "Poranki",
+      "city": "Vijayawada",
+      "lat": 16.47734,
+      "lng": 80.70846,
+      "image": "https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=1200&q=80",
+      "tags": [],
+      "description": "A street food quick-service spot in Poranki, Vijayawada.",
+      "hours": "06:00-16:00",
+      "address": "",
+      "osm": "https://www.openstreetmap.org/node/12993617614"
+    },
+    {
+      "id": "osm-n11618920790",
+      "name": "Food Plaza",
+      "cuisine": "Street Food",
+      "kind": "food_court",
+      "area": "Labbipet",
+      "city": "Vijayawada",
+      "lat": 16.50297,
+      "lng": 80.64868,
+      "image": "https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=1200&q=80",
+      "tags": [],
+      "description": "A street food food court in Labbipet, Vijayawada.",
+      "hours": "",
+      "address": "",
+      "osm": "https://www.openstreetmap.org/node/11618920790"
+    },
+    {
+      "id": "osm-n12873578964",
       "name": "Food Xpress",
       "cuisine": "Indian",
       "kind": "restaurant",
@@ -1367,7 +2387,41 @@
       "osm": "https://www.openstreetmap.org/node/12873578964"
     },
     {
-      "id": "r83",
+      "id": "osm-n12433203296",
+      "name": "Fresh Bakes",
+      "cuisine": "Desserts",
+      "kind": "bakery",
+      "area": "Patamata",
+      "city": "Vijayawada",
+      "lat": 16.49282,
+      "lng": 80.66653,
+      "image": "https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=1200&q=80",
+      "tags": [
+        "Bakery"
+      ],
+      "description": "A bakery in Patamata, Vijayawada.",
+      "hours": "",
+      "address": "",
+      "osm": "https://www.openstreetmap.org/node/12433203296"
+    },
+    {
+      "id": "osm-n12993650531",
+      "name": "Frish Chicken",
+      "cuisine": "Street Food",
+      "kind": "fast_food",
+      "area": "Poranki",
+      "city": "Vijayawada",
+      "lat": 16.47809,
+      "lng": 80.70854,
+      "image": "https://images.unsplash.com/photo-1606491956689-2ea866880c84?auto=format&fit=crop&w=1200&q=80",
+      "tags": [],
+      "description": "A street food quick-service spot in Poranki, Vijayawada.",
+      "hours": "",
+      "address": "",
+      "osm": "https://www.openstreetmap.org/node/12993650531"
+    },
+    {
+      "id": "osm-n12618091286",
       "name": "Froffles",
       "cuisine": "Desserts",
       "kind": "cafe",
@@ -1383,7 +2437,7 @@
       "osm": "https://www.openstreetmap.org/node/12618091286"
     },
     {
-      "id": "r84",
+      "id": "osm-w342928286",
       "name": "Furtune Murali Park",
       "cuisine": "Indian",
       "kind": "restaurant",
@@ -1401,7 +2455,7 @@
       "osm": "https://www.openstreetmap.org/way/342928286"
     },
     {
-      "id": "r85",
+      "id": "osm-n12846608877",
       "name": "GRILLS",
       "cuisine": "Indian",
       "kind": "restaurant",
@@ -1419,7 +2473,25 @@
       "osm": "https://www.openstreetmap.org/node/12846608877"
     },
     {
-      "id": "r86",
+      "id": "osm-n12852571824",
+      "name": "GameShark Ghee Sweets",
+      "cuisine": "Desserts",
+      "kind": "confectionery",
+      "area": "Moghalrajpuram",
+      "city": "Vijayawada",
+      "lat": 16.50678,
+      "lng": 80.64915,
+      "image": "https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?auto=format&fit=crop&w=1200&q=80",
+      "tags": [
+        "Sweet shop"
+      ],
+      "description": "A sweet shop in Moghalrajpuram, Vijayawada.",
+      "hours": "",
+      "address": "",
+      "osm": "https://www.openstreetmap.org/node/12852571824"
+    },
+    {
+      "id": "osm-n12399009151",
       "name": "Godavari Tiffins",
       "cuisine": "Indian",
       "kind": "restaurant",
@@ -1437,7 +2509,7 @@
       "osm": "https://www.openstreetmap.org/node/12399009151"
     },
     {
-      "id": "r87",
+      "id": "osm-n11583276206",
       "name": "Goos Luck Tea Centre",
       "cuisine": "Cafes",
       "kind": "cafe",
@@ -1453,7 +2525,7 @@
       "osm": "https://www.openstreetmap.org/node/11583276206"
     },
     {
-      "id": "r88",
+      "id": "osm-n12409370159",
       "name": "Green Bucket Biryani",
       "cuisine": "Biryani",
       "kind": "restaurant",
@@ -1469,7 +2541,7 @@
       "osm": "https://www.openstreetmap.org/node/12409370159"
     },
     {
-      "id": "r89",
+      "id": "osm-n12993639032",
       "name": "Halal Food",
       "cuisine": "Indian",
       "kind": "restaurant",
@@ -1486,7 +2558,40 @@
       "osm": "https://www.openstreetmap.org/node/12993639032"
     },
     {
-      "id": "r90",
+      "id": "osm-n12996843561",
+      "name": "Hang Out Resturant And Bar",
+      "cuisine": "Bars",
+      "kind": "bar",
+      "area": "Kanuru",
+      "city": "Vijayawada",
+      "lat": 16.48454,
+      "lng": 80.68612,
+      "image": "https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=1200&q=80",
+      "tags": [],
+      "description": "A bar in Kanuru, Vijayawada.",
+      "hours": "10:00-11:00",
+      "address": "",
+      "phone": "+91 96406 68593",
+      "osm": "https://www.openstreetmap.org/node/12996843561"
+    },
+    {
+      "id": "osm-n12607610890",
+      "name": "Hangover Brewery",
+      "cuisine": "Bars",
+      "kind": "pub",
+      "area": "Benz Circle",
+      "city": "Vijayawada",
+      "lat": 16.49889,
+      "lng": 80.65224,
+      "image": "https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=1200&q=80",
+      "tags": [],
+      "description": "A pub in Benz Circle, Vijayawada.",
+      "hours": "",
+      "address": "",
+      "osm": "https://www.openstreetmap.org/node/12607610890"
+    },
+    {
+      "id": "osm-n12993650558",
       "name": "Hap Daily",
       "cuisine": "Cafes",
       "kind": "cafe",
@@ -1502,7 +2607,75 @@
       "osm": "https://www.openstreetmap.org/node/12993650558"
     },
     {
-      "id": "r91",
+      "id": "osm-n12875321483",
+      "name": "Hema Bakery",
+      "cuisine": "Desserts",
+      "kind": "bakery",
+      "area": "Benz Circle",
+      "city": "Vijayawada",
+      "lat": 16.50222,
+      "lng": 80.6534,
+      "image": "https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=1200&q=80",
+      "tags": [
+        "Bakery"
+      ],
+      "description": "A bakery in Benz Circle, Vijayawada.",
+      "hours": "",
+      "address": "",
+      "osm": "https://www.openstreetmap.org/node/12875321483"
+    },
+    {
+      "id": "osm-n12993665568",
+      "name": "Hema Family Restaurant",
+      "cuisine": "Indian",
+      "kind": "restaurant",
+      "area": "Poranki",
+      "city": "Vijayawada",
+      "lat": 16.47586,
+      "lng": 80.70972,
+      "image": "https://images.unsplash.com/photo-1630383249896-424e482df921?auto=format&fit=crop&w=1200&q=80",
+      "tags": [],
+      "description": "An Indian restaurant in Poranki, Vijayawada.",
+      "hours": "",
+      "address": "",
+      "osm": "https://www.openstreetmap.org/node/12993665568"
+    },
+    {
+      "id": "osm-n12993650966",
+      "name": "Hk Fast Food",
+      "cuisine": "Street Food",
+      "kind": "fast_food",
+      "area": "Poranki",
+      "city": "Vijayawada",
+      "lat": 16.47729,
+      "lng": 80.70886,
+      "image": "https://images.unsplash.com/photo-1606491956689-2ea866880c84?auto=format&fit=crop&w=1200&q=80",
+      "tags": [],
+      "description": "A street food quick-service spot in Poranki, Vijayawada.",
+      "hours": "",
+      "address": "",
+      "osm": "https://www.openstreetmap.org/node/12993650966"
+    },
+    {
+      "id": "osm-n12993681344",
+      "name": "Home Bakers",
+      "cuisine": "Desserts",
+      "kind": "bakery",
+      "area": "Poranki",
+      "city": "Vijayawada",
+      "lat": 16.47636,
+      "lng": 80.71007,
+      "image": "https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?auto=format&fit=crop&w=1200&q=80",
+      "tags": [
+        "Bakery"
+      ],
+      "description": "A bakery in Poranki, Vijayawada.",
+      "hours": "",
+      "address": "",
+      "osm": "https://www.openstreetmap.org/node/12993681344"
+    },
+    {
+      "id": "osm-n12042137804",
       "name": "Honey Biryani",
       "cuisine": "Biryani",
       "kind": "restaurant",
@@ -1518,7 +2691,23 @@
       "osm": "https://www.openstreetmap.org/node/12042137804"
     },
     {
-      "id": "r92",
+      "id": "osm-n12993607522",
+      "name": "Hot Chips",
+      "cuisine": "Street Food",
+      "kind": "fast_food",
+      "area": "Poranki",
+      "city": "Vijayawada",
+      "lat": 16.47631,
+      "lng": 80.70708,
+      "image": "https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=1200&q=80",
+      "tags": [],
+      "description": "A street food quick-service spot in Poranki, Vijayawada.",
+      "hours": "",
+      "address": "",
+      "osm": "https://www.openstreetmap.org/node/12993607522"
+    },
+    {
+      "id": "osm-n12999358564",
       "name": "Hotel Kartikeya",
       "cuisine": "Indian",
       "kind": "restaurant",
@@ -1534,7 +2723,7 @@
       "osm": "https://www.openstreetmap.org/node/12999358564"
     },
     {
-      "id": "r93",
+      "id": "osm-n3243965525",
       "name": "Hotel Kohinoor Biryani Point",
       "cuisine": "Biryani",
       "kind": "restaurant",
@@ -1550,7 +2739,7 @@
       "osm": "https://www.openstreetmap.org/node/3243965525"
     },
     {
-      "id": "r94",
+      "id": "osm-n12991257191",
       "name": "Hotel New Milap",
       "cuisine": "Indian",
       "kind": "restaurant",
@@ -1566,7 +2755,7 @@
       "osm": "https://www.openstreetmap.org/node/12991257191"
     },
     {
-      "id": "r95",
+      "id": "osm-w1593963370",
       "name": "Hotel RN Grand",
       "cuisine": "Indian",
       "kind": "restaurant",
@@ -1583,7 +2772,57 @@
       "osm": "https://www.openstreetmap.org/way/1593963370"
     },
     {
-      "id": "r96",
+      "id": "osm-n11601450286",
+      "name": "Hotel Vimaan",
+      "cuisine": "Indian",
+      "kind": "restaurant",
+      "area": "Enikepadu",
+      "city": "Vijayawada",
+      "lat": 16.5112,
+      "lng": 80.73364,
+      "image": "https://images.unsplash.com/photo-1630383249896-424e482df921?auto=format&fit=crop&w=1200&q=80",
+      "tags": [],
+      "description": "An Indian restaurant in Enikepadu, Vijayawada.",
+      "hours": "",
+      "address": "",
+      "osm": "https://www.openstreetmap.org/node/11601450286"
+    },
+    {
+      "id": "osm-n11691396513",
+      "name": "IDlee's Tiffin",
+      "cuisine": "Indian",
+      "kind": "food_court",
+      "area": "Ramavarappadu",
+      "city": "Vijayawada",
+      "lat": 16.52156,
+      "lng": 80.69054,
+      "image": "https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=1200&q=80",
+      "tags": [
+        "Tiffin & breakfast"
+      ],
+      "description": "An Indian food court in Ramavarappadu, Vijayawada.",
+      "hours": "",
+      "address": "",
+      "osm": "https://www.openstreetmap.org/node/11691396513"
+    },
+    {
+      "id": "osm-n12875511562",
+      "name": "Ibaco",
+      "cuisine": "Desserts",
+      "kind": "ice_cream",
+      "area": "Benz Circle",
+      "city": "Vijayawada",
+      "lat": 16.50355,
+      "lng": 80.66539,
+      "image": "https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=1200&q=80",
+      "tags": [],
+      "description": "An ice cream parlour in Benz Circle, Vijayawada.",
+      "hours": "",
+      "address": "",
+      "osm": "https://www.openstreetmap.org/node/12875511562"
+    },
+    {
+      "id": "osm-n11697416889",
       "name": "Ibaco",
       "cuisine": "Desserts",
       "kind": "ice_cream",
@@ -1593,13 +2832,13 @@
       "lng": 80.638,
       "image": "https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=1200&q=80",
       "tags": [],
-      "description": "A dessert ice cream parlour in Satyanarayanapuram, Vijayawada.",
+      "description": "An ice cream parlour in Satyanarayanapuram, Vijayawada.",
       "hours": "",
       "address": "",
       "osm": "https://www.openstreetmap.org/node/11697416889"
     },
     {
-      "id": "r97",
+      "id": "osm-n11586072866",
       "name": "Ice Magic",
       "cuisine": "Cafes",
       "kind": "cafe",
@@ -1615,7 +2854,7 @@
       "osm": "https://www.openstreetmap.org/node/11586072866"
     },
     {
-      "id": "r98",
+      "id": "osm-n11662823222",
       "name": "Ice Magic Cafe",
       "cuisine": "Cafes",
       "kind": "cafe",
@@ -1632,7 +2871,7 @@
       "osm": "https://www.openstreetmap.org/node/11662823222"
     },
     {
-      "id": "r99",
+      "id": "osm-n12862174309",
       "name": "Iceberg Ice Cream Parlour",
       "cuisine": "Desserts",
       "kind": "ice_cream",
@@ -1642,13 +2881,13 @@
       "lng": 80.65714,
       "image": "https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?auto=format&fit=crop&w=1200&q=80",
       "tags": [],
-      "description": "A dessert ice cream parlour in Benz Circle, Vijayawada.",
+      "description": "An ice cream parlour in Benz Circle, Vijayawada.",
       "hours": "",
       "address": "",
       "osm": "https://www.openstreetmap.org/node/12862174309"
     },
     {
-      "id": "r100",
+      "id": "osm-w832677897",
       "name": "Idly place",
       "cuisine": "Indian",
       "kind": "cafe",
@@ -1666,7 +2905,7 @@
       "osm": "https://www.openstreetmap.org/way/832677897"
     },
     {
-      "id": "r101",
+      "id": "osm-n12988957790",
       "name": "Iron Hill",
       "cuisine": "Indian",
       "kind": "restaurant",
@@ -1682,7 +2921,7 @@
       "osm": "https://www.openstreetmap.org/node/12988957790"
     },
     {
-      "id": "r102",
+      "id": "osm-n12991257192",
       "name": "Jai Bherunath",
       "cuisine": "Desserts",
       "kind": "ice_cream",
@@ -1692,14 +2931,14 @@
       "lng": 80.67467,
       "image": "https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=1200&q=80",
       "tags": [],
-      "description": "A dessert ice cream parlour in Auto Nagar, Vijayawada.",
+      "description": "An ice cream parlour in Auto Nagar, Vijayawada.",
       "hours": "Mo-Sa 10:00-21:00",
       "address": "",
       "phone": "+91 88859 37393",
       "osm": "https://www.openstreetmap.org/node/12991257192"
     },
     {
-      "id": "r103",
+      "id": "osm-n12993640594",
       "name": "Jai Vinayaka",
       "cuisine": "Indian",
       "kind": "restaurant",
@@ -1716,7 +2955,23 @@
       "osm": "https://www.openstreetmap.org/node/12993640594"
     },
     {
-      "id": "r104",
+      "id": "osm-n12993650971",
+      "name": "Jk Fast Food",
+      "cuisine": "Street Food",
+      "kind": "fast_food",
+      "area": "Poranki",
+      "city": "Vijayawada",
+      "lat": 16.47769,
+      "lng": 80.7096,
+      "image": "https://images.unsplash.com/photo-1606491956689-2ea866880c84?auto=format&fit=crop&w=1200&q=80",
+      "tags": [],
+      "description": "A street food quick-service spot in Poranki, Vijayawada.",
+      "hours": "Mo-Sa 09:30-23:00",
+      "address": "",
+      "osm": "https://www.openstreetmap.org/node/12993650971"
+    },
+    {
+      "id": "osm-n8386483966",
       "name": "John tiffin center",
       "cuisine": "Indian",
       "kind": "restaurant",
@@ -1734,7 +2989,57 @@
       "osm": "https://www.openstreetmap.org/node/8386483966"
     },
     {
-      "id": "r105",
+      "id": "osm-n12993673670",
+      "name": "Johnnies Walker",
+      "cuisine": "Bars",
+      "kind": "bar",
+      "area": "Ramavarappadu",
+      "city": "Vijayawada",
+      "lat": 16.51066,
+      "lng": 80.67557,
+      "image": "https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=1200&q=80",
+      "tags": [],
+      "description": "A bar in Ramavarappadu, Vijayawada.",
+      "hours": "Mo-Sa 09:00-20:00",
+      "address": "",
+      "osm": "https://www.openstreetmap.org/node/12993673670"
+    },
+    {
+      "id": "osm-n12993686463",
+      "name": "Jonnie Walker",
+      "cuisine": "Bars",
+      "kind": "bar",
+      "area": "Ramavarappadu",
+      "city": "Vijayawada",
+      "lat": 16.51062,
+      "lng": 80.67561,
+      "image": "https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=1200&q=80",
+      "tags": [],
+      "description": "A bar in Ramavarappadu, Vijayawada.",
+      "hours": "",
+      "address": "",
+      "osm": "https://www.openstreetmap.org/node/12993686463"
+    },
+    {
+      "id": "osm-n12849403644",
+      "name": "Justbake",
+      "cuisine": "Desserts",
+      "kind": "bakery",
+      "area": "Labbipet",
+      "city": "Vijayawada",
+      "lat": 16.5003,
+      "lng": 80.64852,
+      "image": "https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=1200&q=80",
+      "tags": [
+        "Bakery"
+      ],
+      "description": "A bakery in Labbipet, Vijayawada.",
+      "hours": "",
+      "address": "40-5-1 Tikkle Road, MG Rd, Vijayawada, Andhra Pradesh 520010, MG Road",
+      "osm": "https://www.openstreetmap.org/node/12849403644"
+    },
+    {
+      "id": "osm-n12993704742",
       "name": "K Koteswari",
       "cuisine": "Cafes",
       "kind": "cafe",
@@ -1750,7 +3055,39 @@
       "osm": "https://www.openstreetmap.org/node/12993704742"
     },
     {
-      "id": "r106",
+      "id": "osm-n12042137801",
+      "name": "KFC",
+      "cuisine": "Fast Food",
+      "kind": "fast_food",
+      "area": "Benz Circle",
+      "city": "Vijayawada",
+      "lat": 16.50498,
+      "lng": 80.66201,
+      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=1200&q=80",
+      "tags": [],
+      "description": "A fast food quick-service spot in Benz Circle, Vijayawada.",
+      "hours": "",
+      "address": "",
+      "osm": "https://www.openstreetmap.org/node/12042137801"
+    },
+    {
+      "id": "osm-n12850488698",
+      "name": "KFC",
+      "cuisine": "Fast Food",
+      "kind": "fast_food",
+      "area": "Benz Circle",
+      "city": "Vijayawada",
+      "lat": 16.49915,
+      "lng": 80.65165,
+      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=1200&q=80",
+      "tags": [],
+      "description": "A fast food quick-service spot in Benz Circle, Vijayawada.",
+      "hours": "",
+      "address": "Door No 42/1/52D & 52E, UGF, KK Towers, MG Rd, near Benz Circle, Opposite HDFC Bank, Acharya Ranga Nagar, Vijayawada, Andhra Pradesh 520010, MG Road",
+      "osm": "https://www.openstreetmap.org/node/12850488698"
+    },
+    {
+      "id": "osm-n11618920800",
       "name": "KFC",
       "cuisine": "Fast Food",
       "kind": "fast_food",
@@ -1766,7 +3103,23 @@
       "osm": "https://www.openstreetmap.org/node/11618920800"
     },
     {
-      "id": "r107",
+      "id": "osm-n12995698852",
+      "name": "KFC",
+      "cuisine": "Fast Food",
+      "kind": "fast_food",
+      "area": "Moghalrajpuram",
+      "city": "Vijayawada",
+      "lat": 16.51729,
+      "lng": 80.64393,
+      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=1200&q=80",
+      "tags": [],
+      "description": "A fast food quick-service spot in Moghalrajpuram, Vijayawada.",
+      "hours": "10:00-22:00",
+      "address": "",
+      "osm": "https://www.openstreetmap.org/node/12995698852"
+    },
+    {
+      "id": "osm-n11575620619",
       "name": "KK Tiffins",
       "cuisine": "Indian",
       "kind": "fast_food",
@@ -1784,7 +3137,7 @@
       "osm": "https://www.openstreetmap.org/node/11575620619"
     },
     {
-      "id": "r108",
+      "id": "osm-n11575620615",
       "name": "Kadiyapattanam  Hotel",
       "cuisine": "Indian",
       "kind": "restaurant",
@@ -1800,7 +3153,7 @@
       "osm": "https://www.openstreetmap.org/node/11575620615"
     },
     {
-      "id": "r109",
+      "id": "osm-n12875539699",
       "name": "Kaizen's Kitchen",
       "cuisine": "Fast Food",
       "kind": "restaurant",
@@ -1816,7 +3169,59 @@
       "osm": "https://www.openstreetmap.org/node/12875539699"
     },
     {
-      "id": "r110",
+      "id": "osm-n11617117255",
+      "name": "KalilBhai Family Restaurant",
+      "cuisine": "Desserts",
+      "kind": "bakery",
+      "area": "Auto Nagar",
+      "city": "Vijayawada",
+      "lat": 16.4862,
+      "lng": 80.67994,
+      "image": "https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?auto=format&fit=crop&w=1200&q=80",
+      "tags": [
+        "Bakery"
+      ],
+      "description": "A bakery in Auto Nagar, Vijayawada.",
+      "hours": "",
+      "address": "",
+      "osm": "https://www.openstreetmap.org/node/11617117255"
+    },
+    {
+      "id": "osm-n10105868981",
+      "name": "Karachi Bakery",
+      "cuisine": "Desserts",
+      "kind": "bakery",
+      "area": "Labbipet",
+      "city": "Vijayawada",
+      "lat": 16.5029,
+      "lng": 80.64647,
+      "image": "https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=1200&q=80",
+      "tags": [
+        "Bakery"
+      ],
+      "description": "A bakery in Labbipet, Vijayawada.",
+      "hours": "",
+      "address": "",
+      "osm": "https://www.openstreetmap.org/node/10105868981"
+    },
+    {
+      "id": "osm-n12439001142",
+      "name": "Khaleel Bhai Family Restaurant",
+      "cuisine": "Indian",
+      "kind": "restaurant",
+      "area": "Gollapudi",
+      "city": "Vijayawada",
+      "lat": 16.55766,
+      "lng": 80.56729,
+      "image": "https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=1200&q=80",
+      "tags": [],
+      "description": "An Indian restaurant in Gollapudi, Vijayawada.",
+      "hours": "",
+      "address": "",
+      "osm": "https://www.openstreetmap.org/node/12439001142"
+    },
+    {
+      "id": "osm-n12993610071",
       "name": "Kichidi Point",
       "cuisine": "Street Food",
       "kind": "restaurant",
@@ -1833,7 +3238,7 @@
       "osm": "https://www.openstreetmap.org/node/12993610071"
     },
     {
-      "id": "r111",
+      "id": "osm-n12873337143",
       "name": "Kingdom Ice Cream Parlour",
       "cuisine": "Desserts",
       "kind": "ice_cream",
@@ -1843,13 +3248,13 @@
       "lng": 80.64191,
       "image": "https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?auto=format&fit=crop&w=1200&q=80",
       "tags": [],
-      "description": "A dessert ice cream parlour in MG Road, Vijayawada.",
+      "description": "An ice cream parlour in MG Road, Vijayawada.",
       "hours": "",
       "address": "",
       "osm": "https://www.openstreetmap.org/node/12873337143"
     },
     {
-      "id": "r112",
+      "id": "osm-n11998928697",
       "name": "Kings Cuisine",
       "cuisine": "Indian",
       "kind": "restaurant",
@@ -1865,7 +3270,7 @@
       "osm": "https://www.openstreetmap.org/node/11998928697"
     },
     {
-      "id": "r113",
+      "id": "osm-n12189104968",
       "name": "Klub F5",
       "cuisine": "Indian",
       "kind": "restaurant",
@@ -1881,7 +3286,7 @@
       "osm": "https://www.openstreetmap.org/node/12189104968"
     },
     {
-      "id": "r114",
+      "id": "osm-n12875295678",
       "name": "Koolants",
       "cuisine": "Indian",
       "kind": "restaurant",
@@ -1897,7 +3302,7 @@
       "osm": "https://www.openstreetmap.org/node/12875295678"
     },
     {
-      "id": "r115",
+      "id": "osm-n12993637139",
       "name": "Kotaiah Mess",
       "cuisine": "Indian",
       "kind": "fast_food",
@@ -1916,7 +3321,7 @@
       "osm": "https://www.openstreetmap.org/node/12993637139"
     },
     {
-      "id": "r116",
+      "id": "osm-n12993633615",
       "name": "Kothaya",
       "cuisine": "Indian",
       "kind": "restaurant",
@@ -1933,7 +3338,7 @@
       "osm": "https://www.openstreetmap.org/node/12993633615"
     },
     {
-      "id": "r117",
+      "id": "osm-n12993727769",
       "name": "Krishna ghee sweets",
       "cuisine": "Desserts",
       "kind": "fast_food",
@@ -1949,7 +3354,7 @@
       "osm": "https://www.openstreetmap.org/node/12993727769"
     },
     {
-      "id": "r118",
+      "id": "osm-n12850913490",
       "name": "Kritunga Restaurant",
       "cuisine": "Indian",
       "kind": "restaurant",
@@ -1967,7 +3372,7 @@
       "osm": "https://www.openstreetmap.org/node/12850913490"
     },
     {
-      "id": "r119",
+      "id": "osm-n11691402380",
       "name": "Kumbakonam Coffee",
       "cuisine": "Cafes",
       "kind": "cafe",
@@ -1983,7 +3388,7 @@
       "osm": "https://www.openstreetmap.org/node/11691402380"
     },
     {
-      "id": "r120",
+      "id": "osm-w403044192",
       "name": "Kura Karam",
       "cuisine": "Indian",
       "kind": "restaurant",
@@ -2003,7 +3408,7 @@
       "osm": "https://www.openstreetmap.org/way/403044192"
     },
     {
-      "id": "r121",
+      "id": "osm-w403217134",
       "name": "Kushi Dabha",
       "cuisine": "Indian",
       "kind": "restaurant",
@@ -2021,7 +3426,7 @@
       "osm": "https://www.openstreetmap.org/way/403217134"
     },
     {
-      "id": "r122",
+      "id": "osm-n12993683708",
       "name": "Lakshmi Ganapathi Fast Foods",
       "cuisine": "Street Food",
       "kind": "fast_food",
@@ -2038,7 +3443,7 @@
       "osm": "https://www.openstreetmap.org/node/12993683708"
     },
     {
-      "id": "r123",
+      "id": "osm-n12439001146",
       "name": "Lakshmi Ganesh Family Restaurant",
       "cuisine": "Indian",
       "kind": "restaurant",
@@ -2054,7 +3459,23 @@
       "osm": "https://www.openstreetmap.org/node/12439001146"
     },
     {
-      "id": "r124",
+      "id": "osm-n12153102223",
+      "name": "Lakshmi Venkateswara Foods",
+      "cuisine": "Indian",
+      "kind": "food_court",
+      "area": "Satyanarayanapuram",
+      "city": "Vijayawada",
+      "lat": 16.52551,
+      "lng": 80.63908,
+      "image": "https://images.unsplash.com/photo-1596797038530-2c107229654b?auto=format&fit=crop&w=1200&q=80",
+      "tags": [],
+      "description": "An Indian food court in Satyanarayanapuram, Vijayawada.",
+      "hours": "",
+      "address": "",
+      "osm": "https://www.openstreetmap.org/node/12153102223"
+    },
+    {
+      "id": "osm-n13001406938",
       "name": "Lalithamba Biryani",
       "cuisine": "Biryani",
       "kind": "restaurant",
@@ -2070,7 +3491,7 @@
       "osm": "https://www.openstreetmap.org/node/13001406938"
     },
     {
-      "id": "r125",
+      "id": "osm-n11124739780",
       "name": "Lassi Shop",
       "cuisine": "Fast Food",
       "kind": "cafe",
@@ -2087,7 +3508,7 @@
       "osm": "https://www.openstreetmap.org/node/11124739780"
     },
     {
-      "id": "r126",
+      "id": "osm-n6207645485",
       "name": "Limra Tea Hotel",
       "cuisine": "Cafes",
       "kind": "cafe",
@@ -2103,7 +3524,23 @@
       "osm": "https://www.openstreetmap.org/node/6207645485"
     },
     {
-      "id": "r127",
+      "id": "osm-n12993639362",
+      "name": "Lmk Fastfood",
+      "cuisine": "Street Food",
+      "kind": "fast_food",
+      "area": "Poranki",
+      "city": "Vijayawada",
+      "lat": 16.47752,
+      "lng": 80.70915,
+      "image": "https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=1200&q=80",
+      "tags": [],
+      "description": "A street food quick-service spot in Poranki, Vijayawada.",
+      "hours": "",
+      "address": "",
+      "osm": "https://www.openstreetmap.org/node/12993639362"
+    },
+    {
+      "id": "osm-w1319745983",
       "name": "MAMAMIYA",
       "cuisine": "Italian",
       "kind": "restaurant",
@@ -2121,7 +3558,7 @@
       "osm": "https://www.openstreetmap.org/way/1319745983"
     },
     {
-      "id": "r128",
+      "id": "osm-n12846602897",
       "name": "MOMO KING",
       "cuisine": "Chinese",
       "kind": "fast_food",
@@ -2137,7 +3574,25 @@
       "osm": "https://www.openstreetmap.org/node/12846602897"
     },
     {
-      "id": "r129",
+      "id": "osm-n12993628543",
+      "name": "Ma Inti Ruchulu",
+      "cuisine": "Indian",
+      "kind": "restaurant",
+      "area": "Poranki",
+      "city": "Vijayawada",
+      "lat": 16.47677,
+      "lng": 80.70731,
+      "image": "https://images.unsplash.com/photo-1630383249896-424e482df921?auto=format&fit=crop&w=1200&q=80",
+      "tags": [
+        "Andhra"
+      ],
+      "description": "An Indian restaurant in Poranki, Vijayawada.",
+      "hours": "",
+      "address": "",
+      "osm": "https://www.openstreetmap.org/node/12993628543"
+    },
+    {
+      "id": "osm-n12868343288",
       "name": "Madhuri Foods",
       "cuisine": "Indian",
       "kind": "restaurant",
@@ -2153,7 +3608,7 @@
       "osm": "https://www.openstreetmap.org/node/12868343288"
     },
     {
-      "id": "r130",
+      "id": "osm-n12433201240",
       "name": "Madras Filter Coffee",
       "cuisine": "Cafes",
       "kind": "cafe",
@@ -2169,7 +3624,23 @@
       "osm": "https://www.openstreetmap.org/node/12433201240"
     },
     {
-      "id": "r131",
+      "id": "osm-n13001406926",
+      "name": "Madras Filter Coffee",
+      "cuisine": "Cafes",
+      "kind": "cafe",
+      "area": "Suryaraopet",
+      "city": "Vijayawada",
+      "lat": 16.51081,
+      "lng": 80.63181,
+      "image": "https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=1200&q=80",
+      "tags": [],
+      "description": "A café in Suryaraopet, Vijayawada.",
+      "hours": "",
+      "address": "",
+      "osm": "https://www.openstreetmap.org/node/13001406926"
+    },
+    {
+      "id": "osm-n11582038087",
       "name": "Madurai Vilas",
       "cuisine": "Indian",
       "kind": "restaurant",
@@ -2187,7 +3658,41 @@
       "osm": "https://www.openstreetmap.org/node/11582038087"
     },
     {
-      "id": "r132",
+      "id": "osm-n6202685788",
+      "name": "MahaLaxmi Bar & Resturant",
+      "cuisine": "Bars",
+      "kind": "bar",
+      "area": "Satyanarayanapuram",
+      "city": "Vijayawada",
+      "lat": 16.52263,
+      "lng": 80.62827,
+      "image": "https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=1200&q=80",
+      "tags": [],
+      "description": "A bar in Satyanarayanapuram, Vijayawada.",
+      "hours": "",
+      "address": "",
+      "osm": "https://www.openstreetmap.org/node/6202685788"
+    },
+    {
+      "id": "osm-n12993629137",
+      "name": "Mahalakshmi Bekary",
+      "cuisine": "Desserts",
+      "kind": "bakery",
+      "area": "Poranki",
+      "city": "Vijayawada",
+      "lat": 16.47616,
+      "lng": 80.70738,
+      "image": "https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=1200&q=80",
+      "tags": [
+        "Bakery"
+      ],
+      "description": "A bakery in Poranki, Vijayawada.",
+      "hours": "Mo-Sa 10:00-23:00",
+      "address": "",
+      "osm": "https://www.openstreetmap.org/node/12993629137"
+    },
+    {
+      "id": "osm-n12875655620",
       "name": "Malik Biriyani House",
       "cuisine": "Biryani",
       "kind": "restaurant",
@@ -2203,7 +3708,7 @@
       "osm": "https://www.openstreetmap.org/node/12875655620"
     },
     {
-      "id": "r133",
+      "id": "osm-n12996809582",
       "name": "Mama's Kitchens",
       "cuisine": "Indian",
       "kind": "restaurant",
@@ -2220,7 +3725,7 @@
       "osm": "https://www.openstreetmap.org/node/12996809582"
     },
     {
-      "id": "r134",
+      "id": "osm-n12422552968",
       "name": "Mamata Restaurant",
       "cuisine": "Indian",
       "kind": "restaurant",
@@ -2236,7 +3741,7 @@
       "osm": "https://www.openstreetmap.org/node/12422552968"
     },
     {
-      "id": "r135",
+      "id": "osm-n12597583482",
       "name": "Mamata Restaurent",
       "cuisine": "Indian",
       "kind": "restaurant",
@@ -2252,7 +3757,7 @@
       "osm": "https://www.openstreetmap.org/node/12597583482"
     },
     {
-      "id": "r136",
+      "id": "osm-n12852862559",
       "name": "Mana Bhojana Shala",
       "cuisine": "Indian",
       "kind": "restaurant",
@@ -2270,7 +3775,23 @@
       "osm": "https://www.openstreetmap.org/node/12852862559"
     },
     {
-      "id": "r137",
+      "id": "osm-n12993578172",
+      "name": "Mana Inti Ruchulu",
+      "cuisine": "Street Food",
+      "kind": "fast_food",
+      "area": "Poranki",
+      "city": "Vijayawada",
+      "lat": 16.47628,
+      "lng": 80.70717,
+      "image": "https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=1200&q=80",
+      "tags": [],
+      "description": "A street food quick-service spot in Poranki, Vijayawada.",
+      "hours": "",
+      "address": "",
+      "osm": "https://www.openstreetmap.org/node/12993578172"
+    },
+    {
+      "id": "osm-n11582038085",
       "name": "Manasa Tea & Fast Food",
       "cuisine": "Cafes",
       "kind": "fast_food",
@@ -2286,7 +3807,7 @@
       "osm": "https://www.openstreetmap.org/node/11582038085"
     },
     {
-      "id": "r138",
+      "id": "osm-n12846608866",
       "name": "Manchurian point",
       "cuisine": "Chinese",
       "kind": "fast_food",
@@ -2302,7 +3823,7 @@
       "osm": "https://www.openstreetmap.org/node/12846608866"
     },
     {
-      "id": "r139",
+      "id": "osm-n12042137802",
       "name": "Mandicroods",
       "cuisine": "Biryani",
       "kind": "restaurant",
@@ -2320,7 +3841,7 @@
       "osm": "https://www.openstreetmap.org/node/12042137802"
     },
     {
-      "id": "r140",
+      "id": "osm-n11571990788",
       "name": "Manikanta Tiffin Center",
       "cuisine": "Indian",
       "kind": "fast_food",
@@ -2339,7 +3860,7 @@
       "osm": "https://www.openstreetmap.org/node/11571990788"
     },
     {
-      "id": "r141",
+      "id": "osm-n12873747102",
       "name": "Manor Food Plaza",
       "cuisine": "Street Food",
       "kind": "restaurant",
@@ -2355,7 +3876,23 @@
       "osm": "https://www.openstreetmap.org/node/12873747102"
     },
     {
-      "id": "r142",
+      "id": "osm-n13001406923",
+      "name": "Maruthi Restaurant & bar",
+      "cuisine": "Bars",
+      "kind": "bar",
+      "area": "Governorpet",
+      "city": "Vijayawada",
+      "lat": 16.51109,
+      "lng": 80.62793,
+      "image": "https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=1200&q=80",
+      "tags": [],
+      "description": "A bar in Governorpet, Vijayawada.",
+      "hours": "",
+      "address": "",
+      "osm": "https://www.openstreetmap.org/node/13001406923"
+    },
+    {
+      "id": "osm-n5030674641",
       "name": "McDonald's",
       "cuisine": "Fast Food",
       "kind": "fast_food",
@@ -2371,7 +3908,7 @@
       "osm": "https://www.openstreetmap.org/node/5030674641"
     },
     {
-      "id": "r143",
+      "id": "osm-w403039068",
       "name": "Meghana Family Restaurent",
       "cuisine": "Indian",
       "kind": "restaurant",
@@ -2389,7 +3926,7 @@
       "osm": "https://www.openstreetmap.org/way/403039068"
     },
     {
-      "id": "r144",
+      "id": "osm-n12995796289",
       "name": "Mehfil 5star Falooda & Shawarma",
       "cuisine": "Desserts",
       "kind": "fast_food",
@@ -2405,7 +3942,7 @@
       "osm": "https://www.openstreetmap.org/node/12995796289"
     },
     {
-      "id": "r145",
+      "id": "osm-n12193047446",
       "name": "Milap's Punjabi Hotel",
       "cuisine": "Indian",
       "kind": "restaurant",
@@ -2423,7 +3960,7 @@
       "osm": "https://www.openstreetmap.org/node/12193047446"
     },
     {
-      "id": "r146",
+      "id": "osm-n12434974248",
       "name": "Military Hotels",
       "cuisine": "Indian",
       "kind": "restaurant",
@@ -2439,7 +3976,7 @@
       "osm": "https://www.openstreetmap.org/node/12434974248"
     },
     {
-      "id": "r147",
+      "id": "osm-n12994303786",
       "name": "Milkshake Hub",
       "cuisine": "Desserts",
       "kind": "fast_food",
@@ -2455,7 +3992,7 @@
       "osm": "https://www.openstreetmap.org/node/12994303786"
     },
     {
-      "id": "r148",
+      "id": "osm-n11583144734",
       "name": "Minerva",
       "cuisine": "Cafes",
       "kind": "cafe",
@@ -2471,7 +4008,43 @@
       "osm": "https://www.openstreetmap.org/node/11583144734"
     },
     {
-      "id": "r149",
+      "id": "osm-n12439001143",
+      "name": "Mishra Family Dhaba",
+      "cuisine": "Indian",
+      "kind": "restaurant",
+      "area": "Gollapudi",
+      "city": "Vijayawada",
+      "lat": 16.55761,
+      "lng": 80.56759,
+      "image": "https://images.unsplash.com/photo-1596797038530-2c107229654b?auto=format&fit=crop&w=1200&q=80",
+      "tags": [
+        "North Indian"
+      ],
+      "description": "An Indian restaurant in Gollapudi, Vijayawada.",
+      "hours": "",
+      "address": "",
+      "osm": "https://www.openstreetmap.org/node/12439001143"
+    },
+    {
+      "id": "osm-w1319910330",
+      "name": "Mithai Potlam",
+      "cuisine": "Desserts",
+      "kind": "bakery",
+      "area": "Gunadala",
+      "city": "Vijayawada",
+      "lat": 16.52366,
+      "lng": 80.67035,
+      "image": "https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=1200&q=80",
+      "tags": [
+        "Bakery"
+      ],
+      "description": "A bakery in Gunadala, Vijayawada.",
+      "hours": "9:00 am to 10:30pm",
+      "address": "Mithai potlam, ESI Road,eluru road",
+      "osm": "https://www.openstreetmap.org/way/1319910330"
+    },
+    {
+      "id": "osm-n6147077586",
       "name": "Mittai",
       "cuisine": "Desserts",
       "kind": "restaurant",
@@ -2487,7 +4060,7 @@
       "osm": "https://www.openstreetmap.org/node/6147077586"
     },
     {
-      "id": "r150",
+      "id": "osm-n12993627975",
       "name": "Modern Chai",
       "cuisine": "Cafes",
       "kind": "cafe",
@@ -2503,7 +4076,7 @@
       "osm": "https://www.openstreetmap.org/node/12993627975"
     },
     {
-      "id": "r151",
+      "id": "osm-n11586155491",
       "name": "Modern Fastfood Center",
       "cuisine": "Street Food",
       "kind": "fast_food",
@@ -2519,7 +4092,7 @@
       "osm": "https://www.openstreetmap.org/node/11586155491"
     },
     {
-      "id": "r152",
+      "id": "osm-n12995216006",
       "name": "Modern Foods",
       "cuisine": "Desserts",
       "kind": "fast_food",
@@ -2535,7 +4108,7 @@
       "osm": "https://www.openstreetmap.org/node/12995216006"
     },
     {
-      "id": "r153",
+      "id": "osm-n12873548127",
       "name": "Moghal Restaurant & Bar",
       "cuisine": "Indian",
       "kind": "restaurant",
@@ -2551,7 +4124,41 @@
       "osm": "https://www.openstreetmap.org/node/12873548127"
     },
     {
-      "id": "r154",
+      "id": "osm-n12993699755",
+      "name": "Mohammad Fast Food",
+      "cuisine": "Street Food",
+      "kind": "fast_food",
+      "area": "Prasadampadu",
+      "city": "Vijayawada",
+      "lat": 16.50792,
+      "lng": 80.71858,
+      "image": "https://images.unsplash.com/photo-1606491956689-2ea866880c84?auto=format&fit=crop&w=1200&q=80",
+      "tags": [],
+      "description": "A street food quick-service spot in Prasadampadu, Vijayawada.",
+      "hours": "",
+      "address": "",
+      "osm": "https://www.openstreetmap.org/node/12993699755"
+    },
+    {
+      "id": "osm-n12993650379",
+      "name": "Mom's Bakery",
+      "cuisine": "Desserts",
+      "kind": "bakery",
+      "area": "Auto Nagar",
+      "city": "Vijayawada",
+      "lat": 16.49378,
+      "lng": 80.67742,
+      "image": "https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?auto=format&fit=crop&w=1200&q=80",
+      "tags": [
+        "Bakery"
+      ],
+      "description": "A bakery in Auto Nagar, Vijayawada.",
+      "hours": "",
+      "address": "munni kerana shop, sanath nagar",
+      "osm": "https://www.openstreetmap.org/node/12993650379"
+    },
+    {
+      "id": "osm-n12875616621",
       "name": "Monk's Kitchen",
       "cuisine": "Indian",
       "kind": "restaurant",
@@ -2567,7 +4174,23 @@
       "osm": "https://www.openstreetmap.org/node/12875616621"
     },
     {
-      "id": "r155",
+      "id": "osm-n12991933008",
+      "name": "Mrs Plate",
+      "cuisine": "Indian",
+      "kind": "restaurant",
+      "area": "Prasadampadu",
+      "city": "Vijayawada",
+      "lat": 16.51264,
+      "lng": 80.70879,
+      "image": "https://images.unsplash.com/photo-1630383249896-424e482df921?auto=format&fit=crop&w=1200&q=80",
+      "tags": [],
+      "description": "An Indian restaurant in Prasadampadu, Vijayawada.",
+      "hours": "",
+      "address": "",
+      "osm": "https://www.openstreetmap.org/node/12991933008"
+    },
+    {
+      "id": "osm-n11671770860",
       "name": "Muzeeb Biryani Point",
       "cuisine": "Biryani",
       "kind": "restaurant",
@@ -2583,7 +4206,7 @@
       "osm": "https://www.openstreetmap.org/node/11671770860"
     },
     {
-      "id": "r156",
+      "id": "osm-n12852370693",
       "name": "My Home Restaurant",
       "cuisine": "Indian",
       "kind": "restaurant",
@@ -2599,7 +4222,7 @@
       "osm": "https://www.openstreetmap.org/node/12852370693"
     },
     {
-      "id": "r157",
+      "id": "osm-n12995695706",
       "name": "Mysore Cafe",
       "cuisine": "Cafes",
       "kind": "cafe",
@@ -2615,7 +4238,7 @@
       "osm": "https://www.openstreetmap.org/node/12995695706"
     },
     {
-      "id": "r158",
+      "id": "osm-n12846602899",
       "name": "NOODLE point",
       "cuisine": "Chinese",
       "kind": "fast_food",
@@ -2631,7 +4254,23 @@
       "osm": "https://www.openstreetmap.org/node/12846602899"
     },
     {
-      "id": "r159",
+      "id": "osm-n6202784089",
+      "name": "NS Bar & Resturant",
+      "cuisine": "Bars",
+      "kind": "bar",
+      "area": "Auto Nagar",
+      "city": "Vijayawada",
+      "lat": 16.48972,
+      "lng": 80.67295,
+      "image": "https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=1200&q=80",
+      "tags": [],
+      "description": "A bar in Auto Nagar, Vijayawada.",
+      "hours": "",
+      "address": "",
+      "osm": "https://www.openstreetmap.org/node/6202784089"
+    },
+    {
+      "id": "osm-n11662795774",
       "name": "Nan king",
       "cuisine": "Chinese",
       "kind": "restaurant",
@@ -2648,7 +4287,75 @@
       "osm": "https://www.openstreetmap.org/node/11662795774"
     },
     {
-      "id": "r160",
+      "id": "osm-n12993628549",
+      "name": "Nava Durga",
+      "cuisine": "Street Food",
+      "kind": "fast_food",
+      "area": "Poranki",
+      "city": "Vijayawada",
+      "lat": 16.47737,
+      "lng": 80.70725,
+      "image": "https://images.unsplash.com/photo-1606491956689-2ea866880c84?auto=format&fit=crop&w=1200&q=80",
+      "tags": [],
+      "description": "A street food quick-service spot in Poranki, Vijayawada.",
+      "hours": "",
+      "address": "",
+      "osm": "https://www.openstreetmap.org/node/12993628549"
+    },
+    {
+      "id": "osm-n12993623878",
+      "name": "Nava Durga Food Hub",
+      "cuisine": "Street Food",
+      "kind": "fast_food",
+      "area": "Poranki",
+      "city": "Vijayawada",
+      "lat": 16.47672,
+      "lng": 80.70757,
+      "image": "https://images.unsplash.com/photo-1606491956689-2ea866880c84?auto=format&fit=crop&w=1200&q=80",
+      "tags": [],
+      "description": "A street food quick-service spot in Poranki, Vijayawada.",
+      "hours": "",
+      "address": "",
+      "osm": "https://www.openstreetmap.org/node/12993623878"
+    },
+    {
+      "id": "osm-n12991066405",
+      "name": "Navarang",
+      "cuisine": "Desserts",
+      "kind": "bakery",
+      "area": "Patamata",
+      "city": "Vijayawada",
+      "lat": 16.50115,
+      "lng": 80.66999,
+      "image": "https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=1200&q=80",
+      "tags": [
+        "Bakery"
+      ],
+      "description": "A bakery in Patamata, Vijayawada.",
+      "hours": "10:00-10:00",
+      "address": "",
+      "osm": "https://www.openstreetmap.org/node/12991066405"
+    },
+    {
+      "id": "osm-n12991106001",
+      "name": "Navarang Breads",
+      "cuisine": "Desserts",
+      "kind": "bakery",
+      "area": "Patamata",
+      "city": "Vijayawada",
+      "lat": 16.50156,
+      "lng": 80.67313,
+      "image": "https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?auto=format&fit=crop&w=1200&q=80",
+      "tags": [
+        "Bakery"
+      ],
+      "description": "A bakery in Patamata, Vijayawada.",
+      "hours": "Mo-Sa 10:00-10:15",
+      "address": "",
+      "osm": "https://www.openstreetmap.org/node/12991106001"
+    },
+    {
+      "id": "osm-n11586177950",
       "name": "Navrang Cafe",
       "cuisine": "Cafes",
       "kind": "cafe",
@@ -2664,7 +4371,7 @@
       "osm": "https://www.openstreetmap.org/node/11586177950"
     },
     {
-      "id": "r161",
+      "id": "osm-n12993685908",
       "name": "New Taj Biriyani Point",
       "cuisine": "Biryani",
       "kind": "restaurant",
@@ -2680,7 +4387,7 @@
       "osm": "https://www.openstreetmap.org/node/12993685908"
     },
     {
-      "id": "r162",
+      "id": "osm-n12868341103",
       "name": "New Taste Restaurant",
       "cuisine": "Fast Food",
       "kind": "restaurant",
@@ -2696,7 +4403,23 @@
       "osm": "https://www.openstreetmap.org/node/12868341103"
     },
     {
-      "id": "r163",
+      "id": "osm-n12852348079",
+      "name": "Nice Bar",
+      "cuisine": "Bars",
+      "kind": "bar",
+      "area": "MG Road",
+      "city": "Vijayawada",
+      "lat": 16.50863,
+      "lng": 80.64095,
+      "image": "https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=1200&q=80",
+      "tags": [],
+      "description": "A bar in MG Road, Vijayawada.",
+      "hours": "",
+      "address": "",
+      "osm": "https://www.openstreetmap.org/node/12852348079"
+    },
+    {
+      "id": "osm-n12995759168",
       "name": "Nizams Khichdi",
       "cuisine": "Street Food",
       "kind": "restaurant",
@@ -2712,7 +4435,7 @@
       "osm": "https://www.openstreetmap.org/node/12995759168"
     },
     {
-      "id": "r164",
+      "id": "osm-n12997713514",
       "name": "Noor Biryani House",
       "cuisine": "Biryani",
       "kind": "restaurant",
@@ -2728,7 +4451,77 @@
       "osm": "https://www.openstreetmap.org/node/12997713514"
     },
     {
-      "id": "r165",
+      "id": "osm-n12686885855",
+      "name": "Ns Bar And Resturant",
+      "cuisine": "Bars",
+      "kind": "bar",
+      "area": "Prasadampadu",
+      "city": "Vijayawada",
+      "lat": 16.50122,
+      "lng": 80.71761,
+      "image": "https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=1200&q=80",
+      "tags": [],
+      "description": "A bar in Prasadampadu, Vijayawada.",
+      "hours": "Mo-Su 10:00-22:00",
+      "address": "33, porinki road",
+      "osm": "https://www.openstreetmap.org/node/12686885855"
+    },
+    {
+      "id": "osm-n12993598723",
+      "name": "Omo Namo Kali Krishna Tiffin Center",
+      "cuisine": "Indian",
+      "kind": "fast_food",
+      "area": "Enikepadu",
+      "city": "Vijayawada",
+      "lat": 16.50951,
+      "lng": 80.72427,
+      "image": "https://images.unsplash.com/photo-1596797038530-2c107229654b?auto=format&fit=crop&w=1200&q=80",
+      "tags": [
+        "Tiffin & breakfast"
+      ],
+      "description": "An Indian quick-service spot in Enikepadu, Vijayawada.",
+      "hours": "",
+      "address": "",
+      "osm": "https://www.openstreetmap.org/node/12993598723"
+    },
+    {
+      "id": "osm-n11697633218",
+      "name": "One Cakes",
+      "cuisine": "Desserts",
+      "kind": "bakery",
+      "area": "MG Road",
+      "city": "Vijayawada",
+      "lat": 16.51106,
+      "lng": 80.64226,
+      "image": "https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=1200&q=80",
+      "tags": [
+        "Bakery"
+      ],
+      "description": "A bakery in MG Road, Vijayawada.",
+      "hours": "",
+      "address": "",
+      "osm": "https://www.openstreetmap.org/node/11697633218"
+    },
+    {
+      "id": "osm-n12852522166",
+      "name": "Oven Dairies",
+      "cuisine": "Desserts",
+      "kind": "bakery",
+      "area": "Moghalrajpuram",
+      "city": "Vijayawada",
+      "lat": 16.50675,
+      "lng": 80.64952,
+      "image": "https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=1200&q=80",
+      "tags": [
+        "Bakery"
+      ],
+      "description": "A bakery in Moghalrajpuram, Vijayawada.",
+      "hours": "",
+      "address": "",
+      "osm": "https://www.openstreetmap.org/node/12852522166"
+    },
+    {
+      "id": "osm-n9515609001",
       "name": "PRISA Cafe",
       "cuisine": "Cafes",
       "kind": "cafe",
@@ -2745,7 +4538,7 @@
       "osm": "https://www.openstreetmap.org/node/9515609001"
     },
     {
-      "id": "r166",
+      "id": "osm-n13207677271",
       "name": "PUBG's Restaurant",
       "cuisine": "Indian",
       "kind": "restaurant",
@@ -2761,7 +4554,7 @@
       "osm": "https://www.openstreetmap.org/node/13207677271"
     },
     {
-      "id": "r167",
+      "id": "osm-w416069573",
       "name": "PUSHPA HOTEL, VIJAYAWADA",
       "cuisine": "Cafes",
       "kind": "cafe",
@@ -2777,7 +4570,7 @@
       "osm": "https://www.openstreetmap.org/way/416069573"
     },
     {
-      "id": "r168",
+      "id": "osm-w1436667817",
       "name": "Pahi's Savour Spice Restaurant",
       "cuisine": "Indian",
       "kind": "restaurant",
@@ -2793,7 +4586,7 @@
       "osm": "https://www.openstreetmap.org/way/1436667817"
     },
     {
-      "id": "r169",
+      "id": "osm-n11980463658",
       "name": "Panthulugari Idly Hotel",
       "cuisine": "Indian",
       "kind": "restaurant",
@@ -2811,7 +4604,7 @@
       "osm": "https://www.openstreetmap.org/node/11980463658"
     },
     {
-      "id": "r170",
+      "id": "osm-n12870980484",
       "name": "Paradise Biriyani",
       "cuisine": "Biryani",
       "kind": "restaurant",
@@ -2827,7 +4620,23 @@
       "osm": "https://www.openstreetmap.org/node/12870980484"
     },
     {
-      "id": "r171",
+      "id": "osm-n12864000465",
+      "name": "Pindi Vantalu",
+      "cuisine": "Indian",
+      "kind": "food_court",
+      "area": "Benz Circle",
+      "city": "Vijayawada",
+      "lat": 16.49819,
+      "lng": 80.65693,
+      "image": "https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=1200&q=80",
+      "tags": [],
+      "description": "An Indian food court in Benz Circle, Vijayawada.",
+      "hours": "",
+      "address": "",
+      "osm": "https://www.openstreetmap.org/node/12864000465"
+    },
+    {
+      "id": "osm-n12875545103",
       "name": "Pizza Hut",
       "cuisine": "Italian",
       "kind": "restaurant",
@@ -2845,7 +4654,25 @@
       "osm": "https://www.openstreetmap.org/node/12875545103"
     },
     {
-      "id": "r172",
+      "id": "osm-n12995606352",
+      "name": "Pizza Hut",
+      "cuisine": "Italian",
+      "kind": "restaurant",
+      "area": "Moghalrajpuram",
+      "city": "Vijayawada",
+      "lat": 16.51731,
+      "lng": 80.64401,
+      "image": "https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=1200&q=80",
+      "tags": [
+        "Pizza"
+      ],
+      "description": "An Italian restaurant in Moghalrajpuram, Vijayawada.",
+      "hours": "",
+      "address": "",
+      "osm": "https://www.openstreetmap.org/node/12995606352"
+    },
+    {
+      "id": "osm-n12875539521",
       "name": "Pizza World",
       "cuisine": "Italian",
       "kind": "fast_food",
@@ -2863,7 +4690,7 @@
       "osm": "https://www.openstreetmap.org/node/12875539521"
     },
     {
-      "id": "r173",
+      "id": "osm-n12850501795",
       "name": "Platform 65",
       "cuisine": "Indian",
       "kind": "restaurant",
@@ -2879,7 +4706,75 @@
       "osm": "https://www.openstreetmap.org/node/12850501795"
     },
     {
-      "id": "r174",
+      "id": "osm-n12993653469",
+      "name": "Podarillu",
+      "cuisine": "Street Food",
+      "kind": "fast_food",
+      "area": "Poranki",
+      "city": "Vijayawada",
+      "lat": 16.47711,
+      "lng": 80.70729,
+      "image": "https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=1200&q=80",
+      "tags": [],
+      "description": "A street food quick-service spot in Poranki, Vijayawada.",
+      "hours": "08:30-20:00",
+      "address": "",
+      "osm": "https://www.openstreetmap.org/node/12993653469"
+    },
+    {
+      "id": "osm-n12993657060",
+      "name": "Podharillu",
+      "cuisine": "Street Food",
+      "kind": "fast_food",
+      "area": "Poranki",
+      "city": "Vijayawada",
+      "lat": 16.47738,
+      "lng": 80.70725,
+      "image": "https://images.unsplash.com/photo-1606491956689-2ea866880c84?auto=format&fit=crop&w=1200&q=80",
+      "tags": [],
+      "description": "A street food quick-service spot in Poranki, Vijayawada.",
+      "hours": "",
+      "address": "",
+      "osm": "https://www.openstreetmap.org/node/12993657060"
+    },
+    {
+      "id": "osm-n12993585760",
+      "name": "Poojitha Bakery",
+      "cuisine": "Desserts",
+      "kind": "bakery",
+      "area": "Auto Nagar",
+      "city": "Vijayawada",
+      "lat": 16.49287,
+      "lng": 80.675,
+      "image": "https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=1200&q=80",
+      "tags": [
+        "Bakery"
+      ],
+      "description": "A bakery in Auto Nagar, Vijayawada.",
+      "hours": "",
+      "address": "",
+      "osm": "https://www.openstreetmap.org/node/12993585760"
+    },
+    {
+      "id": "osm-n11691384703",
+      "name": "Prakruti Mess",
+      "cuisine": "Indian",
+      "kind": "food_court",
+      "area": "Ramavarappadu",
+      "city": "Vijayawada",
+      "lat": 16.52068,
+      "lng": 80.6916,
+      "image": "https://images.unsplash.com/photo-1630383249896-424e482df921?auto=format&fit=crop&w=1200&q=80",
+      "tags": [
+        "Tiffin & breakfast"
+      ],
+      "description": "An Indian food court in Ramavarappadu, Vijayawada.",
+      "hours": "",
+      "address": "",
+      "osm": "https://www.openstreetmap.org/node/11691384703"
+    },
+    {
+      "id": "osm-n12609901250",
       "name": "Prasad Tiffin Center",
       "cuisine": "Indian",
       "kind": "restaurant",
@@ -2897,7 +4792,25 @@
       "osm": "https://www.openstreetmap.org/node/12609901250"
     },
     {
-      "id": "r175",
+      "id": "osm-n11691351065",
+      "name": "Prasanna Tiffens",
+      "cuisine": "Indian",
+      "kind": "food_court",
+      "area": "Ramavarappadu",
+      "city": "Vijayawada",
+      "lat": 16.52083,
+      "lng": 80.69178,
+      "image": "https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=1200&q=80",
+      "tags": [
+        "Tiffin & breakfast"
+      ],
+      "description": "An Indian food court in Ramavarappadu, Vijayawada.",
+      "hours": "",
+      "address": "",
+      "osm": "https://www.openstreetmap.org/node/11691351065"
+    },
+    {
+      "id": "osm-n12852680422",
       "name": "Prasanthi Tea Corner",
       "cuisine": "Cafes",
       "kind": "cafe",
@@ -2913,7 +4826,7 @@
       "osm": "https://www.openstreetmap.org/node/12852680422"
     },
     {
-      "id": "r176",
+      "id": "osm-n12875378532",
       "name": "Priya Aahar Foods",
       "cuisine": "Indian",
       "kind": "restaurant",
@@ -2929,7 +4842,25 @@
       "osm": "https://www.openstreetmap.org/node/12875378532"
     },
     {
-      "id": "r177",
+      "id": "osm-n11573018972",
+      "name": "Proffles",
+      "cuisine": "Desserts",
+      "kind": "bakery",
+      "area": "Labbipet",
+      "city": "Vijayawada",
+      "lat": 16.50722,
+      "lng": 80.644,
+      "image": "https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=1200&q=80",
+      "tags": [
+        "Bakery"
+      ],
+      "description": "A bakery in Labbipet, Vijayawada.",
+      "hours": "",
+      "address": "",
+      "osm": "https://www.openstreetmap.org/node/11573018972"
+    },
+    {
+      "id": "osm-n12854854712",
       "name": "Pulka Point",
       "cuisine": "Street Food",
       "kind": "fast_food",
@@ -2945,7 +4876,7 @@
       "osm": "https://www.openstreetmap.org/node/12854854712"
     },
     {
-      "id": "r178",
+      "id": "osm-n13207677273",
       "name": "Punjabi Dhaba",
       "cuisine": "Indian",
       "kind": "restaurant",
@@ -2963,7 +4894,7 @@
       "osm": "https://www.openstreetmap.org/node/13207677273"
     },
     {
-      "id": "r179",
+      "id": "osm-n12996850298",
       "name": "Pvr Tiffin Centre",
       "cuisine": "Indian",
       "kind": "fast_food",
@@ -2982,7 +4913,7 @@
       "osm": "https://www.openstreetmap.org/node/12996850298"
     },
     {
-      "id": "r180",
+      "id": "osm-n11653121060",
       "name": "Quality Food Corner",
       "cuisine": "Street Food",
       "kind": "fast_food",
@@ -2998,7 +4929,23 @@
       "osm": "https://www.openstreetmap.org/node/11653121060"
     },
     {
-      "id": "r181",
+      "id": "osm-n12868327081",
+      "name": "RR Durbar",
+      "cuisine": "Fast Food",
+      "kind": "restaurant",
+      "area": "Benz Circle",
+      "city": "Vijayawada",
+      "lat": 16.4913,
+      "lng": 80.65495,
+      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=1200&q=80",
+      "tags": [],
+      "description": "A fast food restaurant in Benz Circle, Vijayawada.",
+      "hours": "",
+      "address": "",
+      "osm": "https://www.openstreetmap.org/node/12868327081"
+    },
+    {
+      "id": "osm-n4446653455",
       "name": "RR Durbar",
       "cuisine": "Indian",
       "kind": "restaurant",
@@ -3016,7 +4963,7 @@
       "osm": "https://www.openstreetmap.org/node/4446653455"
     },
     {
-      "id": "r182",
+      "id": "osm-n12854843092",
       "name": "RR Joints",
       "cuisine": "Indian",
       "kind": "restaurant",
@@ -3032,7 +4979,23 @@
       "osm": "https://www.openstreetmap.org/node/12854843092"
     },
     {
-      "id": "r183",
+      "id": "osm-n12618091284",
+      "name": "Ragada Wale",
+      "cuisine": "Street Food",
+      "kind": "fast_food",
+      "area": "Bhavanipuram",
+      "city": "Vijayawada",
+      "lat": 16.5346,
+      "lng": 80.5981,
+      "image": "https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=1200&q=80",
+      "tags": [],
+      "description": "A street food quick-service spot in Bhavanipuram, Vijayawada.",
+      "hours": "",
+      "address": "",
+      "osm": "https://www.openstreetmap.org/node/12618091284"
+    },
+    {
+      "id": "osm-n11583144723",
       "name": "Ragada Wale",
       "cuisine": "Street Food",
       "kind": "restaurant",
@@ -3048,7 +5011,7 @@
       "osm": "https://www.openstreetmap.org/node/11583144723"
     },
     {
-      "id": "r184",
+      "id": "osm-n3243965526",
       "name": "Raghavendra Hotel & Tiffins",
       "cuisine": "Indian",
       "kind": "cafe",
@@ -3066,7 +5029,7 @@
       "osm": "https://www.openstreetmap.org/node/3243965526"
     },
     {
-      "id": "r185",
+      "id": "osm-n12993634011",
       "name": "Rahmans multi cuisine restaurant",
       "cuisine": "Indian",
       "kind": "restaurant",
@@ -3082,7 +5045,7 @@
       "osm": "https://www.openstreetmap.org/node/12993634011"
     },
     {
-      "id": "r186",
+      "id": "osm-n12607610883",
       "name": "Raj Darbar Restaurant",
       "cuisine": "Indian",
       "kind": "restaurant",
@@ -3098,7 +5061,7 @@
       "osm": "https://www.openstreetmap.org/node/12607610883"
     },
     {
-      "id": "r187",
+      "id": "osm-n12993645260",
       "name": "Rajadani Food",
       "cuisine": "Street Food",
       "kind": "fast_food",
@@ -3115,7 +5078,7 @@
       "osm": "https://www.openstreetmap.org/node/12993645260"
     },
     {
-      "id": "r188",
+      "id": "osm-n12993605785",
       "name": "Rajadhani Foods , Veg And Non Veg",
       "cuisine": "Street Food",
       "kind": "fast_food",
@@ -3132,7 +5095,7 @@
       "osm": "https://www.openstreetmap.org/node/12993605785"
     },
     {
-      "id": "r189",
+      "id": "osm-n12993624950",
       "name": "Rajarajeswari Tea& tiffen Centre",
       "cuisine": "Cafes",
       "kind": "fast_food",
@@ -3149,7 +5112,7 @@
       "osm": "https://www.openstreetmap.org/node/12993624950"
     },
     {
-      "id": "r190",
+      "id": "osm-n12992003968",
       "name": "Rajasthan Tea Stall",
       "cuisine": "Cafes",
       "kind": "fast_food",
@@ -3165,7 +5128,7 @@
       "osm": "https://www.openstreetmap.org/node/12992003968"
     },
     {
-      "id": "r191",
+      "id": "osm-n12852507083",
       "name": "Ramya Curry Point",
       "cuisine": "Street Food",
       "kind": "fast_food",
@@ -3181,7 +5144,23 @@
       "osm": "https://www.openstreetmap.org/node/12852507083"
     },
     {
-      "id": "r192",
+      "id": "osm-n12993636735",
+      "name": "Rasna Bar",
+      "cuisine": "Bars",
+      "kind": "bar",
+      "area": "Poranki",
+      "city": "Vijayawada",
+      "lat": 16.47662,
+      "lng": 80.70886,
+      "image": "https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=1200&q=80",
+      "tags": [],
+      "description": "A bar in Poranki, Vijayawada.",
+      "hours": "",
+      "address": "",
+      "osm": "https://www.openstreetmap.org/node/12993636735"
+    },
+    {
+      "id": "osm-n4446645573",
       "name": "Rasoie",
       "cuisine": "Indian",
       "kind": "restaurant",
@@ -3198,7 +5177,23 @@
       "osm": "https://www.openstreetmap.org/node/4446645573"
     },
     {
-      "id": "r193",
+      "id": "osm-n6202798190",
+      "name": "Rassana Resturant & Bar",
+      "cuisine": "Bars",
+      "kind": "bar",
+      "area": "Penamaluru",
+      "city": "Vijayawada",
+      "lat": 16.47221,
+      "lng": 80.71821,
+      "image": "https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=1200&q=80",
+      "tags": [],
+      "description": "A bar in Penamaluru, Vijayawada.",
+      "hours": "",
+      "address": "",
+      "osm": "https://www.openstreetmap.org/node/6202798190"
+    },
+    {
+      "id": "osm-n13207677272",
       "name": "Red Chillies",
       "cuisine": "Indian",
       "kind": "restaurant",
@@ -3214,7 +5209,41 @@
       "osm": "https://www.openstreetmap.org/node/13207677272"
     },
     {
-      "id": "r194",
+      "id": "osm-n12399009152",
+      "name": "Red Oven",
+      "cuisine": "Desserts",
+      "kind": "bakery",
+      "area": "Gollapudi",
+      "city": "Vijayawada",
+      "lat": 16.5433,
+      "lng": 80.57984,
+      "image": "https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=1200&q=80",
+      "tags": [
+        "Bakery"
+      ],
+      "description": "A bakery in Gollapudi, Vijayawada.",
+      "hours": "",
+      "address": "",
+      "osm": "https://www.openstreetmap.org/node/12399009152"
+    },
+    {
+      "id": "osm-n12993640985",
+      "name": "Restaurant And Bar",
+      "cuisine": "Bars",
+      "kind": "bar",
+      "area": "Poranki",
+      "city": "Vijayawada",
+      "lat": 16.4763,
+      "lng": 80.70975,
+      "image": "https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=1200&q=80",
+      "tags": [],
+      "description": "A bar in Poranki, Vijayawada.",
+      "hours": "",
+      "address": "",
+      "osm": "https://www.openstreetmap.org/node/12993640985"
+    },
+    {
+      "id": "osm-n11618920793",
       "name": "Roll Over",
       "cuisine": "Desserts",
       "kind": "ice_cream",
@@ -3224,13 +5253,13 @@
       "lng": 80.64806,
       "image": "https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=1200&q=80",
       "tags": [],
-      "description": "A dessert ice cream parlour in Labbipet, Vijayawada.",
+      "description": "An ice cream parlour in Labbipet, Vijayawada.",
       "hours": "",
       "address": "",
       "osm": "https://www.openstreetmap.org/node/11618920793"
     },
     {
-      "id": "r195",
+      "id": "osm-n12875445031",
       "name": "Royal Nawaab Restaurant",
       "cuisine": "Indian",
       "kind": "restaurant",
@@ -3246,7 +5275,7 @@
       "osm": "https://www.openstreetmap.org/node/12875445031"
     },
     {
-      "id": "r196",
+      "id": "osm-n12992450728",
       "name": "Ruthika Home Foods",
       "cuisine": "Street Food",
       "kind": "fast_food",
@@ -3263,7 +5292,7 @@
       "osm": "https://www.openstreetmap.org/node/12992450728"
     },
     {
-      "id": "r197",
+      "id": "osm-n12846602893",
       "name": "SHAVARMA POINT",
       "cuisine": "Street Food",
       "kind": "fast_food",
@@ -3279,7 +5308,7 @@
       "osm": "https://www.openstreetmap.org/node/12846602893"
     },
     {
-      "id": "r198",
+      "id": "osm-n12852861501",
       "name": "SK Curries Point",
       "cuisine": "Street Food",
       "kind": "fast_food",
@@ -3295,7 +5324,60 @@
       "osm": "https://www.openstreetmap.org/node/12852861501"
     },
     {
-      "id": "r199",
+      "id": "osm-n12996880035",
+      "name": "SLT Wines",
+      "cuisine": "Bars",
+      "kind": "bar",
+      "area": "Kanuru",
+      "city": "Vijayawada",
+      "lat": 16.48518,
+      "lng": 80.68652,
+      "image": "https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=1200&q=80",
+      "tags": [],
+      "description": "A bar in Kanuru, Vijayawada.",
+      "hours": "10:00-11:00",
+      "address": "",
+      "phone": "+91 93999 39393",
+      "osm": "https://www.openstreetmap.org/node/12996880035"
+    },
+    {
+      "id": "osm-n12991242231",
+      "name": "SLV BANGLORE CAKE HOUSE, Near Kuragayala Market",
+      "cuisine": "Desserts",
+      "kind": "bakery",
+      "area": "Kanuru",
+      "city": "Vijayawada",
+      "lat": 16.49573,
+      "lng": 80.68998,
+      "image": "https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=1200&q=80",
+      "tags": [
+        "Bakery"
+      ],
+      "description": "A bakery in Kanuru, Vijayawada.",
+      "hours": "",
+      "address": "",
+      "osm": "https://www.openstreetmap.org/node/12991242231"
+    },
+    {
+      "id": "osm-w1133438826",
+      "name": "SPAV Mess",
+      "cuisine": "Indian",
+      "kind": "food_court",
+      "area": "Benz Circle",
+      "city": "Vijayawada",
+      "lat": 16.50503,
+      "lng": 80.6563,
+      "image": "https://images.unsplash.com/photo-1630383249896-424e482df921?auto=format&fit=crop&w=1200&q=80",
+      "tags": [
+        "Tiffin & breakfast"
+      ],
+      "description": "An Indian food court in Benz Circle, Vijayawada.",
+      "hours": "",
+      "address": "",
+      "osm": "https://www.openstreetmap.org/way/1133438826"
+    },
+    {
+      "id": "osm-n12868348314",
       "name": "SS Biriyani & Curry Point",
       "cuisine": "Biryani",
       "kind": "restaurant",
@@ -3311,7 +5393,7 @@
       "osm": "https://www.openstreetmap.org/node/12868348314"
     },
     {
-      "id": "r200",
+      "id": "osm-w342986338",
       "name": "SSS Idly",
       "cuisine": "Indian",
       "kind": "restaurant",
@@ -3329,7 +5411,7 @@
       "osm": "https://www.openstreetmap.org/way/342986338"
     },
     {
-      "id": "r201",
+      "id": "osm-w414086147",
       "name": "Sai Ganesh Food Junctiono",
       "cuisine": "Street Food",
       "kind": "restaurant",
@@ -3345,7 +5427,7 @@
       "osm": "https://www.openstreetmap.org/way/414086147"
     },
     {
-      "id": "r202",
+      "id": "osm-n6207604690",
       "name": "Sai Good Morning Tea & Snacks",
       "cuisine": "Cafes",
       "kind": "cafe",
@@ -3361,7 +5443,7 @@
       "osm": "https://www.openstreetmap.org/node/6207604690"
     },
     {
-      "id": "r203",
+      "id": "osm-n11572978865",
       "name": "Sai Silver Biryani",
       "cuisine": "Biryani",
       "kind": "restaurant",
@@ -3377,7 +5459,7 @@
       "osm": "https://www.openstreetmap.org/node/11572978865"
     },
     {
-      "id": "r204",
+      "id": "osm-n12852858673",
       "name": "Sairam Tiffins Mess",
       "cuisine": "Indian",
       "kind": "restaurant",
@@ -3395,7 +5477,7 @@
       "osm": "https://www.openstreetmap.org/node/12852858673"
     },
     {
-      "id": "r205",
+      "id": "osm-n5640852821",
       "name": "Saiteja Tiffin centre",
       "cuisine": "Indian",
       "kind": "restaurant",
@@ -3413,7 +5495,7 @@
       "osm": "https://www.openstreetmap.org/node/5640852821"
     },
     {
-      "id": "r206",
+      "id": "osm-n12997669349",
       "name": "Saleem Kalyani Biryani Point",
       "cuisine": "Biryani",
       "kind": "restaurant",
@@ -3429,7 +5511,7 @@
       "osm": "https://www.openstreetmap.org/node/12997669349"
     },
     {
-      "id": "r207",
+      "id": "osm-n11583144724",
       "name": "Sandwich Zone",
       "cuisine": "Fast Food",
       "kind": "fast_food",
@@ -3445,7 +5527,7 @@
       "osm": "https://www.openstreetmap.org/node/11583144724"
     },
     {
-      "id": "r208",
+      "id": "osm-n11696749106",
       "name": "Seven Days Fast Food",
       "cuisine": "Street Food",
       "kind": "fast_food",
@@ -3461,7 +5543,7 @@
       "osm": "https://www.openstreetmap.org/node/11696749106"
     },
     {
-      "id": "r209",
+      "id": "osm-n12875527619",
       "name": "Shake Square",
       "cuisine": "Indian",
       "kind": "restaurant",
@@ -3477,7 +5559,7 @@
       "osm": "https://www.openstreetmap.org/node/12875527619"
     },
     {
-      "id": "r210",
+      "id": "osm-n12870983909",
       "name": "Shakes & Burgers",
       "cuisine": "Fast Food",
       "kind": "restaurant",
@@ -3493,7 +5575,7 @@
       "osm": "https://www.openstreetmap.org/node/12870983909"
     },
     {
-      "id": "r211",
+      "id": "osm-n12875556615",
       "name": "Shawarma Grill",
       "cuisine": "Street Food",
       "kind": "restaurant",
@@ -3509,7 +5591,7 @@
       "osm": "https://www.openstreetmap.org/node/12875556615"
     },
     {
-      "id": "r212",
+      "id": "osm-n12854874200",
       "name": "Shawarma Point",
       "cuisine": "Street Food",
       "kind": "fast_food",
@@ -3525,7 +5607,24 @@
       "osm": "https://www.openstreetmap.org/node/12854874200"
     },
     {
-      "id": "r213",
+      "id": "osm-n12993696456",
+      "name": "Shiridi Sai",
+      "cuisine": "Street Food",
+      "kind": "fast_food",
+      "area": "Poranki",
+      "city": "Vijayawada",
+      "lat": 16.47616,
+      "lng": 80.7072,
+      "image": "https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=1200&q=80",
+      "tags": [],
+      "description": "A street food quick-service spot in Poranki, Vijayawada.",
+      "hours": "",
+      "address": "",
+      "phone": "+91 99486 11816",
+      "osm": "https://www.openstreetmap.org/node/12993696456"
+    },
+    {
+      "id": "osm-n6207604688",
       "name": "Shridi Sai Fast Food",
       "cuisine": "Street Food",
       "kind": "restaurant",
@@ -3541,7 +5640,7 @@
       "osm": "https://www.openstreetmap.org/node/6207604688"
     },
     {
-      "id": "r214",
+      "id": "osm-n7829657984",
       "name": "Silver Spoon",
       "cuisine": "Indian",
       "kind": "restaurant",
@@ -3557,7 +5656,41 @@
       "osm": "https://www.openstreetmap.org/node/7829657984"
     },
     {
-      "id": "r215",
+      "id": "osm-n12991254301",
+      "name": "Sk shubani",
+      "cuisine": "Street Food",
+      "kind": "fast_food",
+      "area": "Prasadampadu",
+      "city": "Vijayawada",
+      "lat": 16.50953,
+      "lng": 80.7205,
+      "image": "https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=1200&q=80",
+      "tags": [],
+      "description": "A street food quick-service spot in Prasadampadu, Vijayawada.",
+      "hours": "",
+      "address": "",
+      "osm": "https://www.openstreetmap.org/node/12991254301"
+    },
+    {
+      "id": "osm-n12862666658",
+      "name": "Snack Items",
+      "cuisine": "Desserts",
+      "kind": "bakery",
+      "area": "Satyanarayanapuram",
+      "city": "Vijayawada",
+      "lat": 16.52105,
+      "lng": 80.63156,
+      "image": "https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?auto=format&fit=crop&w=1200&q=80",
+      "tags": [
+        "Bakery"
+      ],
+      "description": "A bakery in Satyanarayanapuram, Vijayawada.",
+      "hours": "",
+      "address": "",
+      "osm": "https://www.openstreetmap.org/node/12862666658"
+    },
+    {
+      "id": "osm-n4446684665",
       "name": "Southern Spice",
       "cuisine": "Indian",
       "kind": "restaurant",
@@ -3575,7 +5708,23 @@
       "osm": "https://www.openstreetmap.org/node/4446684665"
     },
     {
-      "id": "r216",
+      "id": "osm-n12993651454",
+      "name": "Sowmya Fast Food",
+      "cuisine": "Street Food",
+      "kind": "fast_food",
+      "area": "Poranki",
+      "city": "Vijayawada",
+      "lat": 16.47641,
+      "lng": 80.70961,
+      "image": "https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=1200&q=80",
+      "tags": [],
+      "description": "A street food quick-service spot in Poranki, Vijayawada.",
+      "hours": "",
+      "address": "",
+      "osm": "https://www.openstreetmap.org/node/12993651454"
+    },
+    {
+      "id": "osm-n12875650080",
       "name": "Spicy Biriyani Hub",
       "cuisine": "Biryani",
       "kind": "restaurant",
@@ -3591,7 +5740,7 @@
       "osm": "https://www.openstreetmap.org/node/12875650080"
     },
     {
-      "id": "r217",
+      "id": "osm-n12849318051",
       "name": "Springs",
       "cuisine": "Cafes",
       "kind": "cafe",
@@ -3607,7 +5756,41 @@
       "osm": "https://www.openstreetmap.org/node/12849318051"
     },
     {
-      "id": "r218",
+      "id": "osm-n12993628540",
+      "name": "Sree Vani",
+      "cuisine": "Desserts",
+      "kind": "bakery",
+      "area": "Poranki",
+      "city": "Vijayawada",
+      "lat": 16.4767,
+      "lng": 80.7076,
+      "image": "https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=1200&q=80",
+      "tags": [
+        "Bakery"
+      ],
+      "description": "A bakery in Poranki, Vijayawada.",
+      "hours": "",
+      "address": "",
+      "osm": "https://www.openstreetmap.org/node/12993628540"
+    },
+    {
+      "id": "osm-n12991247006",
+      "name": "Sree chandana Spicy Kitchen",
+      "cuisine": "Indian",
+      "kind": "restaurant",
+      "area": "Prasadampadu",
+      "city": "Vijayawada",
+      "lat": 16.50993,
+      "lng": 80.7179,
+      "image": "https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=1200&q=80",
+      "tags": [],
+      "description": "An Indian restaurant in Prasadampadu, Vijayawada.",
+      "hours": "",
+      "address": "",
+      "osm": "https://www.openstreetmap.org/node/12991247006"
+    },
+    {
+      "id": "osm-n3243965529",
       "name": "Sreenu Tea and Fast food",
       "cuisine": "Cafes",
       "kind": "cafe",
@@ -3623,7 +5806,7 @@
       "osm": "https://www.openstreetmap.org/node/3243965529"
     },
     {
-      "id": "r219",
+      "id": "osm-n12875542144",
       "name": "Sri Anjaneya Restaurant",
       "cuisine": "Indian",
       "kind": "restaurant",
@@ -3639,7 +5822,7 @@
       "osm": "https://www.openstreetmap.org/node/12875542144"
     },
     {
-      "id": "r220",
+      "id": "osm-w415798752",
       "name": "Sri Anjaneya Restaurants",
       "cuisine": "Indian",
       "kind": "restaurant",
@@ -3658,7 +5841,26 @@
       "osm": "https://www.openstreetmap.org/way/415798752"
     },
     {
-      "id": "r221",
+      "id": "osm-n12993678319",
+      "name": "Sri Annapurna Tiffine",
+      "cuisine": "Indian",
+      "kind": "fast_food",
+      "area": "Poranki",
+      "city": "Vijayawada",
+      "lat": 16.47617,
+      "lng": 80.70728,
+      "image": "https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=1200&q=80",
+      "tags": [
+        "Tiffin & breakfast"
+      ],
+      "description": "An Indian quick-service spot in Poranki, Vijayawada.",
+      "hours": "06:00-22:00",
+      "address": "",
+      "phone": "+91 96520 33366",
+      "osm": "https://www.openstreetmap.org/node/12993678319"
+    },
+    {
+      "id": "osm-n12425519488",
       "name": "Sri Balaji Fast Foods",
       "cuisine": "Street Food",
       "kind": "fast_food",
@@ -3674,7 +5876,25 @@
       "osm": "https://www.openstreetmap.org/node/12425519488"
     },
     {
-      "id": "r222",
+      "id": "osm-n11583144719",
+      "name": "Sri Balaji Ghee Sweets",
+      "cuisine": "Desserts",
+      "kind": "confectionery",
+      "area": "Labbipet",
+      "city": "Vijayawada",
+      "lat": 16.50404,
+      "lng": 80.64385,
+      "image": "https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?auto=format&fit=crop&w=1200&q=80",
+      "tags": [
+        "Sweet shop"
+      ],
+      "description": "A sweet shop in Labbipet, Vijayawada.",
+      "hours": "",
+      "address": "",
+      "osm": "https://www.openstreetmap.org/node/11583144719"
+    },
+    {
+      "id": "osm-n12875655622",
       "name": "Sri Durga Vilas",
       "cuisine": "Indian",
       "kind": "restaurant",
@@ -3692,7 +5912,7 @@
       "osm": "https://www.openstreetmap.org/node/12875655622"
     },
     {
-      "id": "r223",
+      "id": "osm-n12996847611",
       "name": "Sri Gayathri Samosa",
       "cuisine": "Street Food",
       "kind": "fast_food",
@@ -3709,7 +5929,7 @@
       "osm": "https://www.openstreetmap.org/node/12996847611"
     },
     {
-      "id": "r224",
+      "id": "osm-n12875545858",
       "name": "Sri Karthikeya Tiffin Centre",
       "cuisine": "Indian",
       "kind": "restaurant",
@@ -3727,7 +5947,23 @@
       "osm": "https://www.openstreetmap.org/node/12875545858"
     },
     {
-      "id": "r225",
+      "id": "osm-n6202698987",
+      "name": "Sri Karuna Bar & Resturant",
+      "cuisine": "Bars",
+      "kind": "bar",
+      "area": "Vidyadharapuram",
+      "city": "Vijayawada",
+      "lat": 16.52792,
+      "lng": 80.60462,
+      "image": "https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=1200&q=80",
+      "tags": [],
+      "description": "A bar in Vidyadharapuram, Vijayawada.",
+      "hours": "",
+      "address": "",
+      "osm": "https://www.openstreetmap.org/node/6202698987"
+    },
+    {
+      "id": "osm-n12993629032",
       "name": "Sri Kota Durga Amma Mess",
       "cuisine": "Indian",
       "kind": "fast_food",
@@ -3746,7 +5982,7 @@
       "osm": "https://www.openstreetmap.org/node/12993629032"
     },
     {
-      "id": "r226",
+      "id": "osm-n12868330187",
       "name": "Sri Lakshmi Fast Food Centre",
       "cuisine": "Street Food",
       "kind": "fast_food",
@@ -3762,7 +5998,25 @@
       "osm": "https://www.openstreetmap.org/node/12868330187"
     },
     {
-      "id": "r227",
+      "id": "osm-n12993615818",
+      "name": "Sri Narayana Swamy",
+      "cuisine": "Desserts",
+      "kind": "bakery",
+      "area": "Ramavarappadu",
+      "city": "Vijayawada",
+      "lat": 16.50678,
+      "lng": 80.67868,
+      "image": "https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=1200&q=80",
+      "tags": [
+        "Bakery"
+      ],
+      "description": "A bakery in Ramavarappadu, Vijayawada.",
+      "hours": "",
+      "address": "",
+      "osm": "https://www.openstreetmap.org/node/12993615818"
+    },
+    {
+      "id": "osm-n12607673814",
       "name": "Sri Navyata Fast Food",
       "cuisine": "Street Food",
       "kind": "restaurant",
@@ -3778,7 +6032,44 @@
       "osm": "https://www.openstreetmap.org/node/12607673814"
     },
     {
-      "id": "r228",
+      "id": "osm-n12993650821",
+      "name": "Sri Poojitha Team Tiffines",
+      "cuisine": "Indian",
+      "kind": "fast_food",
+      "area": "Poranki",
+      "city": "Vijayawada",
+      "lat": 16.47668,
+      "lng": 80.70514,
+      "image": "https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=1200&q=80",
+      "tags": [
+        "Tiffin & breakfast"
+      ],
+      "description": "An Indian quick-service spot in Poranki, Vijayawada.",
+      "hours": "06:00-21:00",
+      "address": "",
+      "phone": "+91 99486 16377",
+      "osm": "https://www.openstreetmap.org/node/12993650821"
+    },
+    {
+      "id": "osm-n12993631297",
+      "name": "Sri RK Sweet Shop",
+      "cuisine": "Desserts",
+      "kind": "confectionery",
+      "area": "Gunadala",
+      "city": "Vijayawada",
+      "lat": 16.52262,
+      "lng": 80.66389,
+      "image": "https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=1200&q=80",
+      "tags": [
+        "Sweet shop"
+      ],
+      "description": "A sweet shop in Gunadala, Vijayawada.",
+      "hours": "",
+      "address": "",
+      "osm": "https://www.openstreetmap.org/node/12993631297"
+    },
+    {
+      "id": "osm-n11571990789",
       "name": "Sri Rajeswari Tiffin Center",
       "cuisine": "Indian",
       "kind": "fast_food",
@@ -3796,7 +6087,7 @@
       "osm": "https://www.openstreetmap.org/node/11571990789"
     },
     {
-      "id": "r229",
+      "id": "osm-n12999358566",
       "name": "Sri Rama Fastfood",
       "cuisine": "Street Food",
       "kind": "restaurant",
@@ -3812,7 +6103,61 @@
       "osm": "https://www.openstreetmap.org/node/12999358566"
     },
     {
-      "id": "r230",
+      "id": "osm-n11697633204",
+      "name": "Sri Rama Sweets Bakery",
+      "cuisine": "Desserts",
+      "kind": "confectionery",
+      "area": "Satyanarayanapuram",
+      "city": "Vijayawada",
+      "lat": 16.521,
+      "lng": 80.63835,
+      "image": "https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=1200&q=80",
+      "tags": [
+        "Sweet shop"
+      ],
+      "description": "A sweet shop in Satyanarayanapuram, Vijayawada.",
+      "hours": "",
+      "address": "",
+      "osm": "https://www.openstreetmap.org/node/11697633204"
+    },
+    {
+      "id": "osm-n12994124487",
+      "name": "Sri Sai Baba Sweets & Cakes",
+      "cuisine": "Desserts",
+      "kind": "bakery",
+      "area": "Auto Nagar",
+      "city": "Vijayawada",
+      "lat": 16.4902,
+      "lng": 80.67197,
+      "image": "https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?auto=format&fit=crop&w=1200&q=80",
+      "tags": [
+        "Bakery"
+      ],
+      "description": "A bakery in Auto Nagar, Vijayawada.",
+      "hours": "10:00-22:00",
+      "address": "",
+      "osm": "https://www.openstreetmap.org/node/12994124487"
+    },
+    {
+      "id": "osm-n12994043261",
+      "name": "Sri Sai Baba Sweets And Bakery",
+      "cuisine": "Desserts",
+      "kind": "bakery",
+      "area": "Auto Nagar",
+      "city": "Vijayawada",
+      "lat": 16.49011,
+      "lng": 80.67218,
+      "image": "https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=1200&q=80",
+      "tags": [
+        "Bakery"
+      ],
+      "description": "A bakery in Auto Nagar, Vijayawada.",
+      "hours": "10:00-22:00",
+      "address": "",
+      "osm": "https://www.openstreetmap.org/node/12994043261"
+    },
+    {
+      "id": "osm-n12994117923",
       "name": "Sri Sai Fast Foods",
       "cuisine": "Street Food",
       "kind": "fast_food",
@@ -3828,7 +6173,23 @@
       "osm": "https://www.openstreetmap.org/node/12994117923"
     },
     {
-      "id": "r231",
+      "id": "osm-n11691374609",
+      "name": "Sri Sai Home Foods",
+      "cuisine": "Indian",
+      "kind": "food_court",
+      "area": "Ramavarappadu",
+      "city": "Vijayawada",
+      "lat": 16.5205,
+      "lng": 80.69132,
+      "image": "https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=1200&q=80",
+      "tags": [],
+      "description": "An Indian food court in Ramavarappadu, Vijayawada.",
+      "hours": "",
+      "address": "",
+      "osm": "https://www.openstreetmap.org/node/11691374609"
+    },
+    {
+      "id": "osm-n11472898360",
       "name": "Sri Sai Ram Hot Chips",
       "cuisine": "Street Food",
       "kind": "fast_food",
@@ -3844,7 +6205,42 @@
       "osm": "https://www.openstreetmap.org/node/11472898360"
     },
     {
-      "id": "r232",
+      "id": "osm-w403243793",
+      "name": "Sri Sairam",
+      "cuisine": "Desserts",
+      "kind": "bakery",
+      "area": "Gollapudi",
+      "city": "Vijayawada",
+      "lat": 16.54377,
+      "lng": 80.5794,
+      "image": "https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=1200&q=80",
+      "tags": [
+        "Bakery"
+      ],
+      "description": "A bakery in Gollapudi, Vijayawada.",
+      "hours": "",
+      "address": "",
+      "osm": "https://www.openstreetmap.org/way/403243793"
+    },
+    {
+      "id": "osm-n12996777394",
+      "name": "Sri Sairam Hot Chips",
+      "cuisine": "Street Food",
+      "kind": "fast_food",
+      "area": "Kanuru",
+      "city": "Vijayawada",
+      "lat": 16.4957,
+      "lng": 80.69063,
+      "image": "https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=1200&q=80",
+      "tags": [],
+      "description": "A street food quick-service spot in Kanuru, Vijayawada.",
+      "hours": "Mo-Sa 10:00-10:00",
+      "address": "",
+      "phone": "+91 63048 86031",
+      "osm": "https://www.openstreetmap.org/node/12996777394"
+    },
+    {
+      "id": "osm-n11664626236",
       "name": "Sri Satya Sai Hotel",
       "cuisine": "Indian",
       "kind": "restaurant",
@@ -3860,7 +6256,7 @@
       "osm": "https://www.openstreetmap.org/node/11664626236"
     },
     {
-      "id": "r233",
+      "id": "osm-n12991256312",
       "name": "Sri Shanumukha Foods",
       "cuisine": "Street Food",
       "kind": "fast_food",
@@ -3876,7 +6272,7 @@
       "osm": "https://www.openstreetmap.org/node/12991256312"
     },
     {
-      "id": "r234",
+      "id": "osm-n12993605550",
       "name": "Sri Umiya Pav Bhaji Center",
       "cuisine": "Street Food",
       "kind": "fast_food",
@@ -3892,7 +6288,7 @@
       "osm": "https://www.openstreetmap.org/node/12993605550"
     },
     {
-      "id": "r235",
+      "id": "osm-n12991173764",
       "name": "Sri Venkamanba Tea And Tiffin",
       "cuisine": "Cafes",
       "kind": "fast_food",
@@ -3909,7 +6305,7 @@
       "osm": "https://www.openstreetmap.org/node/12991173764"
     },
     {
-      "id": "r236",
+      "id": "osm-n12875657617",
       "name": "Sri Venkata Durga Old Springs",
       "cuisine": "Fast Food",
       "kind": "restaurant",
@@ -3925,7 +6321,7 @@
       "osm": "https://www.openstreetmap.org/node/12875657617"
     },
     {
-      "id": "r237",
+      "id": "osm-n3243965527",
       "name": "Sri Venkata Ramana Bakery",
       "cuisine": "Desserts",
       "kind": "cafe",
@@ -3941,7 +6337,7 @@
       "osm": "https://www.openstreetmap.org/node/3243965527"
     },
     {
-      "id": "r238",
+      "id": "osm-n11691305480",
       "name": "Sri Venkateswara Mess",
       "cuisine": "Indian",
       "kind": "restaurant",
@@ -3959,7 +6355,7 @@
       "osm": "https://www.openstreetmap.org/node/11691305480"
     },
     {
-      "id": "r239",
+      "id": "osm-n12993622002",
       "name": "Srushi",
       "cuisine": "Indian",
       "kind": "restaurant",
@@ -3975,7 +6371,7 @@
       "osm": "https://www.openstreetmap.org/node/12993622002"
     },
     {
-      "id": "r240",
+      "id": "osm-n12854849811",
       "name": "Ss Biryani",
       "cuisine": "Biryani",
       "kind": "fast_food",
@@ -3991,7 +6387,7 @@
       "osm": "https://www.openstreetmap.org/node/12854849811"
     },
     {
-      "id": "r241",
+      "id": "osm-n12875547906",
       "name": "Starbucks",
       "cuisine": "Cafes",
       "kind": "cafe",
@@ -4007,7 +6403,7 @@
       "osm": "https://www.openstreetmap.org/node/12875547906"
     },
     {
-      "id": "r242",
+      "id": "osm-n12995806322",
       "name": "Subani Hotel",
       "cuisine": "Indian",
       "kind": "restaurant",
@@ -4023,7 +6419,7 @@
       "osm": "https://www.openstreetmap.org/node/12995806322"
     },
     {
-      "id": "r243",
+      "id": "osm-n12408965120",
       "name": "Subbayya Gari Hotel",
       "cuisine": "Indian",
       "kind": "restaurant",
@@ -4039,7 +6435,7 @@
       "osm": "https://www.openstreetmap.org/node/12408965120"
     },
     {
-      "id": "r244",
+      "id": "osm-n10105868986",
       "name": "Subway",
       "cuisine": "Fast Food",
       "kind": "fast_food",
@@ -4055,7 +6451,39 @@
       "osm": "https://www.openstreetmap.org/node/10105868986"
     },
     {
-      "id": "r245",
+      "id": "osm-n12994314208",
+      "name": "Sudha Bar",
+      "cuisine": "Bars",
+      "kind": "bar",
+      "area": "One Town",
+      "city": "Vijayawada",
+      "lat": 16.5227,
+      "lng": 80.61162,
+      "image": "https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=1200&q=80",
+      "tags": [],
+      "description": "A bar in One Town, Vijayawada.",
+      "hours": "",
+      "address": "",
+      "osm": "https://www.openstreetmap.org/node/12994314208"
+    },
+    {
+      "id": "osm-n12991176865",
+      "name": "Swagath Family Restaurent",
+      "cuisine": "Indian",
+      "kind": "restaurant",
+      "area": "Prasadampadu",
+      "city": "Vijayawada",
+      "lat": 16.51396,
+      "lng": 80.70601,
+      "image": "https://images.unsplash.com/photo-1596797038530-2c107229654b?auto=format&fit=crop&w=1200&q=80",
+      "tags": [],
+      "description": "An Indian restaurant in Prasadampadu, Vijayawada.",
+      "hours": "",
+      "address": "",
+      "osm": "https://www.openstreetmap.org/node/12991176865"
+    },
+    {
+      "id": "osm-n12873263506",
       "name": "Swagath Restaurant",
       "cuisine": "Indian",
       "kind": "restaurant",
@@ -4071,7 +6499,25 @@
       "osm": "https://www.openstreetmap.org/node/12873263506"
     },
     {
-      "id": "r246",
+      "id": "osm-n11671770865",
+      "name": "Swagruha Foods",
+      "cuisine": "Desserts",
+      "kind": "confectionery",
+      "area": "Gandhinagar",
+      "city": "Vijayawada",
+      "lat": 16.51404,
+      "lng": 80.63131,
+      "image": "https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=1200&q=80",
+      "tags": [
+        "Sweet shop"
+      ],
+      "description": "A sweet shop in Gandhinagar, Vijayawada.",
+      "hours": "",
+      "address": "",
+      "osm": "https://www.openstreetmap.org/node/11671770865"
+    },
+    {
+      "id": "osm-n12875660635",
       "name": "Swasthik Biriyani Centre",
       "cuisine": "Biryani",
       "kind": "restaurant",
@@ -4087,7 +6533,59 @@
       "osm": "https://www.openstreetmap.org/node/12875660635"
     },
     {
-      "id": "r247",
+      "id": "osm-n11697416897",
+      "name": "Swathi Sweets",
+      "cuisine": "Desserts",
+      "kind": "confectionery",
+      "area": "Satyanarayanapuram",
+      "city": "Vijayawada",
+      "lat": 16.52612,
+      "lng": 80.63874,
+      "image": "https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=1200&q=80",
+      "tags": [
+        "Sweet shop"
+      ],
+      "description": "A sweet shop in Satyanarayanapuram, Vijayawada.",
+      "hours": "",
+      "address": "",
+      "osm": "https://www.openstreetmap.org/node/11697416897"
+    },
+    {
+      "id": "osm-n12189104962",
+      "name": "Sweet Assembly",
+      "cuisine": "Desserts",
+      "kind": "bakery",
+      "area": "Benz Circle",
+      "city": "Vijayawada",
+      "lat": 16.5029,
+      "lng": 80.65147,
+      "image": "https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=1200&q=80",
+      "tags": [
+        "Bakery"
+      ],
+      "description": "A bakery in Benz Circle, Vijayawada.",
+      "hours": "",
+      "address": "",
+      "osm": "https://www.openstreetmap.org/node/12189104962"
+    },
+    {
+      "id": "osm-n11652990813",
+      "name": "Sweet Magic",
+      "cuisine": "Desserts",
+      "kind": "restaurant",
+      "area": "Gunadala",
+      "city": "Vijayawada",
+      "lat": 16.5146,
+      "lng": 80.67,
+      "image": "https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=1200&q=80",
+      "tags": [],
+      "description": "A dessert restaurant in Gunadala, Vijayawada.",
+      "hours": "",
+      "address": "",
+      "osm": "https://www.openstreetmap.org/node/11652990813"
+    },
+    {
+      "id": "osm-n11586159924",
       "name": "Sweet Magic",
       "cuisine": "Desserts",
       "kind": "restaurant",
@@ -4103,7 +6601,39 @@
       "osm": "https://www.openstreetmap.org/node/11586159924"
     },
     {
-      "id": "r248",
+      "id": "osm-n11696854577",
+      "name": "Sweet Magic",
+      "cuisine": "Desserts",
+      "kind": "food_court",
+      "area": "Prasadampadu",
+      "city": "Vijayawada",
+      "lat": 16.51366,
+      "lng": 80.70741,
+      "image": "https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=1200&q=80",
+      "tags": [],
+      "description": "A food court in Prasadampadu, Vijayawada.",
+      "hours": "",
+      "address": "",
+      "osm": "https://www.openstreetmap.org/node/11696854577"
+    },
+    {
+      "id": "osm-n12993641869",
+      "name": "Sweet Magic",
+      "cuisine": "Desserts",
+      "kind": "fast_food",
+      "area": "Ramavarappadu",
+      "city": "Vijayawada",
+      "lat": 16.50427,
+      "lng": 80.67526,
+      "image": "https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=1200&q=80",
+      "tags": [],
+      "description": "A dessert quick-service spot in Ramavarappadu, Vijayawada.",
+      "hours": "",
+      "address": "",
+      "osm": "https://www.openstreetmap.org/node/12993641869"
+    },
+    {
+      "id": "osm-n12872818253",
       "name": "Sweet Magic Restaurant",
       "cuisine": "Desserts",
       "kind": "restaurant",
@@ -4119,7 +6649,25 @@
       "osm": "https://www.openstreetmap.org/node/12872818253"
     },
     {
-      "id": "r249",
+      "id": "osm-n12993681384",
+      "name": "Sweets And Bakrey",
+      "cuisine": "Desserts",
+      "kind": "pastry",
+      "area": "Poranki",
+      "city": "Vijayawada",
+      "lat": 16.47598,
+      "lng": 80.70723,
+      "image": "https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?auto=format&fit=crop&w=1200&q=80",
+      "tags": [
+        "Bakery"
+      ],
+      "description": "A pastry shop in Poranki, Vijayawada.",
+      "hours": "",
+      "address": "",
+      "osm": "https://www.openstreetmap.org/node/12993681384"
+    },
+    {
+      "id": "osm-n12996827138",
       "name": "Sweety Fast Foods",
       "cuisine": "Desserts",
       "kind": "fast_food",
@@ -4136,7 +6684,23 @@
       "osm": "https://www.openstreetmap.org/node/12996827138"
     },
     {
-      "id": "r250",
+      "id": "osm-n12873577899",
+      "name": "TFL",
+      "cuisine": "Indian",
+      "kind": "restaurant",
+      "area": "Labbipet",
+      "city": "Vijayawada",
+      "lat": 16.5066,
+      "lng": 80.64402,
+      "image": "https://images.unsplash.com/photo-1596797038530-2c107229654b?auto=format&fit=crop&w=1200&q=80",
+      "tags": [],
+      "description": "An Indian restaurant in Labbipet, Vijayawada.",
+      "hours": "",
+      "address": "",
+      "osm": "https://www.openstreetmap.org/node/12873577899"
+    },
+    {
+      "id": "osm-n4446676580",
       "name": "TFL",
       "cuisine": "Indian",
       "kind": "restaurant",
@@ -4154,7 +6718,7 @@
       "osm": "https://www.openstreetmap.org/node/4446676580"
     },
     {
-      "id": "r251",
+      "id": "osm-n12597660378",
       "name": "TPL restaurant",
       "cuisine": "Indian",
       "kind": "restaurant",
@@ -4170,7 +6734,7 @@
       "osm": "https://www.openstreetmap.org/node/12597660378"
     },
     {
-      "id": "r252",
+      "id": "osm-n12607673812",
       "name": "Taj Biryani Family Restaurant",
       "cuisine": "Biryani",
       "kind": "restaurant",
@@ -4186,7 +6750,7 @@
       "osm": "https://www.openstreetmap.org/node/12607673812"
     },
     {
-      "id": "r253",
+      "id": "osm-w414062426",
       "name": "Takeout kitchen",
       "cuisine": "Indian",
       "kind": "restaurant",
@@ -4202,7 +6766,7 @@
       "osm": "https://www.openstreetmap.org/way/414062426"
     },
     {
-      "id": "r254",
+      "id": "osm-n12850836729",
       "name": "Tarnaka",
       "cuisine": "Indian",
       "kind": "restaurant",
@@ -4218,7 +6782,7 @@
       "osm": "https://www.openstreetmap.org/node/12850836729"
     },
     {
-      "id": "r255",
+      "id": "osm-n12153102221",
       "name": "Tejasri Tiffins",
       "cuisine": "Indian",
       "kind": "fast_food",
@@ -4237,7 +6801,7 @@
       "osm": "https://www.openstreetmap.org/node/12153102221"
     },
     {
-      "id": "r256",
+      "id": "osm-n12189104964",
       "name": "Telugu Cafe",
       "cuisine": "Cafes",
       "kind": "cafe",
@@ -4253,7 +6817,7 @@
       "osm": "https://www.openstreetmap.org/node/12189104964"
     },
     {
-      "id": "r257",
+      "id": "osm-n12849292779",
       "name": "Temptations",
       "cuisine": "Indian",
       "kind": "restaurant",
@@ -4269,7 +6833,7 @@
       "osm": "https://www.openstreetmap.org/node/12849292779"
     },
     {
-      "id": "r258",
+      "id": "osm-n13018909445",
       "name": "Thalapakas Restaurent",
       "cuisine": "Indian",
       "kind": "restaurant",
@@ -4286,7 +6850,7 @@
       "osm": "https://www.openstreetmap.org/node/13018909445"
     },
     {
-      "id": "r259",
+      "id": "osm-w403045004",
       "name": "The Chocolate Room",
       "cuisine": "Desserts",
       "kind": "cafe",
@@ -4304,7 +6868,7 @@
       "osm": "https://www.openstreetmap.org/way/403045004"
     },
     {
-      "id": "r260",
+      "id": "osm-n12875511958",
       "name": "The Granios",
       "cuisine": "Indian",
       "kind": "restaurant",
@@ -4320,7 +6884,23 @@
       "osm": "https://www.openstreetmap.org/node/12875511958"
     },
     {
-      "id": "r261",
+      "id": "osm-n12991111291",
+      "name": "The Regal Elephant",
+      "cuisine": "Cafes",
+      "kind": "cafe",
+      "area": "Poranki",
+      "city": "Vijayawada",
+      "lat": 16.47572,
+      "lng": 80.70733,
+      "image": "https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=1200&q=80",
+      "tags": [],
+      "description": "A café in Poranki, Vijayawada.",
+      "hours": "",
+      "address": "",
+      "osm": "https://www.openstreetmap.org/node/12991111291"
+    },
+    {
+      "id": "osm-n12871004039",
       "name": "Tibbs Frankie",
       "cuisine": "Fast Food",
       "kind": "restaurant",
@@ -4336,7 +6916,73 @@
       "osm": "https://www.openstreetmap.org/node/12871004039"
     },
     {
-      "id": "r262",
+      "id": "osm-n12993718186",
+      "name": "Tiffin Shop",
+      "cuisine": "Indian",
+      "kind": "fast_food",
+      "area": "Prasadampadu",
+      "city": "Vijayawada",
+      "lat": 16.50925,
+      "lng": 80.72198,
+      "image": "https://images.unsplash.com/photo-1630383249896-424e482df921?auto=format&fit=crop&w=1200&q=80",
+      "tags": [
+        "Tiffin & breakfast"
+      ],
+      "description": "An Indian quick-service spot in Prasadampadu, Vijayawada.",
+      "hours": "",
+      "address": "",
+      "osm": "https://www.openstreetmap.org/node/12993718186"
+    },
+    {
+      "id": "osm-n12408965122",
+      "name": "Tonique Bar & Restaurant",
+      "cuisine": "Bars",
+      "kind": "bar",
+      "area": "Suryaraopet",
+      "city": "Vijayawada",
+      "lat": 16.51234,
+      "lng": 80.62946,
+      "image": "https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=1200&q=80",
+      "tags": [],
+      "description": "A bar in Suryaraopet, Vijayawada.",
+      "hours": "",
+      "address": "",
+      "osm": "https://www.openstreetmap.org/node/12408965122"
+    },
+    {
+      "id": "osm-n12993592500",
+      "name": "Trivikram Curry Shop",
+      "cuisine": "Street Food",
+      "kind": "fast_food",
+      "area": "Poranki",
+      "city": "Vijayawada",
+      "lat": 16.47613,
+      "lng": 80.70719,
+      "image": "https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=1200&q=80",
+      "tags": [],
+      "description": "A street food quick-service spot in Poranki, Vijayawada.",
+      "hours": "",
+      "address": "",
+      "osm": "https://www.openstreetmap.org/node/12993592500"
+    },
+    {
+      "id": "osm-n11583144718",
+      "name": "Tycoons  Bar",
+      "cuisine": "Bars",
+      "kind": "bar",
+      "area": "Labbipet",
+      "city": "Vijayawada",
+      "lat": 16.50408,
+      "lng": 80.64361,
+      "image": "https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=1200&q=80",
+      "tags": [],
+      "description": "A bar in Labbipet, Vijayawada.",
+      "hours": "",
+      "address": "",
+      "osm": "https://www.openstreetmap.org/node/11583144718"
+    },
+    {
+      "id": "osm-n12993647935",
       "name": "Uc Tea Center",
       "cuisine": "Cafes",
       "kind": "cafe",
@@ -4352,7 +6998,7 @@
       "osm": "https://www.openstreetmap.org/node/12993647935"
     },
     {
-      "id": "r263",
+      "id": "osm-n11573018971",
       "name": "Under The Woods",
       "cuisine": "Indian",
       "kind": "restaurant",
@@ -4368,7 +7014,7 @@
       "osm": "https://www.openstreetmap.org/node/11573018971"
     },
     {
-      "id": "r264",
+      "id": "osm-n12850656961",
       "name": "United Food palace",
       "cuisine": "Indian",
       "kind": "restaurant",
@@ -4384,7 +7030,7 @@
       "osm": "https://www.openstreetmap.org/node/12850656961"
     },
     {
-      "id": "r265",
+      "id": "osm-n14058657701",
       "name": "United Telugu Kitchen",
       "cuisine": "Indian",
       "kind": "restaurant",
@@ -4402,7 +7048,23 @@
       "osm": "https://www.openstreetmap.org/node/14058657701"
     },
     {
-      "id": "r266",
+      "id": "osm-n12991961232",
+      "name": "V Bismilla Biriyani",
+      "cuisine": "Biryani",
+      "kind": "restaurant",
+      "area": "Poranki",
+      "city": "Vijayawada",
+      "lat": 16.47724,
+      "lng": 80.70842,
+      "image": "https://images.unsplash.com/photo-1589302168068-964664d93dc0?auto=format&fit=crop&w=1200&q=80",
+      "tags": [],
+      "description": "A biryani restaurant in Poranki, Vijayawada.",
+      "hours": "Mo-Sa 09:00-22:00",
+      "address": "",
+      "osm": "https://www.openstreetmap.org/node/12991961232"
+    },
+    {
+      "id": "osm-n8708990447",
       "name": "VIjaya Sri Bakery and Sweets",
       "cuisine": "Desserts",
       "kind": "restaurant",
@@ -4418,7 +7080,39 @@
       "osm": "https://www.openstreetmap.org/node/8708990447"
     },
     {
-      "id": "r267",
+      "id": "osm-n11696759973",
+      "name": "VasishtaBiryani",
+      "cuisine": "Biryani",
+      "kind": "food_court",
+      "area": "Ramavarappadu",
+      "city": "Vijayawada",
+      "lat": 16.52296,
+      "lng": 80.68717,
+      "image": "https://images.unsplash.com/photo-1589302168068-964664d93dc0?auto=format&fit=crop&w=1200&q=80",
+      "tags": [],
+      "description": "A biryani food court in Ramavarappadu, Vijayawada.",
+      "hours": "",
+      "address": "",
+      "osm": "https://www.openstreetmap.org/node/11696759973"
+    },
+    {
+      "id": "osm-n8441962506",
+      "name": "Vault Brewery",
+      "cuisine": "Bars",
+      "kind": "bar",
+      "area": "Benz Circle",
+      "city": "Vijayawada",
+      "lat": 16.50106,
+      "lng": 80.65678,
+      "image": "https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=1200&q=80",
+      "tags": [],
+      "description": "A bar in Benz Circle, Vijayawada.",
+      "hours": "Mo-Su 11:00-23:00",
+      "address": "Imperial VSN Mall, Gayatri Nagar, Benz Circle",
+      "osm": "https://www.openstreetmap.org/node/8441962506"
+    },
+    {
+      "id": "osm-n10105879460",
       "name": "Velvet Crust",
       "cuisine": "Italian",
       "kind": "fast_food",
@@ -4436,7 +7130,7 @@
       "osm": "https://www.openstreetmap.org/node/10105879460"
     },
     {
-      "id": "r268",
+      "id": "osm-n12992450727",
       "name": "Vijaya Cafe",
       "cuisine": "Cafes",
       "kind": "cafe",
@@ -4453,7 +7147,7 @@
       "osm": "https://www.openstreetmap.org/node/12992450727"
     },
     {
-      "id": "r269",
+      "id": "osm-n12875549933",
       "name": "Vindhu Bojhanam",
       "cuisine": "Indian",
       "kind": "restaurant",
@@ -4469,7 +7163,7 @@
       "osm": "https://www.openstreetmap.org/node/12875549933"
     },
     {
-      "id": "r270",
+      "id": "osm-n12873299572",
       "name": "Vindhu Maharaj Family Restaurant",
       "cuisine": "Indian",
       "kind": "restaurant",
@@ -4485,7 +7179,7 @@
       "osm": "https://www.openstreetmap.org/node/12873299572"
     },
     {
-      "id": "r271",
+      "id": "osm-n11583144729",
       "name": "Waffle Pops And Company",
       "cuisine": "Desserts",
       "kind": "fast_food",
@@ -4501,7 +7195,41 @@
       "osm": "https://www.openstreetmap.org/node/11583144729"
     },
     {
-      "id": "r272",
+      "id": "osm-n11579479489",
+      "name": "Wine Corner",
+      "cuisine": "Bars",
+      "kind": "bar",
+      "area": "MG Road",
+      "city": "Vijayawada",
+      "lat": 16.50339,
+      "lng": 80.63912,
+      "image": "https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=1200&q=80",
+      "tags": [],
+      "description": "A bar in MG Road, Vijayawada.",
+      "hours": "",
+      "address": "",
+      "osm": "https://www.openstreetmap.org/node/11579479489"
+    },
+    {
+      "id": "osm-n12189182986",
+      "name": "Wonder Bytes",
+      "cuisine": "Desserts",
+      "kind": "bakery",
+      "area": "Benz Circle",
+      "city": "Vijayawada",
+      "lat": 16.5019,
+      "lng": 80.65339,
+      "image": "https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=1200&q=80",
+      "tags": [
+        "Bakery"
+      ],
+      "description": "A bakery in Benz Circle, Vijayawada.",
+      "hours": "",
+      "address": "",
+      "osm": "https://www.openstreetmap.org/node/12189182986"
+    },
+    {
+      "id": "osm-n11583144731",
       "name": "Wota Shawarma",
       "cuisine": "Street Food",
       "kind": "restaurant",
@@ -4517,7 +7245,23 @@
       "osm": "https://www.openstreetmap.org/node/11583144731"
     },
     {
-      "id": "r273",
+      "id": "osm-n12993676004",
+      "name": "Yaminer",
+      "cuisine": "Desserts",
+      "kind": "ice_cream",
+      "area": "Poranki",
+      "city": "Vijayawada",
+      "lat": 16.47723,
+      "lng": 80.70763,
+      "image": "https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?auto=format&fit=crop&w=1200&q=80",
+      "tags": [],
+      "description": "An ice cream parlour in Poranki, Vijayawada.",
+      "hours": "",
+      "address": "",
+      "osm": "https://www.openstreetmap.org/node/12993676004"
+    },
+    {
+      "id": "osm-n12995811721",
       "name": "Zaara Restaurant",
       "cuisine": "Indian",
       "kind": "restaurant",
@@ -4533,7 +7277,7 @@
       "osm": "https://www.openstreetmap.org/node/12995811721"
     },
     {
-      "id": "r274",
+      "id": "osm-n11691341904",
       "name": "Zaatar Arabian Mandi",
       "cuisine": "Biryani",
       "kind": "restaurant",
@@ -4551,7 +7295,7 @@
       "osm": "https://www.openstreetmap.org/node/11691341904"
     },
     {
-      "id": "r275",
+      "id": "osm-n12995807421",
       "name": "Zakeer Hussain Biryani Point",
       "cuisine": "Biryani",
       "kind": "restaurant",

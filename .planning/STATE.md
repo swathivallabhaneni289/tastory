@@ -2,10 +2,10 @@
 gsd_state_version: '1.0'
 status: complete
 progress:
-  total_phases: 4
-  completed_phases: 4
-  total_plans: 4
-  completed_plans: 4
+  total_phases: 5
+  completed_phases: 5
+  total_plans: 5
+  completed_plans: 5
   percent: 100
 ---
 
@@ -20,10 +20,10 @@ See: .planning/PROJECT.md (updated 2026-12-26)
 
 ## Current Position
 
-Phase: 4 of 4 (Real Data & Light Theme)
+Phase: 5 of 5 (Coverage & Add-a-Place)
 Plan: 1 of 1 in current phase
 Status: Phase complete
-Last activity: 2026-12-26 — Phase 4: real OSM listings + light theme
+Last activity: 2026-12-26 — Phase 5: 437 places, add-a-place, black theme, overlap fixes
 
 Progress: [██████████] 100%
 

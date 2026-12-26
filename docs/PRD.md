@@ -89,6 +89,14 @@ Scores spread out by linear interpolation within the band. Every new visit can m
 | HOME-04 | Popular with friends | Most recent friend activity (visits or *wants to try*), one per restaurant |
 | HOME-05 | Curated collections | Topic guides such as *Biryani in Vijayawada*, *Tiffin & breakfast*, *Cafés & coffee*, *Sweets & ice cream*, *Street food & chaat* and *Andhra meals*. They group places by type and make no claims about quality |
 
+### 7.2a Adding places (ADD)
+| ID | Requirement | Acceptance criteria |
+|---|---|---|
+| ADD-01 | Members can add a place that isn't listed: name, cuisine, neighbourhood and an optional street or landmark | Reachable from Discover, from the no-results state (pre-filled with the search) and from "Log a meal" |
+| ADD-02 | Duplicates are blocked | The same name in the same neighbourhood returns the existing place |
+| ADD-03 | Member-added places are labelled | The detail page says "Added by a Tastory member" and that the pin marks the neighbourhood, not the exact spot |
+| ADD-04 | Dataset refreshes keep user data | Visits, rankings, saves, collections and added places survive a new bundled dataset |
+
 ### 7.3 Discover (DISC)
 | ID | Requirement | Acceptance criteria |
 |---|---|---|
@@ -196,7 +204,7 @@ Scores spread out by linear interpolation within the band. Every new visit can m
 
 ## 13. Assumptions
 
-- **Restaurant listings are real.** There are 275 Vijayawada places from OpenStreetMap (© OpenStreetMap contributors, ODbL), each with a name, location, cuisine and nearest neighbourhood.
+- **Restaurant listings are real.** There are 437 Vijayawada places from OpenStreetMap, including every chain branch, bakeries, sweet shops and bars (© OpenStreetMap contributors, ODbL), each with a name, location, cuisine and nearest neighbourhood.
 - **No invented opinions.** The seed contains no ratings, reviews or rankings of real businesses. Scores appear only after members log visits.
 - **Demo people are fictional.** The MVP runs as a single signed-in demo user (`Ananya Rao`) with six fictional friends, whose seeded activity is limited to places they want to try.
 - **Coverage follows OpenStreetMap.** Some cuisines (Japanese, Korean, Mexican) have no Vijayawada listings yet.

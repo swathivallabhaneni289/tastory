@@ -29,13 +29,14 @@ type VisitView struct {
 	Score      *float64   `json:"score,omitempty"`
 }
 
-var Cuisines = []string{"Indian", "Biryani", "Italian", "Chinese", "Japanese", "Korean", "Mexican", "Cafes", "Street Food", "Desserts", "Fast Food"}
+var Cuisines = []string{"Indian", "Biryani", "Italian", "Chinese", "Japanese", "Korean", "Mexican", "Cafes", "Street Food", "Desserts", "Fast Food", "Bars"}
 
 func (a *App) routes() http.Handler {
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET /api/me", a.getMe)
 	mux.HandleFunc("GET /api/home", a.getHome)
 	mux.HandleFunc("GET /api/restaurants", a.listRestaurants)
+	mux.HandleFunc("POST /api/restaurants", a.createRestaurant)
 	mux.HandleFunc("GET /api/restaurants/{id}", a.getRestaurant)
 	mux.HandleFunc("POST /api/restaurants/{id}/save", a.saveRestaurant)
 	mux.HandleFunc("DELETE /api/restaurants/{id}/save", a.unsaveRestaurant)
@@ -305,6 +306,72 @@ func (a *App) listRestaurants(w http.ResponseWriter, r *http.Request) {
 	}
 	sort.Strings(areas)
 	writeJSON(w, 200, map[string]any{"results": a.views(out), "cuisines": Cuisines, "areas": areas})
+}
+
+// createRestaurant lets a member add a place that isn't listed yet. The pin
+// goes at the centre of the chosen neighbourhood (marked approximate).
+func (a *App) createRestaurant(w http.ResponseWriter, r *http.Request) {
+	var req struct {
+		Name    string `json:"name"`
+		Cuisine string `json:"cuisine"`
+		Area    string `json:"area"`
+		Address string `json:"address"`
+	}
+	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
+		writeErr(w, 400, "invalid JSON body")
+		return
+	}
+	req.Name = strings.Join(strings.Fields(req.Name), " ")
+	req.Address = strings.TrimSpace(req.Address)
+	if len(req.Name) < 2 || len(req.Name) > 80 {
+		writeErr(w, 400, "name must be 2–80 characters")
+		return
+	}
+	if !contains(Cuisines, req.Cuisine) {
+		writeErr(w, 400, "choose a cuisine from the list")
+		return
+	}
+	if len(req.Address) > 200 {
+		writeErr(w, 400, "address too long")
+		return
+	}
+	s := a.store
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	var lat, lng float64
+	n := 0
+	image := ""
+	for _, o := range s.d.Restaurants {
+		if strings.EqualFold(o.Name, req.Name) && o.Area == req.Area {
+			writeJSON(w, 409, map[string]any{"error": "That place is already listed", "id": o.ID})
+			return
+		}
+		if o.Area == req.Area {
+			lat, lng, n = lat+o.Lat, lng+o.Lng, n+1
+		}
+		if image == "" && o.Cuisine == req.Cuisine {
+			image = o.Image
+		}
+	}
+	if n == 0 {
+		writeErr(w, 400, "choose a neighbourhood from the list")
+		return
+	}
+	if image == "" {
+		image = "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=80"
+	}
+	res := Restaurant{
+		ID: s.nextID("m"), Name: req.Name, Cuisine: req.Cuisine, Kind: "restaurant", Area: req.Area, City: "Vijayawada",
+		Lat: lat / float64(n), Lng: lng / float64(n), Image: image, Tags: []string{},
+		Description: "Added by a Tastory member.", Address: req.Address,
+		Source: "member", AddedBy: CurrentUserID, ApproxLocation: true,
+	}
+	s.d.Restaurants = append(s.d.Restaurants, res)
+	if err := s.saveLocked(); err != nil {
+		writeErr(w, 500, err.Error())
+		return
+	}
+	writeJSON(w, 201, a.view(res))
 }
 
 func (a *App) getRestaurant(w http.ResponseWriter, r *http.Request) {

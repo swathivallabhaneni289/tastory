@@ -156,7 +156,7 @@ p, .meta, .quote, .sub { overflow-wrap: anywhere; }
 .rcard { position: relative; display: block; }
 .rcard-media { position: relative; aspect-ratio: 4 / 3.4; border-radius: var(--radius); overflow: hidden; background: var(--card); border: 1px solid var(--line); }
 .rcard.landscape .rcard-media { aspect-ratio: 4 / 3; }
-.rcard-media img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--ease), filter .4s; filter: saturate(.92); }
+.rcard-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--ease), filter .4s; filter: saturate(.92); }
 .rcard:hover .rcard-media img { transform: scale(1.05); filter: saturate(1.05); }
 
 .rcard-top { position: absolute; top: 12px; left: 12px; right: 12px; display: flex; justify-content: space-between; align-items: start; z-index: 2; }
@@ -190,7 +190,8 @@ p, .meta, .quote, .sub { overflow-wrap: anywhere; }
 /* ---------- Friend activity card ---------- */
 .fcard { display: block; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); transition: border-color .2s, transform .3s var(--ease); }
 .fcard:hover { border-color: var(--line-2); transform: translateY(-2px); }
-.fcard-img { aspect-ratio: 16 / 9; overflow: hidden; }
+.fcard-img { aspect-ratio: 16 / 9; overflow: hidden; position: relative; }
+.fcard-img img { position: absolute; inset: 0; }
 .fcard-img img { width: 100%; height: 100%; object-fit: cover; }
 .fcard-body { padding: 16px 18px 18px; }
 .who { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
@@ -205,8 +206,9 @@ p, .meta, .quote, .sub { overflow-wrap: anywhere; }
 /* ---------- Collections ---------- */
 .coll { display: block; border-radius: var(--radius); overflow: hidden; background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow); transition: border-color .2s, transform .3s var(--ease); }
 .coll:hover { border-color: var(--line-2); transform: translateY(-2px); }
-.coll-covers { display: grid; grid-template-columns: 2fr 1fr; grid-template-rows: 1fr 1fr; gap: 3px; height: 190px; background: var(--bg-2); }
-.coll-covers img { width: 100%; height: 100%; object-fit: cover; }
+.coll-covers { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); gap: 3px; height: 190px; overflow: hidden; background: var(--bg-2); }
+.coll-covers img { width: 100%; height: 100%; min-width: 0; min-height: 0; object-fit: cover; }
+.coll-body { position: relative; background: var(--card); }
 .coll-covers img:first-child { grid-row: span 2; }
 .coll-covers.n1 img:first-child { grid-column: span 2; }
 .coll-covers.n2 img:nth-child(2) { grid-row: span 2; }
@@ -254,7 +256,7 @@ p, .meta, .quote, .sub { overflow-wrap: anywhere; }
 
 /* ---------- Detail ---------- */
 .detail-hero { position: relative; height: 400px; border-radius: 28px; overflow: hidden; border: 1px solid var(--line); background: var(--elev); }
-.detail-hero img { width: 100%; height: 100%; object-fit: cover; }
+.detail-hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .detail-hero::after { content: ""; position: absolute; inset: 0 0 auto; height: 90px; background: linear-gradient(180deg, rgba(0,0,0,.25), transparent); pointer-events: none; }
 .detail-hero .back { position: absolute; top: 18px; left: 18px; z-index: 2; }
 .detail-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px 28px; flex-wrap: wrap; margin-top: 26px; }
@@ -370,7 +372,7 @@ p, .meta, .quote, .sub { overflow-wrap: anywhere; }
 .compare { display: grid; grid-template-columns: 1fr auto 1fr; gap: 14px; align-items: stretch; }
 .compare-card { border-radius: 18px; overflow: hidden; border: 1px solid var(--line-2); background: var(--card); text-align: left; transition: transform .2s var(--ease), border-color .2s; }
 .compare-card:hover { transform: translateY(-3px); border-color: var(--accent); }
-.compare-card img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+.compare-card img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; }
 .compare-card div { padding: 12px 14px 14px; }
 .compare-card b { display: block; font-size: 15px; }
 .compare-or { display: grid; place-items: center; color: var(--muted); font-size: 12px; font-weight: 700; letter-spacing: .1em; }
