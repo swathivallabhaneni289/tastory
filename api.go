@@ -247,7 +247,6 @@ func (a ctx) getHome(w http.ResponseWriter, r *http.Request) {
 	type cuisineTile struct {
 		Name  string `json:"name"`
 		Count int    `json:"count"`
-		Image string `json:"image"`
 	}
 	tiles := []cuisineTile{}
 	for _, c := range Cuisines {
@@ -255,9 +254,6 @@ func (a ctx) getHome(w http.ResponseWriter, r *http.Request) {
 		for _, r := range s.d.Restaurants {
 			if r.Cuisine == c {
 				t.Count++
-				if t.Image == "" {
-					t.Image = r.Image
-				}
 			}
 		}
 		tiles = append(tiles, t)
@@ -353,7 +349,6 @@ func (a ctx) createRestaurant(w http.ResponseWriter, r *http.Request) {
 	defer s.mu.Unlock()
 	var lat, lng float64
 	n := 0
-	image := ""
 	for _, o := range s.d.Restaurants {
 		if strings.EqualFold(o.Name, req.Name) && o.Area == req.Area {
 			writeJSON(w, 409, map[string]any{"error": "That place is already listed", "id": o.ID})
@@ -362,20 +357,14 @@ func (a ctx) createRestaurant(w http.ResponseWriter, r *http.Request) {
 		if o.Area == req.Area {
 			lat, lng, n = lat+o.Lat, lng+o.Lng, n+1
 		}
-		if image == "" && o.Cuisine == req.Cuisine {
-			image = o.Image
-		}
 	}
 	if n == 0 {
 		writeErr(w, 400, "choose a neighbourhood from the list")
 		return
 	}
-	if image == "" {
-		image = "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=80"
-	}
 	res := Restaurant{
 		ID: s.nextID("m"), Name: req.Name, Cuisine: req.Cuisine, Kind: "restaurant", Area: req.Area, City: "Vijayawada",
-		Lat: lat / float64(n), Lng: lng / float64(n), Image: image, Tags: []string{},
+		Lat: lat / float64(n), Lng: lng / float64(n), Tags: []string{},
 		Description: "Added by a Tastory member.", Address: req.Address,
 		Source: "member", AddedBy: a.me, ApproxLocation: true,
 	}
@@ -713,9 +702,19 @@ func (a ctx) setFollow(w http.ResponseWriter, r *http.Request, follow bool) {
 func (a ctx) follow(w http.ResponseWriter, r *http.Request)   { a.setFollow(w, r, true) }
 func (a ctx) unfollow(w http.ResponseWriter, r *http.Request) { a.setFollow(w, r, false) }
 
+// coverRef is what a collection card needs to draw one cover: the member photo
+// if there is one, otherwise the venue type for its plain tile.
+type coverRef struct {
+	ID          string   `json:"id"`
+	Cuisine     string   `json:"cuisine"`
+	Kind        string   `json:"kind"`
+	Tags        []string `json:"tags"`
+	MemberPhoto string   `json:"memberPhoto,omitempty"`
+}
+
 type collectionView struct {
 	Collection
-	Covers []string `json:"covers"`
+	Covers []coverRef `json:"covers"`
 }
 
 func (a ctx) collectionsWithCovers(curated bool) []collectionView {
@@ -724,14 +723,10 @@ func (a ctx) collectionsWithCovers(curated bool) []collectionView {
 		if c.Curated != curated || (!curated && c.OwnerID != a.me) {
 			continue
 		}
-		cv := collectionView{Collection: c, Covers: []string{}}
+		cv := collectionView{Collection: c, Covers: []coverRef{}}
 		for _, r := range a.byIDs(c.RestaurantIDs) {
 			if len(cv.Covers) < 3 {
-				if r.MemberPhoto != "" {
-					cv.Covers = append(cv.Covers, r.MemberPhoto)
-				} else {
-					cv.Covers = append(cv.Covers, r.Image)
-				}
+				cv.Covers = append(cv.Covers, coverRef{ID: r.ID, Cuisine: r.Cuisine, Kind: r.Kind, Tags: r.Tags, MemberPhoto: r.MemberPhoto})
 			}
 		}
 		out = append(out, cv)

@@ -31,7 +31,7 @@ Tastory is **not** a delivery app, a booking app or a listings site. It's about 
 |---|---|
 | ✨ **Landing page** | Signed-out visitors see a home page that opens on a full-screen "which would you pick?" split (rank four dishes head to head), then how it works, features and real counts from the dataset, with **Sign up** and **Log in** |
 | 🔐 **Accounts** | Sign up and log in with email and password. Each person's diary, rankings, wishlist, collections and follows are their own. New members pick people to follow on a welcome screen |
-| 📸 **Member photos** | Add photos when you log a meal or from a restaurant's page. A place's newest member photo replaces the stock picture everywhere. Photos are resized in the browser and re-encoded on the server, which strips location metadata. You can delete your own |
+| 📸 **Member photos** | Add photos when you log a meal or from a restaurant's page. A place's newest member photo becomes its cover everywhere. Photos are resized in the browser and re-encoded on the server, which strips location metadata. You can delete your own |
 | 🏠 **Home** | Personalised greeting and search, *Explore Vijayawada*, cuisine tiles, *Popular with friends* and curated collections |
 | ➕ **Add a place** | Can't find a restaurant? Add it in seconds (name, cuisine, neighbourhood) and log your visit straight away |
 | 📍 **Google Maps links** | Every place links to Google Maps for reviews, photos and directions; searches with no results can jump to Google Maps |
@@ -97,7 +97,7 @@ go test ./...
 - **Listings are real.** All 432 places come from [OpenStreetMap](https://www.openstreetmap.org/), the free, community-edited map. Each one has its real name, location, neighbourhood and, where mapped, its address, opening hours, phone and website, plus a link back to its OpenStreetMap entry.
 - **Scores are earned, not invented.** Tastory doesn't make up ratings or reviews for real businesses. A place's *Tastory score* is the average of members' head-to-head rankings, so a new install starts with every place marked *Not ranked*.
 - **Sample people are labelled.** You sign up as yourself. The seven built-in people you can follow are sample profiles, and the app tags them *Sample*. Friends' seeded activity is limited to places they *want to try*, never reviews or scores.
-- **Photos are illustrative.** They're free stock images chosen by cuisine, not photos of the venues. Every card carries a *Stock photo* tag, and the detail page says *Illustrative photo*.
+- **Only real photos.** A place shows photos members took there, nothing else. Until someone uploads one, it gets a plain black-and-white tile with an icon for its type of venue (ice-cream cone, coffee cup, biryani pot…), never a stock photo of food it may not serve.
 - **Descriptions state only listed facts.** For example, "Quick-service spot in Kanuru, Vijayawada. OpenStreetMap lists its cuisine as chicken." When OpenStreetMap gives no cuisine, Tastory groups the place by its name or venue type and says so on the page.
 - **Neighbourhoods come from OpenStreetMap too.** Each place is assigned to the nearest major neighbourhood, using OpenStreetMap's own neighbourhood points.
 - **Coverage follows the map.** Cuisines with no Vijayawada listings yet (Japanese, Korean, Mexican) show *None listed yet*.

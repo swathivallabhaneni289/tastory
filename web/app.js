@@ -100,9 +100,43 @@
   const avatar = (u, size = "") =>
     `<span class="avatar ${size}" style="background:${shade(u.id)}" aria-hidden="true">${esc(initials(u.name))}</span>`;
 
-  // A member's photo beats the stock picture.
-  const cover = (r) => r.memberPhoto || r.image;
-  const isStock = (r) => !r.memberPhoto;
+  // Places only ever show photos members took there. Until someone uploads one,
+  // a place gets a plain black-and-white tile with an icon for its type of venue,
+  // never a stock photo of food it may not serve.
+  const VENUE_ICONS = {
+    icecream: "M7.5 10a4.5 4.5 0 0 1 9 0M6.5 10h11M8 10l4 11 4-11",
+    coffee: "M4 9h12v4.5A5.5 5.5 0 0 1 10.5 19h-1A5.5 5.5 0 0 1 4 13.5zM16 11h1.5a2.5 2.5 0 0 1 0 5H16M8 3.5V6M12 3.5V6M3 21h14",
+    cake: "M4 21h16M5 21v-8h14v8M5 16.5c2.3 1.3 4.7 1.3 7 0s4.7-1.3 7 0M12 13V9.5M12 7a1.2 1.2 0 0 0 1.2-1.2C13.2 4.6 12 3 12 3s-1.2 1.6-1.2 2.8A1.2 1.2 0 0 0 12 7z",
+    sweets: "M8 12a4 4 0 1 0 8 0 4 4 0 1 0-8 0M8 12 3.5 9v6zM16 12l4.5-3v6z",
+    pot: "M4 10h16M5.5 10v5a5 5 0 0 0 5 5h3a5 5 0 0 0 5-5v-5M9 10V8.5a3 3 0 0 1 6 0V10M12 3v2.5",
+    bowl: "M3 12h18a9 9 0 0 1-18 0zM8 8.5c0-1.2 1-1.6 1-2.8M12 8.5c0-1.2 1-1.6 1-2.8M16 8.5c0-1.2 1-1.6 1-2.8",
+    noodles: "M3 13h18a9 9 0 0 1-18 0zM15 3l-4 10M20 4.5 13.5 13",
+    pizza: "M12 21 3.5 6.5a15 15 0 0 1 17 0zM9 10a1 1 0 1 0 2 0 1 1 0 1 0-2 0M13 13.5a1 1 0 1 0 2 0 1 1 0 1 0-2 0",
+    taco: "M3 18a9 9 0 0 1 18 0zM7 13c1-1 2 0 3-1s2 0 3-1 2 0 3-1",
+    burger: "M4 10a8 6 0 0 1 16 0zM3 13.5h18M5 17h14a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3z",
+    samosa: "M12 4 3 19h18zM8.5 14.5h7",
+    glass: "M5 4h14l-7 8zM12 12v8M8 20h8",
+    plate: "M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 3c-2 0-3 2-3 6s1 4 3 4v8",
+  };
+  const venueType = (r) => {
+    const t = (r.tags || []).join(" ");
+    if (r.kind === "ice_cream" || /Ice cream/.test(t)) return "icecream";
+    if (/Bakery/.test(t)) return "cake";
+    if (/Sweet shop/.test(t)) return "sweets";
+    if (/Pizza/.test(t)) return "pizza";
+    return { Desserts: "cake", Cafes: "coffee", Biryani: "pot", Indian: "bowl", Chinese: "noodles", Japanese: "noodles", Korean: "noodles", Italian: "pizza", Mexican: "taco", "Fast Food": "burger", "Street Food": "samosa", Bars: "glass" }[r.cuisine] || "plate";
+  };
+  const TILE_SHADES = [["#111111", "#ffffff"], ["#ececec", "#111111"], ["#2a2a2a", "#ffffff"], ["#f5f5f5", "#111111"]];
+  const hashOf = (s) => [...String(s)].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
+  function tileSrc(type, seed) {
+    const [bg, fg] = TILE_SHADES[hashOf(seed) % TILE_SHADES.length];
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><rect width="400" height="300" fill="${bg}"/><g transform="translate(168.8 118.8) scale(2.6)" fill="none" stroke="${fg}" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="${VENUE_ICONS[type] || VENUE_ICONS.plate}"/></g></svg>`;
+    return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+  }
+  const cover = (r) => r.memberPhoto || tileSrc(venueType(r), r.id);
+  const hasPhoto = (r) => !!r.memberPhoto;
+  // The most specific label we have: "Ice cream" or "Bakery" beats "Desserts".
+  const label = (r) => (r.tags && r.tags[0]) || r.cuisine;
 
   // Shrink and re-encode in the browser (also handles iPhone HEIC in Safari and
   // drops location metadata), then upload. The server re-encodes again.
@@ -139,8 +173,7 @@
     return `
       <a class="rcard ${opts.landscape ? "landscape" : ""}" href="#/r/${r.id}">
         <div class="rcard-media">
-          ${imgTag(cover(r), isStock(r) ? "Illustrative photo for " + r.cuisine : "Member photo of " + r.name)}
-          ${isStock(r) ? `<span class="photo-tag">Stock photo</span>` : ""}
+          ${imgTag(cover(r), hasPhoto(r) ? "Member photo of " + r.name : "")}
           <div class="rcard-top">
             ${opts.rank ? `<span class="medal">${opts.rank}</span>` : scoreBadge}
             <button class="icon-btn ${r.saved ? "on" : ""}" data-save="${r.id}" aria-label="${r.saved ? "Remove from wishlist" : "Save to wishlist"}" aria-pressed="${r.saved}">${I.bookmark}</button>
@@ -148,7 +181,7 @@
         </div>
         <div class="rcard-info">
           <h3>${esc(r.name)}</h3>
-          <div class="meta">${esc(r.cuisine)}<span class="dot"></span>${esc(r.area)}</div>
+          <div class="meta">${esc(label(r))}<span class="dot"></span>${esc(r.area)}</div>
         </div>
         ${opts.remove ? `<button class="btn btn-sm btn-ghost" style="margin-top:10px" data-remove-item="${r.id}">${I.trash} Remove</button>` : ""}
         ${opts.friends && r.friendCount ? `<div class="friends-note">${I.users.replace("<svg", '<svg width="15" height="15"')} ${r.friendCount} friend${r.friendCount > 1 ? "s" : ""} been or saved</div>` : ""}
@@ -156,7 +189,7 @@
   }
 
   function collectionCard(c) {
-    const covers = c.covers.length ? c.covers : [""];
+    const covers = c.covers.length ? c.covers.map(cover) : [tileSrc("plate", c.id)];
     return `
       <a class="coll" href="#/c/${c.id}">
         <div class="coll-covers n${covers.length}">${covers.map((src) => imgTag(src, "")).join("")}</div>
@@ -213,7 +246,7 @@
     try {
       await match[1](view, params, ...args);
       if (seq !== renderSeq) return; // a newer navigation took over
-      view.insertAdjacentHTML("beforeend", `<footer class="site-foot"><span>Restaurant listings © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> (ODbL). Photos are illustrative stock images from Unsplash. Other people shown are sample profiles.</span><span>Tastory · Vijayawada</span></footer>`);
+      view.insertAdjacentHTML("beforeend", `<footer class="site-foot"><span>Restaurant listings © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> (ODbL). Restaurant photos are taken by members. Other people shown are sample profiles.</span><span>Tastory · Vijayawada</span></footer>`);
     } catch (err) {
       if (seq !== renderSeq || !state.me) return;
       console.error(err);
@@ -260,7 +293,7 @@
       <section class="section">
         <div class="section-head"><div><h2 class="h2">Discover by cuisine</h2><p>From early-morning tiffin to late-night falooda.</p></div></div>
         <div class="cuisines">${home.cuisines.map((c) => `
-          <a class="ctile ${c.count ? "" : "empty-tile"}" href="#/discover?cuisine=${encodeURIComponent(c.name)}">${imgTag(c.image || cuisineFallback[c.name] || "", "")}<span>${esc(c.name)}</span><small>${c.count ? c.count + " places" : "None listed yet"}</small></a>`).join("")}
+          <a class="ctile ${c.count ? "" : "empty-tile"}" style="--ct-bg:${TILE_SHADES[hashOf(c.name) % TILE_SHADES.length][0]};--ct-fg:${TILE_SHADES[hashOf(c.name) % TILE_SHADES.length][1]}" href="#/discover?cuisine=${encodeURIComponent(c.name)}"><span class="ct-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="${VENUE_ICONS[venueType({ cuisine: c.name })]}"/></svg></span><span>${esc(c.name)}</span><small>${c.count ? c.count + " places" : "None listed yet"}</small></a>`).join("")}
         </div>
       </section>
 
@@ -281,12 +314,6 @@
     });
   }
 
-  const unsplash = (id) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=800&q=70`;
-  const cuisineFallback = {
-    Japanese: unsplash("1579871494447-9811cf80d66c"),
-    Korean: unsplash("1590846406792-0adc7f938f1d"),
-    Mexican: unsplash("1565299585323-38d6b0865b47"),
-  };
 
   function friendCard(v) {
     return `
@@ -296,7 +323,7 @@
           <div class="who">${avatar(v.user)}<div><b>${esc(v.user.name)}${sampleTag(v.user)}</b><div class="meta">${v.sentiment === "want" ? "Wants to try · " : ""}${relTime(v.createdAt)}</div></div>
             ${v.score != null ? `<span class="score-ring ${v.sentiment}" style="margin-left:auto">${fmt1(v.score)}</span>` : ""}</div>
           <div class="h3">${esc(v.restaurant.name)}</div>
-          <div class="meta">${esc(v.restaurant.cuisine)}<span class="dot"></span>${esc(v.restaurant.area)}</div>
+          <div class="meta">${esc(label(v.restaurant))}<span class="dot"></span>${esc(v.restaurant.area)}</div>
           ${v.review ? `<p class="quote">“${esc(v.review)}”</p>` : ""}
           ${v.photos?.length > 1 ? photoStrip(v.photos.slice(1)) : ""}
         </div>
@@ -383,7 +410,7 @@
         ? L.divIcon({ className: "", html: `<div class="pin ${r.myScore != null ? "mine" : ""}">${fmt1(sc)}</div>`, iconSize: [34, 34], iconAnchor: [17, 17] })
         : L.divIcon({ className: "", html: `<div class="pin dot"></div>`, iconSize: [16, 16], iconAnchor: [8, 8] });
       const m = L.marker([r.lat, r.lng], { icon }).addTo(map);
-      m.bindPopup(`<a class="popup" href="#/r/${r.id}">${imgTag(cover(r), r.name)}<span><b>${esc(r.name)}</b><span class="meta">${esc(r.cuisine)} · ${esc(r.area)}</span></span></a>`);
+      m.bindPopup(`<a class="popup" href="#/r/${r.id}">${imgTag(cover(r), r.name)}<span><b>${esc(r.name)}</b><span class="meta">${esc(label(r))} · ${esc(r.area)}</span></span></a>`);
       pts.push([r.lat, r.lng]);
     });
     if (pts.length === 1) map.setView(pts[0], 15);
@@ -398,11 +425,11 @@
       <section class="detail-hero">
         ${imgTag(cover(r), r.name)}
         <button class="icon-btn back" onclick="history.length > 1 ? history.back() : (location.hash='#/discover')" aria-label="Back">${I.back}</button>
-        <span class="photo-note">${isStock(r) ? "Stock photo" : "Member photo"}</span>
+        ${hasPhoto(r) ? `<span class="photo-note">Member photo</span>` : ""}
       </section>
       <div class="detail-head">
           <div class="detail-title">
-            <div class="eyebrow">${esc(r.cuisine)} · ${esc(kindLabel[r.kind] || "Restaurant")} · ${esc(r.area)}</div>
+            <div class="eyebrow">${esc(label(r))} · ${esc(kindLabel[r.kind] || "Restaurant")} · ${esc(r.area)}</div>
             <h1 class="h1">${esc(r.name)}</h1>
             <div class="chips">${r.tags.map((t) => `<span class="chip">${esc(t)}</span>`).join("")}</div>
           </div>
@@ -523,7 +550,7 @@
           ${items.map((x) => `
             <a class="rank-row" href="#/r/${x.id}">
               <span class="rank-num">${x.rank}</span>${imgTag(cover(x), x.name)}
-              <div><h4>${esc(x.name)}</h4><div class="meta">${esc(x.cuisine)}<span class="dot"></span>${esc(x.area)}</div></div>
+              <div><h4>${esc(x.name)}</h4><div class="meta">${esc(label(x))}<span class="dot"></span>${esc(x.area)}</div></div>
               <span class="score-ring ${s}">${fmt1(x.score)}</span>
             </a>`).join("")}</div>`;
       }).join("");
@@ -647,7 +674,7 @@
         <div>
           <div class="who"><a href="#/u/${v.user.id}">${avatar(v.user, "md")}</a>
             <div><div class="action"><a href="#/u/${v.user.id}">${esc(v.user.name)}</a>${sampleTag(v.user)} ${sentVerb[v.sentiment]} <a href="#/r/${v.restaurant.id}">${esc(v.restaurant.name)}</a></div>
-              <div class="meta">${relTime(v.createdAt)}<span class="dot"></span>${esc(v.restaurant.cuisine)}<span class="dot"></span>${esc(v.restaurant.area)}</div></div>
+              <div class="meta">${relTime(v.createdAt)}<span class="dot"></span>${esc(label(v.restaurant))}<span class="dot"></span>${esc(v.restaurant.area)}</div></div>
             ${v.score != null ? `<span class="score-ring ${v.sentiment}" style="margin-left:auto">${fmt1(v.score)}</span>` : ""}</div>
           ${v.review ? `<p class="quote" style="font-size:15px">“${esc(v.review)}”</p>` : ""}
           ${v.dishes?.length ? `<div class="chips" style="margin-top:12px">${v.dishes.map((d) => `<span class="chip">${esc(d)}</span>`).join("")}</div>` : ""}
@@ -748,7 +775,7 @@
     const draw = (q) => {
       const ql = q.toLowerCase();
       const rows = results.filter((r) => !ql || (r.name + r.cuisine + r.area).toLowerCase().includes(ql));
-      list.innerHTML = rows.map((r) => `<button class="picker-item" data-pick="${r.id}">${imgTag(cover(r), "")}<span><b>${esc(r.name)}</b><div class="meta">${esc(r.cuisine)} · ${esc(r.area)}</div></span></button>`).join("") || `<p class="muted" style="padding:12px">No matches.</p>`;
+      list.innerHTML = rows.map((r) => `<button class="picker-item" data-pick="${r.id}">${imgTag(cover(r), "")}<span><b>${esc(r.name)}</b><div class="meta">${esc(label(r))} · ${esc(r.area)}</div></span></button>`).join("") || `<p class="muted" style="padding:12px">No matches.</p>`;
     };
     draw("");
     $("#pick-q", m.el).addEventListener("input", (e) => draw(e.target.value));
@@ -865,9 +892,9 @@
         el.innerHTML = `${modalHead("Which did you prefer?", `Comparison ${asked} of up to ${total}. Pick the one you'd go back to.`)}
           <div class="progress"><i style="width:${(asked / total) * 100}%"></i></div>
           <div class="compare">
-            <button class="compare-card" data-pick="new">${imgTag(cover(r), "")}<div><b>${esc(r.name)}</b><span class="meta">${esc(r.cuisine)} · ${esc(r.area)}</span></div></button>
+            <button class="compare-card" data-pick="new">${imgTag(cover(r), "")}<div><b>${esc(r.name)}</b><span class="meta">${esc(label(r))} · ${esc(r.area)}</span></div></button>
             <div class="compare-or">OR</div>
-            <button class="compare-card" data-pick="old">${imgTag(cover(other), "")}<div><b>${esc(other.name)}</b><span class="meta">${esc(other.cuisine)} · ${esc(other.area)}</span></div></button>
+            <button class="compare-card" data-pick="old">${imgTag(cover(other), "")}<div><b>${esc(other.name)}</b><span class="meta">${esc(label(other))} · ${esc(other.area)}</span></div></button>
           </div>
           <div style="text-align:center;margin-top:18px"><button class="btn btn-ghost btn-sm" data-pick="tie">Too close to call</button></div>`;
         let answered = false;

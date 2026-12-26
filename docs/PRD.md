@@ -166,7 +166,7 @@ Scores spread out by linear interpolation within the band. Every new visit can m
 | ID | Requirement | Acceptance criteria |
 |---|---|---|
 | PHOTO-01 | Add photos when logging a meal or from a restaurant page | Up to 4 per visit; JPEG/PNG (HEIC converted in the browser where supported) |
-| PHOTO-02 | Member photos replace stock pictures | A place's newest member photo is used on cards, lists and its page; places without one keep a labelled stock photo |
+| PHOTO-02 | Only real photos of a place | A place's newest member photo is its cover on cards, lists and its page; places without one show a plain tile with an icon for the venue type, never a stock photo |
 | PHOTO-03 | Safe storage | Server re-encodes every upload (strips EXIF/GPS), rejects non-images and oversized files, uses random filenames, serves only to signed-in members, limits 30 uploads/hour |
 | PHOTO-04 | Owners control their photos | Members delete their own photos; deleting a visit deletes its photos |
 
@@ -189,7 +189,7 @@ Scores spread out by linear interpolation within the band. Every new visit can m
 - **Inter** type: bold, tight headings with quiet metadata.
 - **Pill buttons, rounded cards, subtle borders,** and gentle hover zoom and page fade-ins.
 - **No** heavy gradients, cartoon illustrations, emoji-heavy UI or delivery-app look.
-- **Honest data.** Real listings never carry invented scores; stock photos are labelled *Illustrative photo*.
+- **Honest data.** Real listings never carry invented scores; places show only photos members took there.
 
 ## 10. Success metrics
 
@@ -228,5 +228,5 @@ Scores spread out by linear interpolation within the band. Every new visit can m
 - **Restaurant listings are real.** There are 432 Vijayawada places from OpenStreetMap, including every chain branch, bakeries, sweet shops and bars (© OpenStreetMap contributors, ODbL), each with a name, location, cuisine and nearest neighbourhood.
 - **No invented opinions.** The seed contains no ratings, reviews or rankings of real businesses. Scores appear only after members log visits.
 - **Real accounts, labelled sample people.** People sign up for their own accounts. Seven built-in sample profiles, including `Ananya Rao`, exist so the social features have someone to follow. All are tagged *Sample* in the UI, and friends' seeded activity is limited to places they want to try.
-- **Descriptions and neighbourhoods are derived only from OpenStreetMap.** Cuisines the app infers from a name are flagged on the page. Photos are labelled as stock.
+- **Descriptions and neighbourhoods are derived only from OpenStreetMap.** Cuisines the app infers from a name are flagged on the page. Places show only member photos; otherwise an icon tile for the venue type.
 - **Coverage follows OpenStreetMap.** Some cuisines (Japanese, Korean, Mexican) have no Vijayawada listings yet.

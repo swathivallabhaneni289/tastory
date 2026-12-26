@@ -25,7 +25,6 @@ type Restaurant struct {
 	City        string   `json:"city"`
 	Lat         float64  `json:"lat"`
 	Lng         float64  `json:"lng"`
-	Image       string   `json:"image"` // illustrative stock photo, not of the venue
 	Tags        []string `json:"tags"`
 	Description string   `json:"description"`
 	// CuisineInferred: OSM lists no cuisine; the category comes from the name or venue type.
@@ -40,7 +39,8 @@ type Restaurant struct {
 	AddedBy string `json:"addedBy,omitempty"`
 	// ApproxLocation means the pin sits at the neighbourhood centre.
 	ApproxLocation bool `json:"approxLocation,omitempty"`
-	// MemberPhoto is the newest photo a member uploaded (URL); shown instead of Image.
+	// MemberPhoto is the newest photo a member uploaded (URL). Places without one
+	// show a plain tile for their type of venue: never a photo of somewhere else.
 	MemberPhoto string `json:"memberPhoto,omitempty"`
 }
 

@@ -15,7 +15,6 @@ package main
 import (
 	"encoding/json"
 	"fmt"
-	"hash/fnv"
 	"math"
 	"os"
 	"regexp"
@@ -41,7 +40,6 @@ type out struct {
 	City        string   `json:"city"`
 	Lat         float64  `json:"lat"`
 	Lng         float64  `json:"lng"`
-	Image       string   `json:"image"`
 	Tags        []string `json:"tags"`
 	Description string   `json:"description"`
 	// CuisineInferred is true when OSM has no cuisine tag and the category
@@ -118,21 +116,6 @@ var (
 	reTiffin   = regexp.MustCompile(`(?i)tiffin|tiffen|tiffine|idly|idli|dosa|breakfast|mess\b|bhavan|bhawan|vilas|filter coffee`)
 )
 
-var images = map[string][]string{
-	"Indian":      {"1585937421612-70a008356fbe", "1596797038530-2c107229654b", "1565557623262-b51c2513a641", "1630383249896-424e482df921"},
-	"Biryani":     {"1563379091339-03b21ab4a4f8", "1589302168068-964664d93dc0", "1631515243349-e0cb75fb8d3a"},
-	"Italian":     {"1565299624946-b28f40a0ae38", "1574071318508-1cdbab80d002", "1621996346565-e3dbc646d9a9"},
-	"Chinese":     {"1525755662778-989d0524087e", "1512058564366-18510be2db19", "1563245372-f21724e3856d"},
-	"Japanese":    {"1579871494447-9811cf80d66c", "1569718212165-3a8278d5f624"},
-	"Korean":      {"1590846406792-0adc7f938f1d", "1617093727343-374698b1b08d"},
-	"Mexican":     {"1565299585323-38d6b0865b47", "1551504734-5ee1c4a1479b"},
-	"Cafes":       {"1501339847302-ac426a4a7cbb", "1495474472287-4d71bcdd2085", "1534422298391-e4f8c172dddb", "1559339352-11d035aa65de"},
-	"Street Food": {"1601050690597-df0568f70950", "1606491956689-2ea866880c84", "1603133872878-684f208fb84b"},
-	"Desserts":    {"1488477181946-6428a0291777", "1567188040759-fb8a883dc6d8", "1551024601-bec78aea704b"},
-	"Fast Food":   {"1550547660-d9450f859349", "1546069901-ba9599a7e63c"},
-	"Bars":        {"1514933651103-005eec06c04b", "1559339352-11d035aa65de"},
-}
-
 func classify(name, cuisine, amenity, shop string) (string, []string) {
 	s := name + " " + strings.ReplaceAll(cuisine, ";", " ")
 	var tags []string
@@ -145,7 +128,9 @@ func classify(name, cuisine, amenity, shop string) (string, []string) {
 		return "Bars", tags
 	case amenity == "cafe" && regexp.MustCompile(`(?i)caf[eé]|coffee`).MatchString(name):
 		return "Cafes", tags
-	case amenity == "ice_cream" || reDessert.MatchString(s):
+	case amenity == "ice_cream" || regexp.MustCompile(`(?i)ice ?cream|gelato|kulfi|creamery`).MatchString(name):
+		return "Desserts", append(tags, "Ice cream")
+	case reDessert.MatchString(s):
 		return "Desserts", tags
 	case reJapanese.MatchString(name):
 		return "Japanese", tags
@@ -204,12 +189,6 @@ func titleCase(s string) string {
 		words[i] = strings.ToUpper(w[:1]) + w[1:]
 	}
 	return strings.Join(words, " ")
-}
-
-func pick(list []string, key string) string {
-	h := fnv.New32a()
-	h.Write([]byte(key))
-	return "https://images.unsplash.com/photo-" + list[int(h.Sum32())%len(list)] + "?auto=format&fit=crop&w=1200&q=80"
 }
 
 var kindLabel = map[string]string{
@@ -314,7 +293,7 @@ func main() {
 			ID:   fmt.Sprintf("osm-%s%d", e.Type[:1], e.ID), // stable across re-imports
 			Name: name, Cuisine: cuisine, Kind: kindKey, Area: ar, City: "Vijayawada",
 			Lat: math.Round(lat*1e5) / 1e5, Lng: math.Round(lng*1e5) / 1e5,
-			Image: pick(images[cuisine], name), Tags: tags, Description: desc,
+			Tags: tags, Description: desc,
 			CuisineInferred: strings.TrimSpace(t["cuisine"]) == "" && t["shop"] == "" && t["amenity"] != "ice_cream" && t["amenity"] != "bar" && t["amenity"] != "pub",
 			Hours:           t["opening_hours"], Address: strings.Join(addrParts, ", "),
 			Phone: firstNonEmpty(t["phone"], t["contact:phone"]), Website: firstNonEmpty(t["website"], t["contact:website"]),
