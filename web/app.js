@@ -76,8 +76,11 @@
   const imgTag = (src, alt = "", cls = "") =>
     `<img src="${esc(src)}" alt="${esc(alt)}" class="${cls}" loading="lazy" onerror="this.onerror=null;this.removeAttribute('src');this.classList.add('img-fallback')">`;
 
+  // Monochrome avatars: a grey shade per person, keeps the palette black and white.
+  const SHADES = ["#111111", "#3a3a3a", "#5a5a5a", "#262626", "#4a4a4a", "#707070", "#1c1c1c"];
+  const shade = (id) => SHADES[[...String(id)].reduce((a, c) => a + c.charCodeAt(0), 0) % SHADES.length];
   const avatar = (u, size = "") =>
-    `<span class="avatar ${size}" style="background:${esc(u.color || "#888")}" aria-hidden="true">${esc(initials(u.name))}</span>`;
+    `<span class="avatar ${size}" style="background:${shade(u.id)}" aria-hidden="true">${esc(initials(u.name))}</span>`;
 
   function restaurantCard(r, opts = {}) {
     const scoreBadge = r.myScore != null
@@ -336,8 +339,9 @@
         ${imgTag(r.image, r.name)}
         <button class="icon-btn back" onclick="history.length > 1 ? history.back() : (location.hash='#/discover')" aria-label="Back">${I.back}</button>
         <span class="photo-note">Illustrative photo</span>
-        <div class="detail-hero-body">
-          <div>
+      </section>
+      <div class="detail-head">
+          <div class="detail-title">
             <div class="eyebrow">${esc(r.cuisine)} · ${esc(kindLabel[r.kind] || "Restaurant")} · ${esc(r.area)}</div>
             <h1 class="h1">${esc(r.name)}</h1>
             <div class="chips">${r.tags.map((t) => `<span class="chip">${esc(t)}</span>`).join("")}</div>
@@ -347,8 +351,7 @@
             <button class="btn" data-save="${r.id}" aria-pressed="${r.saved}">${I.bookmark} ${r.saved ? "Saved" : "Save"}</button>
             <button class="btn" id="add-to-coll">${I.list} Add to collection</button>
           </div>
-        </div>
-      </section>
+      </div>
 
       <div class="detail-grid">
         <div>

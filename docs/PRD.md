@@ -155,8 +155,8 @@ Scores spread out by linear interpolation within the band. Every new visit can m
 ## 9. Design principles
 
 - **Cinematic and editorial.** Photography leads; the interface frames it.
-- **Light and clean.** A neutral off-white background `#F7F8F7`, white cards, hairline borders `#E3E8E6` and soft shadows. Text is `#111816`, `#55605D` and `#8A9592`.
-- **One accent.** Deep teal `#0F766E`, used sparingly for scores, primary actions and the active state.
+- **Light and monochrome.** A neutral off-white background `#F7F7F7`, white cards, hairline borders `#E5E5E5` and soft shadows. Text is `#111111`, `#555555` and `#8A8A8A`.
+- **Black as the accent.** Primary actions, scores and the active state use black `#111111`. The only colour comes from photography.
 - **Inter** type: bold, tight headings with quiet metadata.
 - **Pill buttons, rounded cards, subtle borders,** and gentle hover zoom and page fade-ins.
 - **No** heavy gradients, cartoon illustrations, emoji-heavy UI or delivery-app look.

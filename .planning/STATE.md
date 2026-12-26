@@ -31,7 +31,7 @@ Progress: [██████████] 100%
 
 ### Decisions
 - Vijayawada-only launch city; real OpenStreetMap listings, no seeded ratings or reviews
-- Light theme with deep-teal accent; orange dropped (user preference)
+- Light black-and-white theme; no orange or green accent (user preference)
 - Stdlib-only Go, JSON store, embedded vanilla JS SPA
 
 ### Pending Todos

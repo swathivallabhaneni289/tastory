@@ -8,7 +8,7 @@ A social restaurant discovery app. Log your meals, rank places head-to-head, kee
 
 ![Go](https://img.shields.io/badge/Go-1.22%2B-00ADD8?logo=go&logoColor=white)
 ![Dependencies](https://img.shields.io/badge/dependencies-0-success)
-![Cost](https://img.shields.io/badge/running%20cost-%240-0f766e)
+![Cost](https://img.shields.io/badge/running%20cost-%240-111111)
 ![License](https://img.shields.io/badge/license-MIT-lightgrey)
 
 </div>
@@ -166,16 +166,16 @@ All endpoints return JSON. The MVP acts as a single demo user.
 
 ## Design system
 
-A clean, light, editorial theme with one deep-teal accent.
+A clean, light, black-and-white editorial theme. The only colour comes from photography.
 
 | Token | Value | Use |
 |---|---|---|
-| `--bg` | `#F7F8F7` | App background |
-| `--bg-2` | `#EFF2F1` | Secondary surfaces |
+| `--bg` | `#F7F7F7` | App background |
+| `--bg-2` | `#F0F0F0` | Secondary surfaces |
 | `--card` | `#FFFFFF` | Cards |
-| `--elev` | `#EEF1F0` | Buttons and chips |
-| `--text` / `--text-2` / `--muted` | `#111816` / `#55605D` / `#8A9592` | Text hierarchy |
-| `--accent` | `#0F766E` | Deep teal, used sparingly: scores, primary actions, active nav |
+| `--elev` | `#EFEFEF` | Buttons and chips |
+| `--text` / `--text-2` / `--muted` | `#111111` / `#555555` / `#8A8A8A` | Text hierarchy |
+| `--accent` | `#111111` | Black: scores, primary actions, active nav |
 
 Inter at 400–800 weight. Pill buttons, 18 px card radius, hairline borders and soft shadows, image-led cards with slow hover zoom, and fade-in page transitions. Respects `prefers-reduced-motion`.
 

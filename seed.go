@@ -38,7 +38,7 @@ func seedData() Data {
 	rs := loadRestaurants()
 
 	users := []User{
-		{ID: "u1", Name: "Ananya Rao", Handle: "ananya", Bio: "Chasing the perfect pesarattu across Vijayawada.", Color: "#3b8a8f"},
+		{ID: "u1", Name: "Ananya Rao", Handle: "ananya", Bio: "Chasing the perfect pesarattu across Vijayawada.", Color: "#111111"},
 		{ID: "u2", Name: "Karthik Reddy", Handle: "karthik.eats", Bio: "Biryani purist. Will drive across town for a good mirchi ka salan.", Color: "#6f86c9"},
 		{ID: "u3", Name: "Meghana Chowdary", Handle: "meghana", Bio: "Coffee, cafés and anything baked.", Color: "#b273b3"},
 		{ID: "u4", Name: "Rahul Varma", Handle: "rahulv", Bio: "Noodles, momos and late-night snacks.", Color: "#4f9f80"},
