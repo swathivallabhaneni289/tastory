@@ -1015,20 +1015,7 @@
             <div class="lp-cta"><a class="btn btn-ghost btn-sm" href="#/login">Log in</a><a class="btn btn-accent btn-sm" href="#/signup">Sign up</a></div>
           </header>
 
-          <section class="lp-hero">
-            <span class="lp-pill lp-in" style="--d:0ms"><span class="lp-pill-dot"></span>Now in Vijayawada</span>
-            <h1 class="lp-title lp-in" style="--d:70ms">Your food diary.</h1>
-            <p class="lp-sub lp-in" style="--d:140ms">Keep track of where you eat, rank places by comparing them, and see where your friends go.</p>
-            <div class="lp-actions lp-in" style="--d:210ms">
-              <a class="btn btn-accent lp-btn" href="#/signup">Sign up free</a>
-              <a class="btn lp-btn" href="#/login">Log in</a>
-            </div>
-          </section>
-
-          <section class="lp-demo lp-in" style="--d:300ms" aria-label="Try ranking">
-            <div class="lp-demo-head"><span class="lp-demo-tag">Try it</span><span id="demo-hint">Rank some Vijayawada favourites. Tap the one you'd pick.</span></div>
-            <div id="demo-body"></div>
-          </section>
+          <section class="lp-split" id="lp-split" aria-label="Which would you pick?"></section>
         </div>
 
         <section class="lp-dark">
@@ -1089,57 +1076,77 @@
     fillPublicStats();
   }
 
-  // Landing-page demo: rank dishes by head-to-head picks (same insertion
-  // method the app uses for restaurants). Dishes only, no business ratings.
+  // Landing hero: a full-screen "this or that". Rank four dishes with the same
+  // insertion method the app uses for restaurants. Dishes only, so no real
+  // business gets a made-up score.
   function startDemo() {
-    const body = $("#demo-body");
-    if (!body) return;
+    const root = $("#lp-split");
+    if (!root) return;
     const dishes = [
       { name: "Chicken biryani", note: "Dum-cooked, with raita" },
-      { name: "Masala dosa", note: "With chutney and sambar" },
+      { name: "Masala dosa", note: "Chutney and sambar" },
       { name: "Pani puri", note: "Street-side, extra spicy" },
       { name: "Filter coffee", note: "Strong, in a steel tumbler" },
     ];
-    let ranked = [dishes[0]];
-    let next = 1, lo = 0, hi = 1;
+    const total = 5; // most comparisons four items can need
+    let ranked, next, lo, hi, asked;
+    const reset = () => { ranked = [dishes[0]]; next = 1; lo = 0; hi = 1; asked = 0; ask(); };
+    const bar = () => `
+      <div class="sp-bar">
+        <div class="sp-steps">${Array.from({ length: total }, (_, i) => `<i class="${i < asked ? "on" : ""}"></i>`).join("")}</div>
+        <span class="sp-bar-text">Tastory is a food diary for Vijayawada. You rank places by choosing between two.</span>
+        <a class="sp-bar-cta" href="#/signup">Sign up free →</a>
+      </div>`;
     const ask = () => {
       if (next >= dishes.length) return done();
       if (lo >= hi) { ranked.splice(lo, 0, dishes[next]); next++; lo = 0; hi = ranked.length; return ask(); }
       const mid = (lo + hi) >> 1;
       const a = dishes[next], b = ranked[mid];
-      body.innerHTML = `
-        <div class="demo-q">Which would you pick?</div>
-        <div class="demo-pair">
-          <button class="demo-opt" data-pick="new"><b>${esc(a.name)}</b><span>${esc(a.note)}</span></button>
-          <span class="demo-or">or</span>
-          <button class="demo-opt" data-pick="old"><b>${esc(b.name)}</b><span>${esc(b.note)}</span></button>
-        </div>
-        <div class="demo-progress"><i style="width:${Math.round((next - 1) / (dishes.length - 1) * 100)}%"></i></div>`;
+      root.className = "lp-split";
+      root.innerHTML = `
+        <div class="sp-label">Which would you pick?</div>
+        <button class="sp-side sp-light" data-pick="new"><span class="sp-name">${esc(a.name)}</span><span class="sp-note">${esc(a.note)}</span></button>
+        <button class="sp-side sp-dark" data-pick="old"><span class="sp-name">${esc(b.name)}</span><span class="sp-note">${esc(b.note)}</span></button>
+        <span class="sp-or" aria-hidden="true">or</span>
+        ${bar()}`;
       let answered = false;
-      $$("[data-pick]", body).forEach((btn) => btn.addEventListener("click", () => {
+      $$("[data-pick]", root).forEach((btn) => btn.addEventListener("click", () => {
         if (answered) return;
         answered = true;
-        btn.classList.add("picked");
+        asked++;
+        root.classList.add(btn.dataset.pick === "new" ? "chose-light" : "chose-dark");
         setTimeout(() => {
           if (btn.dataset.pick === "new") hi = mid; else lo = mid + 1;
           ask();
-        }, 260);
+        }, 420);
       }));
     };
     const done = () => {
       const n = ranked.length;
-      body.innerHTML = `
-        <div class="demo-q">Your ranking</div>
-        <ol class="demo-list">${ranked.map((d, i) => {
-          const score = n === 1 ? 10 : 10 - (i * 3.2) / (n - 1);
-          return `<li style="--i:${i}"><span class="demo-n">${i + 1}</span><b>${esc(d.name)}</b><span class="demo-score">${score.toFixed(1)}</span></li>`;
-        }).join("")}</ol>
-        <div class="demo-end"><span>That's how Tastory ranks the places you eat.</span>
-          <div class="demo-end-btns"><button class="btn btn-sm" id="demo-again">Try again</button><a class="btn btn-sm btn-accent" href="#/signup">Rank real places</a></div></div>`;
-      $("#demo-hint").textContent = "Scores come from where each one lands.";
-      $("#demo-again").addEventListener("click", () => { ranked = [dishes[0]]; next = 1; lo = 0; hi = 1; $("#demo-hint").textContent = "Rank some Vijayawada favourites. Tap the one you'd pick."; ask(); });
+      root.className = "lp-split is-done";
+      root.innerHTML = `
+        <div class="sp-side sp-light sp-result">
+          <div class="sp-result-inner">
+            <div class="sp-kicker">Your ranking</div>
+            <ol class="sp-list">${ranked.map((d, i) => {
+              const score = n === 1 ? 10 : 10 - (i * 3.2) / (n - 1);
+              return `<li style="--i:${i}"><span class="sp-n">${i + 1}</span><b>${esc(d.name)}</b><span class="sp-score">${score.toFixed(1)}</span></li>`;
+            }).join("")}</ol>
+            <button class="link-btn" id="sp-again" style="margin:18px 0 0">Try again</button>
+          </div>
+        </div>
+        <div class="sp-side sp-dark sp-result">
+          <div class="sp-result-inner">
+            <div class="sp-kicker" style="color:#8a8a8a">That's Tastory</div>
+            <h1 class="sp-headline">Now rank the places you actually eat.</h1>
+            <p class="sp-copy"><b data-stat="places">400+</b> real places across <b data-stat="areas">20+</b> Vijayawada neighbourhoods. Free, no ads.</p>
+            <div class="lp-actions" style="justify-content:flex-start"><a class="btn lp-btn lp-btn-invert" href="#/signup">Sign up free</a><a class="btn lp-btn lp-btn-ghost-dark" href="#/login">Log in</a></div>
+          </div>
+        </div>`;
+      $("#sp-again").addEventListener("click", reset);
+      fillPublicStats();
     };
-    ask();
+    reset();
   }
 
   // Real counts and names for the public pages (no personal data).
