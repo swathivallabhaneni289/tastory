@@ -960,7 +960,17 @@
           <p class="sub" style="margin:22px 0 0;text-align:center">${signup ? "Already have an account?" : "New to Tastory?"}
             <button class="link-btn" id="au-switch">${signup ? "Log in" : "Create an account"}</button></p>
         </div>
-        <div class="auth-art" aria-hidden="true">${imgTag("https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1400&q=80", "")}</div>
+        <aside class="auth-panel">
+          <div class="auth-panel-inner">
+            <div class="eyebrow" style="color:#9a9a9a">Tastory · Vijayawada</div>
+            <h2 class="auth-headline">Every meal,<br>ranked and remembered.</h2>
+            <ul class="auth-points">
+              <li><b>Rank head to head.</b><span>Pick which of two places you preferred. Tastory builds your personal list.</span></li>
+              <li><b>Real places.</b><span>Restaurants, cafés, bakeries and bars across Vijayawada.</span></li>
+              <li><b>Friends' picks.</b><span>See where the people you follow eat and what they want to try.</span></li>
+            </ul>
+          </div>
+        </aside>
       </section>`;
     $("#au-switch").addEventListener("click", () => showAuth(signup ? "login" : "signup"));
     setTimeout(() => $(signup ? "#au-name" : "#au-email")?.focus(), 30);
