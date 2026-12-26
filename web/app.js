@@ -69,6 +69,8 @@
     search: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',
     star: '<svg viewBox="0 0 24 24"><path d="m12 2.8 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.6l-5.8 3.1 1.1-6.5L2.6 9.6l6.5-.9z"/></svg>',
     plus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
+    eye: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',
+    eyeOff: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.6 5.1A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a17.6 17.6 0 0 1-3.2 4.1M6.6 6.6A17.4 17.4 0 0 0 2 12s3.6 7 10 7a9.7 9.7 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="M3 3l18 18"/></svg>',
     back: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>',
     close: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>',
     trash: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>',
@@ -955,7 +957,7 @@
           <form id="auth-form" novalidate>
             ${signup ? `<div class="field"><label for="au-name">Your name</label><input class="input" id="au-name" autocomplete="name" maxlength="60" required></div>` : ""}
             <div class="field"><label for="au-email">Email</label><input class="input" id="au-email" type="email" autocomplete="email" required></div>
-            <div class="field"><label for="au-pass">Password</label><input class="input" id="au-pass" type="password" autocomplete="${signup ? "new-password" : "current-password"}" minlength="8" required>
+            <div class="field"><label for="au-pass">Password</label><div class="pw-wrap"><input class="input" id="au-pass" type="password" autocomplete="${signup ? "new-password" : "current-password"}" minlength="8" required><button type="button" class="pw-toggle" id="au-eye" aria-label="Show password" aria-pressed="false">${I.eye}</button></div>
               ${signup ? `<small class="muted">At least 8 characters.</small>` : ""}</div>
             <p class="auth-error" id="au-err" role="alert"></p>
             <button class="btn btn-accent btn-block" type="submit" style="height:48px">${signup ? "Sign up" : "Log in"}</button>
@@ -966,6 +968,15 @@
       </section>`;
     $("#au-switch").addEventListener("click", () => { location.hash = signup ? "#/login" : "#/signup"; });
     fillAuthPanel();
+    $("#au-eye").addEventListener("click", (e) => {
+      const input = $("#au-pass");
+      const show = input.type === "password";
+      input.type = show ? "text" : "password";
+      e.currentTarget.innerHTML = show ? I.eyeOff : I.eye;
+      e.currentTarget.setAttribute("aria-label", show ? "Hide password" : "Show password");
+      e.currentTarget.setAttribute("aria-pressed", String(show));
+      input.focus();
+    });
     setTimeout(() => $(signup ? "#au-name" : "#au-email")?.focus(), 30);
     $("#auth-form").addEventListener("submit", async (e) => {
       e.preventDefault();

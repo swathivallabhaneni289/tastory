@@ -474,6 +474,11 @@ body.signed-out .view { max-width: none; padding: 0; }
 .auth-back { position: absolute; z-index: 5; top: 16px; left: clamp(20px, 3vw, 40px); width: 44px; height: 44px; border-radius: 999px; display: grid; place-items: center; background: var(--card); border: 1px solid var(--line-2); color: var(--text); box-shadow: var(--shadow); transition: background .2s, color .2s, transform .2s var(--ease); }
 .auth-back svg { width: 20px; height: 20px; }
 .auth-back:hover { background: var(--text); color: #fff; border-color: var(--text); transform: translateX(-2px); }
+.pw-wrap { position: relative; }
+.pw-wrap .input { padding-right: 52px; }
+.pw-toggle { position: absolute; top: 50%; right: 6px; transform: translateY(-50%); width: 40px; height: 40px; border-radius: 999px; display: grid; place-items: center; color: var(--muted); transition: color .2s, background .2s; }
+.pw-toggle:hover { color: var(--text); background: var(--elev); }
+.pw-toggle svg { width: 20px; height: 20px; }
 .auth-error { min-height: 20px; margin: -4px 0 12px; color: #b42318; font-size: 13.5px; }
 .link-btn { padding: 0; margin-left: 4px; font-weight: 600; color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
 .welcome { max-width: 720px; }
