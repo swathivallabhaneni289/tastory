@@ -1,0 +1,208 @@
+package main
+
+import (
+	"encoding/json"
+	"errors"
+	"fmt"
+	"math"
+	"os"
+	"path/filepath"
+	"sync"
+	"time"
+)
+
+// Restaurant is a place people can discover, save, visit and rank.
+type Restaurant struct {
+	ID          string   `json:"id"`
+	Name        string   `json:"name"`
+	Cuisine     string   `json:"cuisine"`
+	Area        string   `json:"area"`
+	City        string   `json:"city"`
+	Price       int      `json:"price"` // 1–4
+	Rating      float64  `json:"rating"`
+	Lat         float64  `json:"lat"`
+	Lng         float64  `json:"lng"`
+	Image       string   `json:"image"`
+	Tags        []string `json:"tags"`
+	Description string   `json:"description"`
+	Signature   []string `json:"signature"`
+	Hours       string   `json:"hours"`
+}
+
+// User is a Tastory member. The MVP has one signed-in demo user (CurrentUserID).
+type User struct {
+	ID     string `json:"id"`
+	Name   string `json:"name"`
+	Handle string `json:"handle"`
+	Bio    string `json:"bio"`
+	Color  string `json:"color"`
+}
+
+// Visit is a diary entry: one meal at one restaurant.
+type Visit struct {
+	ID           string    `json:"id"`
+	UserID       string    `json:"userId"`
+	RestaurantID string    `json:"restaurantId"`
+	Date         string    `json:"date"`
+	Sentiment    string    `json:"sentiment"` // loved | fine | disliked
+	Review       string    `json:"review"`
+	Dishes       []string  `json:"dishes"`
+	CreatedAt    time.Time `json:"createdAt"`
+}
+
+// Collection is a named, ordered list of restaurants.
+type Collection struct {
+	ID            string   `json:"id"`
+	OwnerID       string   `json:"ownerId"`
+	Title         string   `json:"title"`
+	Description   string   `json:"description"`
+	RestaurantIDs []string `json:"restaurantIds"`
+	Curated       bool     `json:"curated"`
+}
+
+// Data is everything persisted to disk.
+type Data struct {
+	Restaurants []Restaurant `json:"restaurants"`
+	Users       []User       `json:"users"`
+	Visits      []Visit      `json:"visits"`
+	Collections []Collection `json:"collections"`
+	// Rankings[userID][sentiment] is an ordered list of restaurant IDs, best first.
+	Rankings map[string]map[string][]string `json:"rankings"`
+	Saved    map[string][]string            `json:"saved"`
+	Follows  map[string][]string            `json:"follows"`
+	Seq      int                            `json:"seq"`
+}
+
+// Store is a JSON-file backed, mutex-guarded data store.
+type Store struct {
+	mu   sync.RWMutex
+	path string
+	d    Data
+}
+
+var Sentiments = []string{"loved", "fine", "disliked"}
+
+// score bands per sentiment: [high, low]
+var bands = map[string][2]float64{
+	"loved":    {10.0, 6.8},
+	"fine":     {6.7, 4.0},
+	"disliked": {3.9, 0.5},
+}
+
+func OpenStore(path string) (*Store, error) {
+	s := &Store{path: path}
+	b, err := os.ReadFile(path)
+	if errors.Is(err, os.ErrNotExist) {
+		s.d = seedData()
+		return s, s.saveLocked()
+	}
+	if err != nil {
+		return nil, err
+	}
+	if err := json.Unmarshal(b, &s.d); err != nil {
+		return nil, fmt.Errorf("parse %s: %w", path, err)
+	}
+	return s, nil
+}
+
+// saveLocked writes atomically. Caller must hold the write lock (or be the sole owner).
+func (s *Store) saveLocked() error {
+	if err := os.MkdirAll(filepath.Dir(s.path), 0o755); err != nil {
+		return err
+	}
+	b, err := json.MarshalIndent(s.d, "", "  ")
+	if err != nil {
+		return err
+	}
+	tmp := s.path + ".tmp"
+	if err := os.WriteFile(tmp, b, 0o644); err != nil {
+		return err
+	}
+	return os.Rename(tmp, s.path)
+}
+
+func (s *Store) nextID(prefix string) string {
+	s.d.Seq++
+	return fmt.Sprintf("%s%d", prefix, s.d.Seq)
+}
+
+func (s *Store) restaurant(id string) (Restaurant, bool) {
+	for _, r := range s.d.Restaurants {
+		if r.ID == id {
+			return r, true
+		}
+	}
+	return Restaurant{}, false
+}
+
+func (s *Store) user(id string) (User, bool) {
+	for _, u := range s.d.Users {
+		if u.ID == id {
+			return u, true
+		}
+	}
+	return User{}, false
+}
+
+func contains(list []string, v string) bool {
+	for _, x := range list {
+		if x == v {
+			return true
+		}
+	}
+	return false
+}
+
+func remove(list []string, v string) []string {
+	out := list[:0:0]
+	for _, x := range list {
+		if x != v {
+			out = append(out, x)
+		}
+	}
+	return out
+}
+
+// scoreFor derives a 0–10 score from a restaurant's position in a user's ranking.
+func (s *Store) scoreFor(userID, restaurantID string) (float64, string, bool) {
+	for _, sent := range Sentiments {
+		list := s.d.Rankings[userID][sent]
+		for i, id := range list {
+			if id == restaurantID {
+				return positionScore(sent, i, len(list)), sent, true
+			}
+		}
+	}
+	return 0, "", false
+}
+
+func positionScore(sent string, i, n int) float64 {
+	b := bands[sent]
+	if n <= 1 {
+		return b[0]
+	}
+	v := b[0] - (b[0]-b[1])*float64(i)/float64(n-1)
+	return math.Round(v*10) / 10
+}
+
+// placeInRanking removes restaurantID from all of a user's sentiment lists and
+// inserts it into sentiment at position (clamped).
+func (s *Store) placeInRanking(userID, restaurantID, sentiment string, position int) {
+	if s.d.Rankings == nil {
+		s.d.Rankings = map[string]map[string][]string{}
+	}
+	if s.d.Rankings[userID] == nil {
+		s.d.Rankings[userID] = map[string][]string{}
+	}
+	for _, sent := range Sentiments {
+		s.d.Rankings[userID][sent] = remove(s.d.Rankings[userID][sent], restaurantID)
+	}
+	list := s.d.Rankings[userID][sentiment]
+	if position < 0 || position > len(list) {
+		position = len(list)
+	}
+	list = append(list, "")
+	copy(list[position+1:], list[position:])
+	list[position] = restaurantID
+	s.d.Rankings[userID][sentiment] = list
+}

@@ -1,0 +1,826 @@
+/* Tastory: single-page frontend. No framework, no build step. */
+(() => {
+  "use strict";
+
+  // ---------- Utilities ----------
+  const $ = (sel, root = document) => root.querySelector(sel);
+  const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const price = (n) => "₹".repeat(n);
+  const fmt1 = (n) => (Math.round(n * 10) / 10).toFixed(1);
+  const initials = (name) => name.split(" ").map((p) => p[0]).slice(0, 2).join("").toUpperCase();
+  const firstName = (name) => name.split(" ")[0];
+
+  async function api(path, opts = {}) {
+    const res = await fetch("/api" + path, {
+      method: opts.method || "GET",
+      headers: opts.body ? { "Content-Type": "application/json" } : {},
+      body: opts.body ? JSON.stringify(opts.body) : undefined,
+    });
+    if (res.status === 204) return null;
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(data.error || `Request failed (${res.status})`);
+    return data;
+  }
+
+  function toast(msg) {
+    const t = $("#toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(toast._t);
+    toast._t = setTimeout(() => t.classList.remove("show"), 2400);
+  }
+
+  function relTime(iso) {
+    const d = new Date(iso);
+    const days = Math.floor((Date.now() - d.getTime()) / 86400000);
+    if (days <= 0) return "today";
+    if (days === 1) return "yesterday";
+    if (days < 7) return `${days}d ago`;
+    if (days < 30) return `${Math.floor(days / 7)}w ago`;
+    return d.toLocaleDateString("en-IN", { day: "numeric", month: "short" });
+  }
+
+  const sentLabel = { loved: "Loved it", fine: "It was fine", disliked: "Didn't like it" };
+  const sentVerb = { loved: "loved", fine: "thought was fine", disliked: "didn't love" };
+
+  // ---------- Icons ----------
+  const I = {
+    home: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>',
+    compass: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg>',
+    book: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H20v16H5.5A1.5 1.5 0 0 0 4 20.5z"/><path d="M4 20.5A1.5 1.5 0 0 0 5.5 22H20"/><path d="M9 8h7M9 12h5"/></svg>',
+    bookmark: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg>',
+    users: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.8c1.8.7 3 2.5 3.5 5.2"/></svg>',
+    user: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.2-6 8-6s7 2 8 6"/></svg>',
+    search: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',
+    star: '<svg viewBox="0 0 24 24"><path d="m12 2.8 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.6l-5.8 3.1 1.1-6.5L2.6 9.6l6.5-.9z"/></svg>',
+    plus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
+    back: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>',
+    close: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>',
+    trash: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>',
+    pin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>',
+    list: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>',
+    check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>',
+  };
+
+  const NAV = [
+    { href: "#/", label: "Home", icon: I.home, match: (p) => p === "" },
+    { href: "#/discover", label: "Discover", icon: I.compass, match: (p) => p.startsWith("discover") || p.startsWith("r/") },
+    { href: "#/diary", label: "My Diary", short: "Diary", icon: I.book, match: (p) => p.startsWith("diary") },
+    { href: "#/wishlist", label: "Wishlist", short: "Saved", icon: I.bookmark, match: (p) => p.startsWith("wishlist") || p.startsWith("c/") },
+    { href: "#/social", label: "Social", icon: I.users, match: (p) => p.startsWith("social") || p.startsWith("u/") },
+    { href: "#/profile", label: "Profile", icon: I.user, match: (p) => p.startsWith("profile") },
+  ];
+
+  // ---------- Shared components ----------
+  const imgTag = (src, alt = "", cls = "") =>
+    `<img src="${esc(src)}" alt="${esc(alt)}" class="${cls}" loading="lazy" onerror="this.onerror=null;this.removeAttribute('src');this.classList.add('img-fallback')">`;
+
+  const avatar = (u, size = "") =>
+    `<span class="avatar ${size}" style="background:${esc(u.color || "#888")}" aria-hidden="true">${esc(initials(u.name))}</span>`;
+
+  function restaurantCard(r, opts = {}) {
+    const scoreBadge = r.myScore != null
+      ? `<span class="score mine" title="Your score">${fmt1(r.myScore)}</span>`
+      : `<span class="score" title="Tastory score">${I.star}${fmt1(r.rating)}</span>`;
+    return `
+      <a class="rcard ${opts.landscape ? "landscape" : ""}" href="#/r/${r.id}">
+        <div class="rcard-media">
+          ${imgTag(r.image, r.name)}
+          <div class="rcard-top">
+            ${opts.rank ? `<span class="medal">${opts.rank}</span>` : scoreBadge}
+            <button class="icon-btn ${r.saved ? "on" : ""}" data-save="${r.id}" aria-label="${r.saved ? "Remove from wishlist" : "Save to wishlist"}" aria-pressed="${r.saved}">${I.bookmark}</button>
+          </div>
+          <div class="rcard-info">
+            <h3>${esc(r.name)}</h3>
+            <div class="meta">${esc(r.cuisine)}<span class="dot"></span>${esc(r.area)}<span class="dot"></span>${price(r.price)}</div>
+          </div>
+        </div>
+        ${opts.remove ? `<button class="btn btn-sm btn-ghost" style="margin-top:10px" data-remove-item="${r.id}">${I.trash} Remove</button>` : ""}
+        ${opts.friends && r.friendCount ? `<div class="friends-note">${I.users.replace("<svg", '<svg width="15" height="15"')} ${r.friendCount} friend${r.friendCount > 1 ? "s" : ""} been here</div>` : ""}
+      </a>`;
+  }
+
+  function collectionCard(c) {
+    const covers = c.covers.length ? c.covers : [""];
+    return `
+      <a class="coll" href="#/c/${c.id}">
+        <div class="coll-covers n${covers.length}">${covers.map((src) => imgTag(src, "")).join("")}</div>
+        <div class="coll-body">
+          <div class="h3">${esc(c.title)}</div>
+          <p>${c.restaurantIds.length} place${c.restaurantIds.length === 1 ? "" : "s"}${c.description ? " · " + esc(c.description) : ""}</p>
+        </div>
+      </a>`;
+  }
+
+  const empty = (icon, title, body, cta = "") =>
+    `<div class="empty">${icon}<h3>${esc(title)}</h3><p>${esc(body)}</p>${cta}</div>`;
+
+  const skeleton = (n = 6, h = 340) =>
+    `<div class="skel" style="height:44px;width:40%;margin-bottom:28px"></div><div class="grid">${Array.from({ length: n }, () => `<div class="skel" style="height:${h}px"></div>`).join("")}</div>`;
+
+  // ---------- State ----------
+  const state = { me: null };
+  let activeMap = null;
+
+  // ---------- Router ----------
+  const routes = [
+    [/^$/, viewHome],
+    [/^discover$/, viewDiscover],
+    [/^diary$/, viewDiary],
+    [/^wishlist$/, viewWishlist],
+    [/^social$/, viewSocial],
+    [/^profile$/, viewProfile],
+    [/^r\/([\w-]+)$/, viewRestaurant],
+    [/^c\/([\w-]+)$/, viewCollection],
+    [/^u\/([\w-]+)$/, viewUser],
+  ];
+
+  function parseHash() {
+    const raw = location.hash.replace(/^#\/?/, "");
+    const [path, qs] = raw.split("?");
+    return { path: path.replace(/\/$/, ""), params: new URLSearchParams(qs || "") };
+  }
+
+  async function render() {
+    const { path, params } = parseHash();
+    if (activeMap) { activeMap.remove(); activeMap = null; }
+    renderNav(path);
+    const view = $("#view");
+    const match = routes.find(([re]) => re.test(path));
+    if (!match) { view.innerHTML = empty(I.compass, "Page not found", "That page doesn't exist.", `<a class="btn" href="#/">Go home</a>`); return; }
+    const args = path.match(match[0]).slice(1);
+    view.innerHTML = skeleton();
+    try {
+      await match[1](view, params, ...args);
+    } catch (err) {
+      console.error(err);
+      view.innerHTML = empty(I.close, "Something went wrong", err.message, `<button class="btn" onclick="location.reload()">Retry</button>`);
+    }
+    // Restart entry animation.
+    view.style.animation = "none"; void view.offsetWidth; view.style.animation = "";
+  }
+
+  function renderNav(path) {
+    $("#nav").innerHTML = NAV.map((n) => `<a href="${n.href}" class="${n.match(path) ? "active" : ""}">${n.icon}<span>${n.label}</span></a>`).join("");
+    $("#bottom-nav").innerHTML = NAV.map((n) => `<a href="${n.href}" class="${n.match(path) ? "active" : ""}" aria-label="${n.label}">${n.icon}<span>${n.short || n.label}</span></a>`).join("");
+  }
+
+  function go(hash) {
+    if (location.hash === hash) render(); else location.hash = hash;
+  }
+
+  // ---------- Views ----------
+  async function viewHome(el) {
+    const home = await api("/home");
+    const hour = new Date().getHours();
+    const greet = hour < 12 ? "Good morning" : hour < 17 ? "Good afternoon" : "Good evening";
+    const heroImg = home.trending[0]?.image || "";
+    el.innerHTML = `
+      <section class="hero">
+        ${imgTag("https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1800&q=80", "", "hero-img")}
+        <div class="hero-body">
+          <div class="eyebrow">Vijayawada · Tonight</div>
+          <h1 class="h1">${greet}, ${esc(firstName(state.me.name))}.</h1>
+          <p>Remember every meal, rank the places you love and find your next favourite through people whose taste you trust.</p>
+          <form class="search" id="home-search" role="search">
+            ${I.search}
+            <input name="q" placeholder="Search biryani, ramen, Benz Circle…" aria-label="Search restaurants" autocomplete="off">
+            <button class="btn btn-accent btn-sm" type="submit">Search</button>
+          </form>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head"><div><h2 class="h2">Trending in Vijayawada</h2><p>The most loved tables this week.</p></div><a class="link" href="#/discover">See all</a></div>
+        <div class="rail">${home.trending.map((r) => restaurantCard(r)).join("")}</div>
+      </section>
+
+      <section class="section">
+        <div class="section-head"><div><h2 class="h2">Discover by cuisine</h2><p>From 6 a.m. tiffin to midnight gelato.</p></div></div>
+        <div class="cuisines">${home.cuisines.map((c) => `
+          <a class="ctile" href="#/discover?cuisine=${encodeURIComponent(c.name)}">${imgTag(c.image, "")}<span>${esc(c.name)}</span><small>${c.count}</small></a>`).join("")}
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head"><div><h2 class="h2">Popular with friends</h2><p>Where the people you follow have been eating.</p></div><a class="link" href="#/social">Activity</a></div>
+        ${home.friends.length ? `<div class="rail wide">${home.friends.map(friendCard).join("")}</div>`
+          : empty(I.users, "No friend activity yet", "Follow a few people to see where they're eating.", `<a class="btn" href="#/social">Find people</a>`)}
+      </section>
+
+      <section class="section">
+        <div class="section-head"><div><h2 class="h2">Curated collections</h2><p>Hand-picked guides to the city.</p></div><a class="link" href="#/wishlist?tab=collections">Your collections</a></div>
+        <div class="rail wide">${home.collections.map(collectionCard).join("")}</div>
+      </section>`;
+    void heroImg;
+    $("#home-search").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const q = new FormData(e.target).get("q").trim();
+      go("#/discover" + (q ? "?q=" + encodeURIComponent(q) : ""));
+    });
+  }
+
+  function friendCard(v) {
+    return `
+      <a class="fcard" href="#/r/${v.restaurant.id}">
+        <div class="fcard-img">${imgTag(v.restaurant.image, v.restaurant.name)}</div>
+        <div class="fcard-body">
+          <div class="who">${avatar(v.user)}<div><b>${esc(v.user.name)}</b><div class="meta">${relTime(v.createdAt)}</div></div>
+            ${v.score != null ? `<span class="score-ring ${v.sentiment}" style="margin-left:auto">${fmt1(v.score)}</span>` : ""}</div>
+          <div class="h3">${esc(v.restaurant.name)}</div>
+          <div class="meta">${esc(v.restaurant.cuisine)}<span class="dot"></span>${esc(v.restaurant.area)}</div>
+          ${v.review ? `<p class="quote">“${esc(v.review)}”</p>` : ""}
+        </div>
+      </a>`;
+  }
+
+  async function viewDiscover(el, params) {
+    const f = {
+      q: params.get("q") || "",
+      cuisine: params.get("cuisine") || "",
+      price: params.get("price") || "",
+      area: params.get("area") || "",
+      sort: params.get("sort") || "",
+      view: params.get("view") || "grid",
+    };
+    const qs = new URLSearchParams(Object.entries(f).filter(([k, v]) => v && k !== "view")).toString();
+    const data = await api("/restaurants?" + qs);
+    const setParam = (k, v) => {
+      const p = new URLSearchParams(Object.entries({ ...f, [k]: v }).filter(([, val]) => val));
+      if (p.get("view") === "grid") p.delete("view");
+      go("#/discover" + (p.toString() ? "?" + p : ""));
+    };
+
+    el.innerHTML = `
+      <div class="page-head">
+        <div><div class="eyebrow">Discover</div><h1 class="h1" style="margin-top:8px">Find your next table</h1>
+          <p>${data.results.length} of the city's best restaurants, filtered your way.</p></div>
+        <div class="seg" role="tablist">
+          <button class="${f.view === "grid" ? "active" : ""}" data-view="grid">Grid</button>
+          <button class="${f.view === "map" ? "active" : ""}" data-view="map">Map</button>
+        </div>
+      </div>
+      <div class="filters">
+        <form class="search" id="disc-search" role="search" style="background:var(--bg-2)">
+          ${I.search}<input name="q" value="${esc(f.q)}" placeholder="Search by name, dish, cuisine or neighbourhood" aria-label="Search restaurants" autocomplete="off">
+          ${f.q ? `<button type="button" class="btn btn-sm btn-ghost" id="clear-q">Clear</button>` : ""}
+        </form>
+        <div class="filter-row">
+          <button class="pill ${!f.cuisine ? "active" : ""}" data-cuisine="">All</button>
+          ${data.cuisines.map((c) => `<button class="pill ${f.cuisine === c ? "active" : ""}" data-cuisine="${esc(c)}">${esc(c)}</button>`).join("")}
+        </div>
+        <div class="filter-row">
+          ${[1, 2, 3, 4].map((p) => `<button class="pill ${f.price == p ? "active" : ""}" data-price="${p}">${price(p)}</button>`).join("")}
+          <select class="select" id="area" aria-label="Neighbourhood"><option value="">All neighbourhoods</option>
+            ${data.areas.map((a) => `<option ${f.area === a ? "selected" : ""}>${esc(a)}</option>`).join("")}</select>
+          <select class="select" id="sort" aria-label="Sort"><option value="">Top rated</option>
+            <option value="price" ${f.sort === "price" ? "selected" : ""}>Price: low to high</option>
+            <option value="name" ${f.sort === "name" ? "selected" : ""}>Name A–Z</option></select>
+        </div>
+      </div>
+      <div id="results"></div>`;
+
+    const results = $("#results", el);
+    if (!data.results.length) {
+      results.innerHTML = empty(I.search, "No matches", "Try a different dish, cuisine or neighbourhood.", `<a class="btn" href="#/discover">Reset filters</a>`);
+    } else if (f.view === "map") {
+      results.innerHTML = `<div class="map" id="map"></div>`;
+      drawMap($("#map"), data.results);
+    } else {
+      results.innerHTML = `<div class="grid">${data.results.map((r) => restaurantCard(r, { friends: true })).join("")}</div>`;
+    }
+
+    $("#disc-search", el).addEventListener("submit", (e) => { e.preventDefault(); setParam("q", new FormData(e.target).get("q").trim()); });
+    $("#clear-q", el)?.addEventListener("click", () => setParam("q", ""));
+    $$("[data-cuisine]", el).forEach((b) => b.addEventListener("click", () => setParam("cuisine", b.dataset.cuisine)));
+    $$("[data-price]", el).forEach((b) => b.addEventListener("click", () => setParam("price", f.price === b.dataset.price ? "" : b.dataset.price)));
+    $$("[data-view]", el).forEach((b) => b.addEventListener("click", () => setParam("view", b.dataset.view)));
+    $("#area", el).addEventListener("change", (e) => setParam("area", e.target.value));
+    $("#sort", el).addEventListener("change", (e) => setParam("sort", e.target.value));
+  }
+
+  function drawMap(node, list, opts = {}) {
+    if (!window.L) { node.innerHTML = `<div class="empty" style="border:0">Map unavailable offline.</div>`; return; }
+    const map = L.map(node, { scrollWheelZoom: !opts.static, zoomControl: !opts.static, attributionControl: true });
+    activeMap = map;
+    L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", {
+      maxZoom: 19, subdomains: "abcd",
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>',
+    }).addTo(map);
+    const pts = [];
+    list.forEach((r) => {
+      const label = r.myScore != null ? fmt1(r.myScore) : fmt1(r.rating);
+      const icon = L.divIcon({ className: "", html: `<div class="pin ${r.myScore != null ? "mine" : ""}">${label}</div>`, iconSize: [36, 36], iconAnchor: [18, 18] });
+      const m = L.marker([r.lat, r.lng], { icon }).addTo(map);
+      m.bindPopup(`<a class="popup" href="#/r/${r.id}">${imgTag(r.image, r.name)}<span><b>${esc(r.name)}</b><span class="meta">${esc(r.cuisine)} · ${esc(r.area)} · ${price(r.price)}</span></span></a>`);
+      pts.push([r.lat, r.lng]);
+    });
+    if (pts.length === 1) map.setView(pts[0], 15);
+    else map.fitBounds(pts, { padding: [40, 40] });
+  }
+
+  async function viewRestaurant(el, _params, id) {
+    const data = await api("/restaurants/" + id);
+    const r = data.restaurant;
+    const friendReviews = data.reviews.filter((v) => v.userId !== state.me.id);
+    el.innerHTML = `
+      <section class="detail-hero">
+        ${imgTag(r.image, r.name)}
+        <button class="icon-btn back" onclick="history.length > 1 ? history.back() : (location.hash='#/discover')" aria-label="Back">${I.back}</button>
+        <div class="detail-hero-body">
+          <div>
+            <div class="eyebrow">${esc(r.cuisine)} · ${esc(r.area)}</div>
+            <h1 class="h1">${esc(r.name)}</h1>
+            <div class="chips">${r.tags.map((t) => `<span class="chip">${esc(t)}</span>`).join("")}</div>
+          </div>
+          <div class="actions">
+            <button class="btn btn-accent" data-log="${r.id}">${I.plus} ${r.myScore != null ? "Log another visit" : "Log a visit"}</button>
+            <button class="btn" data-save="${r.id}" aria-pressed="${r.saved}">${I.bookmark} ${r.saved ? "Saved" : "Save"}</button>
+            <button class="btn" id="add-to-coll">${I.list} Add to collection</button>
+          </div>
+        </div>
+      </section>
+
+      <div class="detail-grid">
+        <div>
+          <div class="stat-row">
+            <div class="stat"><b>${fmt1(r.rating)}</b><span>Tastory score</span></div>
+            <div class="stat accent"><b>${r.myScore != null ? fmt1(r.myScore) : "–"}</b><span>${r.myScore != null ? "Your score" : "Not ranked yet"}</span></div>
+            <div class="stat"><b>${r.friendCount}</b><span>Friends been</span></div>
+          </div>
+          <section class="section" style="margin-top:36px">
+            <h2 class="h2" style="margin-bottom:10px">About</h2>
+            <p class="sub" style="font-size:16px;margin:0">${esc(r.description)}</p>
+          </section>
+          <section class="section" style="margin-top:36px">
+            <h2 class="h2" style="margin-bottom:14px">What to order</h2>
+            <div class="chips">${r.signature.map((d) => `<span class="chip" style="height:34px;font-size:13.5px;color:var(--text)">${esc(d)}</span>`).join("")}</div>
+          </section>
+          <section class="section" style="margin-top:40px">
+            <div class="section-head"><h2 class="h2">Reviews</h2><span class="meta">${data.reviews.length} visit${data.reviews.length === 1 ? "" : "s"} logged</span></div>
+            ${data.reviews.length ? `<div>${data.reviews.map(reviewRow).join("")}</div>`
+              : empty(I.book, "No reviews yet", "Be the first to log a visit here.", `<button class="btn btn-accent" data-log="${r.id}">Log a visit</button>`)}
+          </section>
+        </div>
+        <aside>
+          <div class="panel"><div class="kv">
+            <div><span>Neighbourhood</span><b>${esc(r.area)}, ${esc(r.city)}</b></div>
+            <div><span>Price</span><b>${price(r.price)}</b></div>
+            <div><span>Hours</span><b style="text-align:right">${esc(r.hours)}</b></div>
+          </div></div>
+          <div class="panel" style="padding:0;overflow:hidden"><div class="map sm" id="mini-map" style="border:0;border-radius:0"></div></div>
+          ${friendReviews.length ? `<div class="panel"><div class="h3" style="margin-bottom:12px">Friends who've been</div>
+            ${friendReviews.slice(0, 4).map((v) => `<a class="person" href="#/u/${v.user.id}">${avatar(v.user)}<div class="person-info"><b>${esc(v.user.name)}</b><span class="sent ${v.sentiment}">${sentLabel[v.sentiment]}</span></div></a>`).join("")}</div>` : ""}
+        </aside>
+      </div>
+
+      ${data.similar.length ? `<section class="section"><div class="section-head"><div><h2 class="h2">More ${esc(r.cuisine)}</h2><p>If you liked this, try these next.</p></div></div>
+        <div class="rail">${data.similar.map((s) => restaurantCard(s)).join("")}</div></section>` : ""}`;
+
+    drawMap($("#mini-map"), [r], { static: true });
+    $("#add-to-coll").addEventListener("click", () => openCollectionPicker(r, data.myCollections));
+  }
+
+  function reviewRow(v) {
+    return `
+      <div class="review">
+        <div class="who" style="margin-bottom:0">
+          <a href="${v.userId === state.me.id ? "#/profile" : "#/u/" + v.user.id}">${avatar(v.user)}</a>
+          <div style="flex:1"><b>${v.userId === state.me.id ? "You" : esc(v.user.name)}</b>
+            <div class="meta"><span class="sent ${v.sentiment}">${sentLabel[v.sentiment]}</span><span class="dot"></span>${new Date(v.date).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}</div></div>
+          ${v.score != null ? `<span class="score-ring ${v.sentiment}">${fmt1(v.score)}</span>` : ""}
+        </div>
+        ${v.review ? `<p>${esc(v.review)}</p>` : ""}
+        ${v.dishes?.length ? `<div class="chips" style="margin-top:10px">${v.dishes.map((d) => `<span class="chip">${esc(d)}</span>`).join("")}</div>` : ""}
+      </div>`;
+  }
+
+  async function viewDiary(el, params) {
+    const tab = params.get("tab") || "rankings";
+    const [rank, diary] = await Promise.all([api("/rankings"), api("/diary")]);
+    el.innerHTML = `
+      <div class="page-head">
+        <div><div class="eyebrow">My Diary</div><h1 class="h1" style="margin-top:8px">Every meal, remembered</h1>
+          <p>${diary.length} visits logged · ${rank.ranked.length} restaurants ranked. Your scores come from head-to-head comparisons, not guesswork.</p></div>
+        <button class="btn btn-accent" data-action="quick-log">${I.plus} Log a meal</button>
+      </div>
+      <div class="tabs" role="tablist">
+        <button class="${tab === "rankings" ? "active" : ""}" data-tab="rankings">Rankings</button>
+        <button class="${tab === "timeline" ? "active" : ""}" data-tab="timeline">Timeline</button>
+      </div>
+      <div id="diary-body"></div>`;
+    $$("[data-tab]", el).forEach((b) => b.addEventListener("click", () => go("#/diary?tab=" + b.dataset.tab)));
+    const body = $("#diary-body", el);
+
+    if (tab === "rankings") {
+      if (!rank.ranked.length) { body.innerHTML = empty(I.list, "Your rankings start here", "Log your first meal and Tastory will place it in your personal ranking.", `<button class="btn btn-accent" data-action="quick-log">Log a meal</button>`); return; }
+      body.innerHTML = ["loved", "fine", "disliked"].map((s) => {
+        const items = rank.ranked.filter((x) => x.sentiment === s);
+        if (!items.length) return "";
+        return `<div class="rank-group"><h3><span class="sent ${s}"></span>${sentLabel[s]} · ${items.length}</h3>
+          ${items.map((x) => `
+            <a class="rank-row" href="#/r/${x.id}">
+              <span class="rank-num">${x.rank}</span>${imgTag(x.image, x.name)}
+              <div><h4>${esc(x.name)}</h4><div class="meta">${esc(x.cuisine)}<span class="dot"></span>${esc(x.area)}<span class="dot"></span>${price(x.price)}</div></div>
+              <span class="score-ring ${s}">${fmt1(x.score)}</span>
+            </a>`).join("")}</div>`;
+      }).join("");
+    } else {
+      if (!diary.length) { body.innerHTML = empty(I.book, "No visits yet", "Your dining diary is empty. Log a meal to start.", `<button class="btn btn-accent" data-action="quick-log">Log a meal</button>`); return; }
+      let month = "";
+      body.innerHTML = diary.map((v) => {
+        const d = new Date(v.date);
+        const m = d.toLocaleDateString("en-IN", { month: "long", year: "numeric" });
+        const head = m !== month ? `<div class="timeline-month">${m}</div>` : "";
+        month = m;
+        return `${head}
+          <div class="vrow">
+            <div class="vdate"><b>${d.getDate()}</b><span>${d.toLocaleDateString("en-IN", { weekday: "short" })}</span></div>
+            <a href="#/r/${v.restaurant.id}">${imgTag(v.restaurant.image, v.restaurant.name)}</a>
+            <div><a href="#/r/${v.restaurant.id}" class="h3">${esc(v.restaurant.name)}</a>
+              <div class="meta"><span class="sent ${v.sentiment}">${sentLabel[v.sentiment]}</span><span class="dot"></span>${esc(v.restaurant.area)}${v.score != null ? `<span class="dot"></span>Score ${fmt1(v.score)}` : ""}</div>
+              ${v.review ? `<p>${esc(v.review)}</p>` : ""}
+              ${v.dishes?.length ? `<div class="chips" style="margin-top:10px">${v.dishes.map((x) => `<span class="chip">${esc(x)}</span>`).join("")}</div>` : ""}
+            </div>
+            <button class="icon-btn" data-del-visit="${v.id}" aria-label="Delete visit" style="background:transparent">${I.trash}</button>
+          </div>`;
+      }).join("");
+      $$("[data-del-visit]", body).forEach((b) => b.addEventListener("click", async () => {
+        if (!confirm("Delete this visit from your diary?")) return;
+        await api("/visits/" + b.dataset.delVisit, { method: "DELETE" });
+        toast("Visit deleted");
+        render();
+      }));
+    }
+  }
+
+  async function viewWishlist(el, params) {
+    const tab = params.get("tab") || "saved";
+    const [saved, colls] = await Promise.all([api("/wishlist"), api("/collections")]);
+    el.innerHTML = `
+      <div class="page-head">
+        <div><div class="eyebrow">Wishlist</div><h1 class="h1" style="margin-top:8px">Places you want to try</h1>
+          <p>Save restaurants as you discover them, then group them into collections for every mood.</p></div>
+      </div>
+      <div class="tabs" role="tablist">
+        <button class="${tab === "saved" ? "active" : ""}" data-tab="saved">Saved · ${saved.length}</button>
+        <button class="${tab === "collections" ? "active" : ""}" data-tab="collections">Collections · ${colls.mine.length}</button>
+      </div>
+      <div id="wl-body"></div>`;
+    $$("[data-tab]", el).forEach((b) => b.addEventListener("click", () => go("#/wishlist?tab=" + b.dataset.tab)));
+    const body = $("#wl-body", el);
+    if (tab === "saved") {
+      body.innerHTML = saved.length ? `<div class="grid">${saved.map((r) => restaurantCard(r, { friends: true })).join("")}</div>`
+        : empty(I.bookmark, "Nothing saved yet", "Tap the bookmark on any restaurant to keep it here for later.", `<a class="btn btn-accent" href="#/discover">Discover restaurants</a>`);
+    } else {
+      body.innerHTML = `
+        <div class="grid">
+          <button class="coll coll-new" id="new-coll"><div>${I.plus}<div class="h3">New collection</div><div class="meta">Group places for a mood or an occasion</div></div></button>
+          ${colls.mine.map(collectionCard).join("")}
+        </div>
+        <section class="section"><div class="section-head"><div><h2 class="h2">Curated by Tastory</h2><p>Guides from our Vijayawada editors.</p></div></div>
+          <div class="grid">${colls.curated.map(collectionCard).join("")}</div></section>`;
+      $("#new-coll").addEventListener("click", () => openNewCollection());
+    }
+  }
+
+  async function viewCollection(el, _params, id) {
+    const data = await api("/collections/" + id);
+    const c = data.collection;
+    el.innerHTML = `
+      <button class="btn btn-ghost btn-sm" onclick="history.back()" style="margin-bottom:22px">${I.back} Back</button>
+      <div class="page-head">
+        <div><div class="eyebrow">${c.curated ? "Curated by Tastory" : "Your collection"}</div><h1 class="h1" style="margin-top:8px">${esc(c.title)}</h1>
+          <p>${esc(c.description || "")}${c.description ? " · " : ""}${data.restaurants.length} places</p></div>
+        <div class="seg"><button class="active" data-view="grid">Grid</button><button data-view="map">Map</button></div>
+      </div>
+      <div id="coll-body"></div>`;
+    const body = $("#coll-body");
+    const showGrid = () => {
+      if (activeMap) { activeMap.remove(); activeMap = null; }
+      body.innerHTML = data.restaurants.length ? `<div class="grid">${data.restaurants.map((r) => restaurantCard(r, { remove: data.editable })).join("")}</div>`
+        : empty(I.list, "This collection is empty", "Open any restaurant and choose “Add to collection”.", `<a class="btn btn-accent" href="#/discover">Find restaurants</a>`);
+      $$("[data-remove-item]", body).forEach((b) => b.addEventListener("click", async (e) => {
+        e.preventDefault(); e.stopPropagation();
+        await api(`/collections/${c.id}/items/${b.dataset.removeItem}`, { method: "DELETE" });
+        toast("Removed from collection");
+        render();
+      }));
+    };
+    showGrid();
+    $$("[data-view]", el).forEach((b) => b.addEventListener("click", () => {
+      $$("[data-view]", el).forEach((x) => x.classList.toggle("active", x === b));
+      if (b.dataset.view === "map" && data.restaurants.length) { body.innerHTML = `<div class="map" id="map"></div>`; drawMap($("#map"), data.restaurants); }
+      else showGrid();
+    }));
+  }
+
+  async function viewSocial(el) {
+    const [feed, people] = await Promise.all([api("/feed"), api("/users")]);
+    el.innerHTML = `
+      <div class="page-head"><div><div class="eyebrow">Social</div><h1 class="h1" style="margin-top:8px">What your friends are eating</h1>
+        <p>Rankings, reviews and new favourites from people you follow.</p></div></div>
+      <div class="social-grid">
+        <div>${feed.length ? feed.map(feedItem).join("") : empty(I.users, "Your feed is quiet", "Follow people on the right to fill your feed with their dining diaries.")}</div>
+        <aside class="sticky"><div class="panel">
+          <div class="h3" style="margin-bottom:6px">People in Vijayawada</div>
+          ${people.map((p) => `
+            <div class="person">
+              <a href="#/u/${p.id}">${avatar(p)}</a>
+              <a class="person-info" href="#/u/${p.id}"><b>${esc(p.name)}</b><span>@${esc(p.handle)} · ${p.visits} visits</span></a>
+              <button class="btn btn-sm ${p.following ? "" : "btn-accent"}" data-follow="${p.id}" data-on="${p.following}">${p.following ? "Following" : "Follow"}</button>
+            </div>`).join("")}
+        </div></aside>
+      </div>`;
+  }
+
+  function feedItem(v) {
+    return `
+      <article class="feed-item">
+        <div>
+          <div class="who"><a href="#/u/${v.user.id}">${avatar(v.user, "md")}</a>
+            <div><div class="action"><a href="#/u/${v.user.id}">${esc(v.user.name)}</a> ${sentVerb[v.sentiment]} <a href="#/r/${v.restaurant.id}">${esc(v.restaurant.name)}</a></div>
+              <div class="meta">${relTime(v.createdAt)}<span class="dot"></span>${esc(v.restaurant.cuisine)}<span class="dot"></span>${esc(v.restaurant.area)}</div></div>
+            ${v.score != null ? `<span class="score-ring ${v.sentiment}" style="margin-left:auto">${fmt1(v.score)}</span>` : ""}</div>
+          ${v.review ? `<p class="quote" style="font-size:15px">“${esc(v.review)}”</p>` : ""}
+          ${v.dishes?.length ? `<div class="chips" style="margin-top:12px">${v.dishes.map((d) => `<span class="chip">${esc(d)}</span>`).join("")}</div>` : ""}
+        </div>
+        <a href="#/r/${v.restaurant.id}">${imgTag(v.restaurant.image, v.restaurant.name)}</a>
+      </article>`;
+  }
+
+  async function viewProfile(el) {
+    const p = await api("/profile");
+    el.innerHTML = profileLayout({
+      user: p.user, self: true,
+      stats: [[p.visits, "Visits"], [p.rankedCount, "Ranked"], [p.saved, "Saved"], [p.following, "Following"], [p.followers, "Followers"]],
+      top: p.top, cuisines: p.cuisines, areas: p.areas, collections: p.collections,
+    });
+  }
+
+  async function viewUser(el, _params, id) {
+    if (id === state.me.id) return go("#/profile");
+    const d = await api("/users/" + id);
+    const cuisineCount = {};
+    d.ranked.forEach((r) => (cuisineCount[r.cuisine] = (cuisineCount[r.cuisine] || 0) + 1));
+    const cuisines = Object.entries(cuisineCount).map(([name, count]) => ({ name, count })).sort((a, b) => b.count - a.count);
+    el.innerHTML = profileLayout({
+      user: d.user, self: false, following: d.user.following,
+      stats: [[d.user.visits, "Visits"], [d.ranked.length, "Ranked"], [d.user.followers, "Followers"]],
+      top: d.ranked.slice(0, 3), cuisines, areas: [], collections: [],
+      extra: `<section class="section"><div class="section-head"><h2 class="h2">${esc(firstName(d.user.name))}'s recent visits</h2></div>${d.visits.map(feedItem).join("")}</section>`,
+    });
+  }
+
+  function profileLayout(o) {
+    const maxC = Math.max(1, ...o.cuisines.map((c) => c.count));
+    const maxA = Math.max(1, ...o.areas.map((c) => c.count));
+    const bars = (list, max) => list.map((c) => `<div class="bar-row"><span>${esc(c.name)}</span><div class="bar"><i style="width:${(c.count / max) * 100}%"></i></div><span class="muted">${c.count}</span></div>`).join("");
+    const taste = o.cuisines.length ? `Leans ${o.cuisines.slice(0, 2).map((c) => c.name).join(" & ")}` : "Still exploring";
+    return `
+      <section class="profile-head">
+        ${avatar(o.user, "lg")}
+        <div style="flex:1;min-width:240px">
+          <div class="eyebrow">${o.self ? "Your profile" : "@" + esc(o.user.handle)}</div>
+          <h1 class="h1" style="margin:6px 0 4px">${esc(o.user.name)}</h1>
+          <div class="sub">${esc(o.user.bio)}</div>
+          <div class="profile-stats">${o.stats.map(([n, l]) => `<div><b>${n}</b><span>${l}</span></div>`).join("")}</div>
+        </div>
+        ${o.self ? `<button class="btn btn-accent" data-action="quick-log">${I.plus} Log a meal</button>`
+          : `<button class="btn ${o.following ? "" : "btn-accent"}" data-follow="${o.user.id}" data-on="${o.following}">${o.following ? "Following" : "Follow"}</button>`}
+      </section>
+
+      <section class="section">
+        <div class="section-head"><div><h2 class="h2">${o.self ? "Your" : esc(firstName(o.user.name)) + "'s"} top 3</h2><p>The best of the best, decided head to head.</p></div>${o.self ? `<a class="link" href="#/diary">Full ranking</a>` : ""}</div>
+        ${o.top.length ? `<div class="podium">${o.top.map((r, i) => restaurantCard(r, { rank: i + 1 })).join("")}</div>`
+          : empty(I.star, "No rankings yet", "Log a few meals to build a top 3.", "")}
+      </section>
+
+      <section class="section">
+        <div class="section-head"><div><h2 class="h2">Taste profile</h2><p>${esc(taste)}</p></div></div>
+        <div class="${o.areas.length ? "two-col" : ""}">
+          <div class="panel"><div class="h3" style="margin-bottom:16px">Cuisines</div><div class="bars">${bars(o.cuisines, maxC) || '<span class="muted">No visits yet</span>'}</div></div>
+          ${o.areas.length ? `<div class="panel" style="margin-top:0"><div class="h3" style="margin-bottom:16px">Neighbourhoods</div><div class="bars">${bars(o.areas, maxA)}</div></div>` : ""}
+        </div>
+      </section>
+
+      ${o.self ? `<section class="section"><div class="section-head"><div><h2 class="h2">Your collections</h2></div><a class="link" href="#/wishlist?tab=collections">Manage</a></div>
+        ${o.collections.length ? `<div class="grid">${o.collections.map(collectionCard).join("")}</div>` : empty(I.list, "No collections yet", "Group restaurants into lists you can share.", `<a class="btn" href="#/wishlist?tab=collections">Create one</a>`)}</section>` : ""}
+      ${o.extra || ""}`;
+  }
+
+  // ---------- Modals ----------
+  function openModal(html, { wide = false } = {}) {
+    const root = $("#modal-root");
+    root.innerHTML = `<div class="overlay"><div class="modal ${wide ? "wide" : ""}" role="dialog" aria-modal="true">${html}</div></div>`;
+    const overlay = $(".overlay", root);
+    const close = () => { root.innerHTML = ""; document.removeEventListener("keydown", onKey); };
+    const onKey = (e) => { if (e.key === "Escape") close(); };
+    document.addEventListener("keydown", onKey);
+    overlay.addEventListener("click", (e) => { if (e.target === overlay || e.target.closest("[data-close]")) close(); });
+    setTimeout(() => $("input, textarea, button:not([data-close])", overlay)?.focus(), 50);
+    return { el: $(".modal", root), close };
+  }
+
+  const modalHead = (title, sub = "") =>
+    `<div class="modal-head"><div><h2 class="h2">${esc(title)}</h2>${sub ? `<p>${sub}</p>` : ""}</div><button class="icon-btn" data-close aria-label="Close" style="background:var(--elev)">${I.close}</button></div>`;
+
+  // Step 0: choose a restaurant (from the global "Log a meal" button).
+  async function openRestaurantPicker() {
+    const { results } = await api("/restaurants");
+    const m = openModal(`${modalHead("Log a meal", "Where did you eat?")}
+      <div class="search" style="height:48px;background:var(--card)">${I.search}<input id="pick-q" placeholder="Search restaurants" autocomplete="off"></div>
+      <div class="picker-list" id="pick-list"></div>`);
+    const list = $("#pick-list", m.el);
+    const draw = (q) => {
+      const ql = q.toLowerCase();
+      const rows = results.filter((r) => !ql || (r.name + r.cuisine + r.area).toLowerCase().includes(ql));
+      list.innerHTML = rows.map((r) => `<button class="picker-item" data-pick="${r.id}">${imgTag(r.image, "")}<span><b>${esc(r.name)}</b><div class="meta">${esc(r.cuisine)} · ${esc(r.area)}</div></span></button>`).join("") || `<p class="muted" style="padding:12px">No matches.</p>`;
+    };
+    draw("");
+    $("#pick-q", m.el).addEventListener("input", (e) => draw(e.target.value));
+    list.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-pick]");
+      if (!b) return;
+      m.close();
+      openLogVisit(results.find((r) => r.id === b.dataset.pick));
+    });
+  }
+
+  // Step 1–3: details → pairwise comparisons → result.
+  async function openLogVisit(r) {
+    const rank = await api("/rankings");
+    const byId = Object.fromEntries(rank.ranked.map((x) => [x.id, x]));
+    const today = new Date().toISOString().slice(0, 10);
+    const m = openModal(`${modalHead("Log your visit", esc(r.name) + " · " + esc(r.area))}
+      <form id="visit-form">
+        <div class="field"><label>How was it?</label>
+          <div class="sentiments">
+            <button type="button" data-sent="loved"><b>Loved it</b><small>Would return</small></button>
+            <button type="button" data-sent="fine" class="fine"><b>It was fine</b><small>Decent</small></button>
+            <button type="button" data-sent="disliked" class="disliked"><b>Didn't like it</b><small>Skip it</small></button>
+          </div></div>
+        <div class="field"><label for="v-date">Date</label><input class="input" type="date" id="v-date" value="${today}" max="${today}" required></div>
+        <div class="field"><label for="v-dishes">What did you order? <span class="muted">(comma separated)</span></label>
+          <input class="input" id="v-dishes" placeholder="${esc(r.signature.slice(0, 2).join(", "))}"></div>
+        <div class="field"><label for="v-review">Notes</label><textarea class="textarea" id="v-review" maxlength="2000" placeholder="What made it memorable?"></textarea></div>
+        <button class="btn btn-accent btn-block" type="submit" id="v-next" disabled>Continue</button>
+      </form>`);
+
+    let sentiment = "";
+    $$("[data-sent]", m.el).forEach((b) => b.addEventListener("click", () => {
+      sentiment = b.dataset.sent;
+      $$("[data-sent]", m.el).forEach((x) => x.classList.toggle("active", x === b));
+      $("#v-next", m.el).disabled = false;
+    }));
+
+    $("#visit-form", m.el).addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!sentiment) return;
+      const payload = {
+        restaurantId: r.id, sentiment,
+        date: $("#v-date", m.el).value,
+        dishes: $("#v-dishes", m.el).value.split(",").map((s) => s.trim()).filter(Boolean),
+        review: $("#v-review", m.el).value.trim(),
+      };
+      const group = (rank.groups[sentiment] || []).filter((id) => id !== r.id && byId[id]);
+      const position = await compareFlow(m.el, r, group.map((id) => byId[id]));
+      if (position == null) return;
+      try {
+        await api("/visits", { method: "POST", body: { ...payload, position } });
+      } catch (err) { toast(err.message); return; }
+      const fresh = await api("/rankings");
+      const mine = fresh.ranked.find((x) => x.id === r.id);
+      m.el.innerHTML = `
+        <div class="result">
+          <div class="eyebrow">Added to your diary</div>
+          <div class="big">${mine ? fmt1(mine.score) : "–"}</div>
+          <div class="h2">${esc(r.name)}</div>
+          <p class="sub">Ranked #${mine?.rank ?? "–"} of ${fresh.ranked.length} restaurants you've been to.</p>
+          <div class="actions" style="justify-content:center;margin-top:22px">
+            <button class="btn" data-close>Done</button>
+            <a class="btn btn-accent" href="#/diary" data-close>View rankings</a>
+          </div>
+        </div>`;
+      toast("Visit logged");
+      render();
+    });
+  }
+
+  // Binary-insertion via "which did you prefer?" prompts. Resolves to an index.
+  function compareFlow(el, r, list) {
+    return new Promise((resolve) => {
+      if (!list.length) return resolve(0);
+      let lo = 0, hi = list.length, asked = 0;
+      const total = Math.ceil(Math.log2(list.length + 1));
+      const step = () => {
+        if (lo >= hi) return resolve(lo);
+        const mid = Math.floor((lo + hi) / 2);
+        const other = list[mid];
+        asked++;
+        el.innerHTML = `${modalHead("Which did you prefer?", `Comparison ${asked} of up to ${total}. Pick the one you'd go back to.`)}
+          <div class="progress"><i style="width:${(asked / total) * 100}%"></i></div>
+          <div class="compare">
+            <button class="compare-card" data-pick="new">${imgTag(r.image, "")}<div><b>${esc(r.name)}</b><span class="meta">${esc(r.cuisine)} · ${esc(r.area)}</span></div></button>
+            <div class="compare-or">OR</div>
+            <button class="compare-card" data-pick="old">${imgTag(other.image, "")}<div><b>${esc(other.name)}</b><span class="meta">${esc(other.cuisine)} · ${esc(other.area)}</span></div></button>
+          </div>
+          <div style="text-align:center;margin-top:18px"><button class="btn btn-ghost btn-sm" data-pick="tie">Too close to call</button></div>`;
+        $$("[data-pick]", el).forEach((b) => b.addEventListener("click", () => {
+          const p = b.dataset.pick;
+          if (p === "new") hi = mid;
+          else if (p === "old") lo = mid + 1;
+          else return resolve(mid + 1); // tie: place right after
+          step();
+        }));
+      };
+      step();
+    });
+  }
+
+  function openNewCollection(thenAdd) {
+    const m = openModal(`${modalHead("New collection", "Group places for a mood, an occasion or a friend.")}
+      <form id="nc-form">
+        <div class="field"><label for="nc-title">Title</label><input class="input" id="nc-title" maxlength="80" placeholder="e.g. Rainy-day comfort food" required></div>
+        <div class="field"><label for="nc-desc">Description</label><input class="input" id="nc-desc" maxlength="160" placeholder="Optional"></div>
+        <button class="btn btn-accent btn-block" type="submit">Create collection</button>
+      </form>`);
+    $("#nc-form", m.el).addEventListener("submit", async (e) => {
+      e.preventDefault();
+      try {
+        const c = await api("/collections", { method: "POST", body: { title: $("#nc-title", m.el).value, description: $("#nc-desc", m.el).value } });
+        if (thenAdd) await api(`/collections/${c.id}/items`, { method: "POST", body: { restaurantId: thenAdd } });
+        m.close();
+        toast(thenAdd ? `Added to “${c.title}”` : "Collection created");
+        render();
+      } catch (err) { toast(err.message); }
+    });
+  }
+
+  function openCollectionPicker(r, mine) {
+    const m = openModal(`${modalHead("Add to collection", esc(r.name))}
+      <div class="check-list">${mine.map((c) => {
+        const has = c.restaurantIds.includes(r.id);
+        return `<div class="check-item"><span><b>${esc(c.title)}</b><div class="meta">${c.restaurantIds.length} places</div></span>
+          <button class="btn btn-sm ${has ? "" : "btn-accent"}" data-coll="${c.id}" data-has="${has}">${has ? I.check + " Added" : "Add"}</button></div>`;
+      }).join("") || `<p class="muted">You don't have any collections yet.</p>`}</div>
+      <button class="btn btn-block" style="margin-top:16px" id="nc-from-picker">${I.plus} New collection</button>`);
+    $$("[data-coll]", m.el).forEach((b) => b.addEventListener("click", async () => {
+      const has = b.dataset.has === "true";
+      if (has) await api(`/collections/${b.dataset.coll}/items/${r.id}`, { method: "DELETE" });
+      else await api(`/collections/${b.dataset.coll}/items`, { method: "POST", body: { restaurantId: r.id } });
+      b.dataset.has = String(!has);
+      b.classList.toggle("btn-accent", has);
+      b.innerHTML = !has ? I.check + " Added" : "Add";
+      toast(!has ? "Added to collection" : "Removed from collection");
+    }));
+    $("#nc-from-picker", m.el).addEventListener("click", () => { m.close(); openNewCollection(r.id); });
+  }
+
+  // ---------- Global delegated actions ----------
+  document.addEventListener("click", async (e) => {
+    const save = e.target.closest("[data-save]");
+    if (save) {
+      e.preventDefault(); e.stopPropagation();
+      const on = save.getAttribute("aria-pressed") === "true";
+      try {
+        await api(`/restaurants/${save.dataset.save}/save`, { method: on ? "DELETE" : "POST" });
+        $$(`[data-save="${save.dataset.save}"]`).forEach((b) => {
+          b.setAttribute("aria-pressed", String(!on));
+          b.classList.toggle("on", !on);
+          if (b.classList.contains("btn")) b.innerHTML = `${I.bookmark} ${!on ? "Saved" : "Save"}`;
+        });
+        toast(on ? "Removed from wishlist" : "Saved to wishlist");
+        if (parseHash().path === "wishlist") render();
+      } catch (err) { toast(err.message); }
+      return;
+    }
+    const follow = e.target.closest("[data-follow]");
+    if (follow) {
+      e.preventDefault();
+      const on = follow.dataset.on === "true";
+      await api(`/users/${follow.dataset.follow}/follow`, { method: on ? "DELETE" : "POST" });
+      toast(on ? "Unfollowed" : "Following");
+      render();
+      return;
+    }
+    const log = e.target.closest("[data-log]");
+    if (log) {
+      e.preventDefault();
+      const { restaurant } = await api("/restaurants/" + log.dataset.log);
+      openLogVisit(restaurant);
+      return;
+    }
+    if (e.target.closest('[data-action="quick-log"]')) { e.preventDefault(); openRestaurantPicker(); }
+  });
+
+  // ---------- Boot ----------
+  async function boot() {
+    state.me = await api("/me");
+    $("#me-chip").innerHTML = `${avatar(state.me)}<span><b>${esc(state.me.name)}</b><small>@${esc(state.me.handle)}</small></span>`;
+    window.addEventListener("hashchange", () => { render(); window.scrollTo({ top: 0, behavior: "instant" }); });
+    render();
+  }
+  boot().catch((err) => { $("#view").innerHTML = empty(I.close, "Can't reach Tastory", err.message, ""); });
+})();
