@@ -10,6 +10,7 @@ Three coarse phases take Tastory from empty folder to a public, documented MVP w
 - [x] **Phase 2: Diary, Rankings & Social** - Visit logging, pairwise rankings, collections, friends feed, profile
 - [x] **Phase 3: Docs & Release** - PRD, README, verification, GitHub repo
 - [x] **Phase 4: Real Data & Light Theme** - Real Vijayawada listings from OpenStreetMap, honest scoring, light visual theme
+- [x] **Phase 7: Landing, Photos & Docker** - Landing page, member photo uploads, Docker Compose deployment
 - [x] **Phase 6: Accounts & Polish** - Sign-up-first flow, per-user data, onboarding, data-honesty audit, smoothness fixes
 - [x] **Phase 5: Coverage & Add-a-Place** - All branches + bakeries/bars, member-added places, history-preserving data refresh, black theme, overlap fixes
 
@@ -95,6 +96,20 @@ Plans:
 Plans:
 - [x] 06-01: Auth, per-request user context, onboarding, honesty audit, reviewer fixes
 
+### Phase 7: Landing, Photos & Docker
+**Goal**: A real front door for signed-out visitors, member photos instead of stock pictures, and all data kept inside Docker
+**Depends on**: Phase 6
+**Requirements**: AUTH-07, AUTH-08, PHOTO-01..04, DATA-02
+**Success Criteria** (what must be TRUE):
+  1. Signed-out visitors land on a home page with Sign up and Log in; the hero is an interactive "which would you pick?" split
+  2. Members can upload photos; the newest replaces the stock picture; uploads are re-encoded and served only to members
+  3. `docker compose up -d` runs the app with data in a named volume; nothing is written to the project folder
+  4. Everything stays free (no paid services or keys)
+**Plans**: 1 plan
+
+Plans:
+- [x] 07-01: Landing page iterations, photo uploads, Dockerfile + compose
+
 ## Progress
 
 | Phase | Plans Complete | Status | Completed |
@@ -105,3 +120,4 @@ Plans:
 | 4. Real Data & Light Theme | 1/1 | Complete | 2026-12-26 |
 | 5. Coverage & Add-a-Place | 1/1 | Complete | 2026-12-26 |
 | 6. Accounts & Polish | 1/1 | Complete | 2026-12-26 |
+| 7. Landing, Photos & Docker | 1/1 | Complete | 2026-12-26 |

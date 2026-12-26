@@ -48,11 +48,16 @@
 - [x] **DATA-04**: No invented data: OSM-derived descriptions and neighbourhoods, inferred cuisines flagged, sample people and stock photos labelled
 - [x] **UX-01**: No double submits, stale-render guard, error feedback
 
+### Landing, photos & Docker (added 2026-12-26)
+- [x] **AUTH-07/08**: Landing page with "this or that" hero; show-password eye; back arrow
+- [x] **PHOTO-01..04**: Member photo uploads, cover replacement, safe re-encoding, owner deletion
+- [x] **DATA-02**: Docker Compose with named volume; nothing stored in the project folder
+
 ### Persistence
 - [x] **DATA-01**: All user actions persist across server restarts
 
 ## v2 Requirements
-- **AUTH-07**: Email verification, password reset
+- **AUTH-09**: Email verification, password reset
 - **REC-01**: Taste-based recommendation model
 - **CITY-01**: Multi-city expansion (Hyderabad, Bengaluru, Chennai…)
 - **PHOTO-01**: User photo uploads

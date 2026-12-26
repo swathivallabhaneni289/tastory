@@ -2,10 +2,10 @@
 gsd_state_version: '1.0'
 status: complete
 progress:
-  total_phases: 6
-  completed_phases: 6
-  total_plans: 6
-  completed_plans: 6
+  total_phases: 7
+  completed_phases: 7
+  total_plans: 7
+  completed_plans: 7
   percent: 100
 ---
 
@@ -20,10 +20,10 @@ See: .planning/PROJECT.md (updated 2026-12-26)
 
 ## Current Position
 
-Phase: 6 of 6 (Accounts & Polish)
+Phase: 7 of 7 (Landing, Photos & Docker)
 Plan: 1 of 1 in current phase
 Status: Phase complete
-Last activity: 2026-12-26 — Phase 6: sign-up-first accounts, data-honesty audit, smoothness fixes
+Last activity: 2026-12-26 — Phase 7: landing page, member photos, Docker deployment
 
 Progress: [██████████] 100%
 

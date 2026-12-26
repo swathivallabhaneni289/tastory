@@ -82,6 +82,8 @@ Scores spread out by linear interpolation within the band. Every new visit can m
 | AUTH-04 | Per-account data | Diary, rankings, wishlist, collections and follows belong to the signed-in member |
 | AUTH-05 | Onboarding | After sign-up, a welcome step suggests people to follow (sample profiles, clearly labelled) |
 | AUTH-06 | Secure storage | Salted PBKDF2 password hashes; hashed session tokens; failed logins rate-limited |
+| AUTH-07 | Landing page for signed-out visitors | Full-screen "which would you pick?" split demonstrates ranking with four dishes (no business ratings), then how it works, features and real dataset counts; **Sign up** and **Log in** always visible |
+| AUTH-08 | Usable auth forms | Show/hide password via an eye icon; a back arrow returns to the landing page |
 
 ### 7.1 Navigation (NAV)
 | ID | Requirement | Acceptance criteria |
@@ -157,7 +159,16 @@ Scores spread out by linear interpolation within the band. Every new visit can m
 ### 7.9 Persistence (DATA)
 | ID | Requirement | Acceptance criteria |
 |---|---|---|
-| DATA-01 | All user actions persist across restarts | Changes are written to `data/store.json` through an atomic temp-file rename |
+| DATA-01 | All user actions persist across restarts | Changes are written to the data file through an atomic temp-file rename |
+| DATA-02 | Runs in Docker | `docker compose up -d` starts the app; accounts, visits and photos live in a named volume, not the project folder; port bound to `127.0.0.1` |
+
+### 7.10 Member photos (PHOTO)
+| ID | Requirement | Acceptance criteria |
+|---|---|---|
+| PHOTO-01 | Add photos when logging a meal or from a restaurant page | Up to 4 per visit; JPEG/PNG (HEIC converted in the browser where supported) |
+| PHOTO-02 | Member photos replace stock pictures | A place's newest member photo is used on cards, lists and its page; places without one keep a labelled stock photo |
+| PHOTO-03 | Safe storage | Server re-encodes every upload (strips EXIF/GPS), rejects non-images and oversized files, uses random filenames, serves only to signed-in members, limits 30 uploads/hour |
+| PHOTO-04 | Owners control their photos | Members delete their own photos; deleting a visit deletes its photos |
 
 ## 8. Non-functional requirements
 
@@ -165,7 +176,7 @@ Scores spread out by linear interpolation within the band. Every new visit can m
 |---|---|
 | Performance | API responses under 5 ms locally; first paint under 1 s on broadband |
 | Cost | $0: no paid APIs, keys or hosting |
-| Portability | One static Go binary with embedded assets; no CGO and no database server |
+| Portability | One static Go binary with embedded assets; no CGO and no database server; ships as a distroless, non-root Docker image |
 | Accessibility | Semantic landmarks, labelled controls, visible focus rings, respects `prefers-reduced-motion` |
 | Security | All user text is HTML-escaped on render; input lengths are validated server-side; mutations are limited to the current user's own data |
 | Responsiveness | Designed for 360 px to 1600 px wide |
@@ -195,8 +206,8 @@ Scores spread out by linear interpolation within the band. Every new visit can m
 
 | Phase | Scope |
 |---|---|
-| **MVP (now)** | Everything in §7, Vijayawada only, single demo user |
-| **v0.2** | Email verification and password reset, user photo uploads, shareable public profiles |
+| **MVP (now)** | Everything in §7: accounts, landing page, member photos, Docker; Vijayawada only |
+| **v0.2** | Email verification and password reset, shareable public profiles, photo moderation/reporting |
 | **v0.3** | Taste-based recommendations ("people with your top 10 also loved…"), friend-overlap scores |
 | **v0.4** | Multi-city: Hyderabad, Bengaluru, Chennai, Mumbai, Delhi; city switcher |
 | **v1.0** | Native mobile apps, notifications, lists you can follow, year-in-food recap |
